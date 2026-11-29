@@ -1,0 +1,496 @@
+{
+  "code": {
+    "git_head": "abae184fb5d4e516e87badcaf520873cf3108b06",
+    "tracked_diff_sha256": "18cfcfcbe800349800d369cc8b2e7200043a7f861ea27ce7453b62c614c16591",
+    "untracked_sources_sha256": {
+      "lib/cityparquet-rs/vendor/cjseq/Cargo.lock": "271c3f24fd37ba8295c4f11d81765f44758967de166ac554da350e255b9e39e0"
+    }
+  },
+  "corpus": {
+    "origin": "local"
+  },
+  "family": "network",
+  "machine": {
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.11.5",
+    "release": "6.8.0-147-generic",
+    "system": "Linux"
+  },
+  "measurement": {
+    "cell_budget_s": null,
+    "fixed_configuration": "network=typical; target=simulated; bandwidth_mbps=100.0; latency_ms=20.0; whole_file_scenarios=full-read,id-lookup",
+    "isolation": {
+      "applied": {
+        "command_prefix": [
+          "systemd-run",
+          "--user",
+          "--scope",
+          "--quiet",
+          "-p",
+          "MemoryMax=64000000000",
+          "--",
+          "numactl",
+          "--all",
+          "--physcpubind=33-63,96-127",
+          "--membind=1"
+        ],
+        "coordinator_pinning": "applied",
+        "load": {
+          "cells": [
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "citygml",
+              "load1_max": 9.28,
+              "mem_available_min_bytes": 521551081472,
+              "query_tag": "",
+              "runnable_max": 17,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "citygml",
+              "load1_max": 9.83,
+              "mem_available_min_bytes": 521277386752,
+              "query_tag": "id-10pct",
+              "runnable_max": 11,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "citygml",
+              "load1_max": 14.72,
+              "mem_available_min_bytes": 520995872768,
+              "query_tag": "id-50pct",
+              "runnable_max": 9,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "citygml",
+              "load1_max": 9.69,
+              "mem_available_min_bytes": 520558407680,
+              "query_tag": "id-90pct",
+              "runnable_max": 12,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "citygml",
+              "load1_max": 8.5,
+              "mem_available_min_bytes": 520978300928,
+              "query_tag": "id-miss",
+              "runnable_max": 12,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityjson",
+              "load1_max": 9.02,
+              "mem_available_min_bytes": 519735066624,
+              "query_tag": "",
+              "runnable_max": 11,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityjson",
+              "load1_max": 9.59,
+              "mem_available_min_bytes": 519512547328,
+              "query_tag": "id-10pct",
+              "runnable_max": 9,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityjson",
+              "load1_max": 9.71,
+              "mem_available_min_bytes": 519582183424,
+              "query_tag": "id-50pct",
+              "runnable_max": 14,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityjson",
+              "load1_max": 9.57,
+              "mem_available_min_bytes": 519386374144,
+              "query_tag": "id-90pct",
+              "runnable_max": 12,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityjson",
+              "load1_max": 10.9,
+              "mem_available_min_bytes": 520106418176,
+              "query_tag": "id-miss",
+              "runnable_max": 16,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityjsonseq",
+              "load1_max": 10.59,
+              "mem_available_min_bytes": 519708409856,
+              "query_tag": "",
+              "runnable_max": 42,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityjsonseq",
+              "load1_max": 8.52,
+              "mem_available_min_bytes": 519793168384,
+              "query_tag": "id-10pct",
+              "runnable_max": 12,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityjsonseq",
+              "load1_max": 10.57,
+              "mem_available_min_bytes": 519649333248,
+              "query_tag": "id-50pct",
+              "runnable_max": 23,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityjsonseq",
+              "load1_max": 12.61,
+              "mem_available_min_bytes": 521011728384,
+              "query_tag": "id-90pct",
+              "runnable_max": 17,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityjsonseq",
+              "load1_max": 8.62,
+              "mem_available_min_bytes": 520347095040,
+              "query_tag": "id-miss",
+              "runnable_max": 10,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "flatcitybuf",
+              "load1_max": 8.29,
+              "mem_available_min_bytes": 519738216448,
+              "query_tag": "",
+              "runnable_max": 12,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "flatcitybuf",
+              "load1_max": 8.5,
+              "mem_available_min_bytes": 519533522944,
+              "query_tag": "",
+              "runnable_max": 9,
+              "scenario": "count"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "flatcitybuf",
+              "load1_max": 8.5,
+              "mem_available_min_bytes": 519528230912,
+              "query_tag": "bbox-1pct",
+              "runnable_max": 9,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "flatcitybuf",
+              "load1_max": 8.46,
+              "mem_available_min_bytes": 519614545920,
+              "query_tag": "bbox-5pct",
+              "runnable_max": 9,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "flatcitybuf",
+              "load1_max": 8.51,
+              "mem_available_min_bytes": 519615393792,
+              "query_tag": "bbox-25pct",
+              "runnable_max": 13,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "flatcitybuf",
+              "load1_max": 8.94,
+              "mem_available_min_bytes": 519506608128,
+              "query_tag": "attr=b3_dak_type=slanted",
+              "runnable_max": 10,
+              "scenario": "attr-filter"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "flatcitybuf",
+              "load1_max": 10.68,
+              "mem_available_min_bytes": 519453200384,
+              "query_tag": "attr=b3_bag_bag_overlap",
+              "runnable_max": 11,
+              "scenario": "attr-stats"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "flatcitybuf",
+              "load1_max": 9.15,
+              "mem_available_min_bytes": 519866802176,
+              "query_tag": "id-10pct",
+              "runnable_max": 10,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "flatcitybuf",
+              "load1_max": 8.74,
+              "mem_available_min_bytes": 519637131264,
+              "query_tag": "id-50pct",
+              "runnable_max": 10,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "flatcitybuf",
+              "load1_max": 8.4,
+              "mem_available_min_bytes": 519734906880,
+              "query_tag": "id-90pct",
+              "runnable_max": 11,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "flatcitybuf",
+              "load1_max": 9.6,
+              "mem_available_min_bytes": 519762448384,
+              "query_tag": "id-miss",
+              "runnable_max": 13,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityparquet",
+              "load1_max": 9.86,
+              "mem_available_min_bytes": 519665795072,
+              "query_tag": "",
+              "runnable_max": 19,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityparquet",
+              "load1_max": 8.46,
+              "mem_available_min_bytes": 519689244672,
+              "query_tag": "",
+              "runnable_max": 12,
+              "scenario": "count"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityparquet",
+              "load1_max": 8.46,
+              "mem_available_min_bytes": 519668830208,
+              "query_tag": "bbox-1pct",
+              "runnable_max": 11,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityparquet",
+              "load1_max": 8.41,
+              "mem_available_min_bytes": 519444852736,
+              "query_tag": "bbox-5pct",
+              "runnable_max": 10,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityparquet",
+              "load1_max": 8.3,
+              "mem_available_min_bytes": 519508013056,
+              "query_tag": "bbox-25pct",
+              "runnable_max": 13,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityparquet",
+              "load1_max": 8.41,
+              "mem_available_min_bytes": 519580291072,
+              "query_tag": "attr=b3_dak_type=slanted",
+              "runnable_max": 10,
+              "scenario": "attr-filter"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityparquet",
+              "load1_max": 8.21,
+              "mem_available_min_bytes": 519581655040,
+              "query_tag": "attr=b3_bag_bag_overlap",
+              "runnable_max": 11,
+              "scenario": "attr-stats"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityparquet",
+              "load1_max": 8.41,
+              "mem_available_min_bytes": 519691767808,
+              "query_tag": "id-10pct",
+              "runnable_max": 9,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityparquet",
+              "load1_max": 8.26,
+              "mem_available_min_bytes": 519566147584,
+              "query_tag": "id-50pct",
+              "runnable_max": 10,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityparquet",
+              "load1_max": 8.16,
+              "mem_available_min_bytes": 519520198656,
+              "query_tag": "id-90pct",
+              "runnable_max": 21,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "3dbag_n1000000.city.jsonl",
+              "format": "cityparquet",
+              "load1_max": 8.13,
+              "mem_available_min_bytes": 519579254784,
+              "query_tag": "id-miss",
+              "runnable_max": 9,
+              "scenario": "id-lookup"
+            }
+          ],
+          "status": "recorded per sample",
+          "waits": []
+        },
+        "max_load": {
+          "node_cores": 64,
+          "requested": "auto",
+          "status": "applied",
+          "threshold": 32.0,
+          "total_cores": 128,
+          "wait_s": 600
+        },
+        "memory": {
+          "mem_available_bytes_at_start": 521845657600,
+          "mem_total_bytes": 540725055488,
+          "status": "recorded"
+        },
+        "memory_max": {
+          "requested_bytes": 64000000000,
+          "status": "applied"
+        },
+        "pinning": {
+          "allowed_cpus": "0-127",
+          "child_cores": "33-63,96-127",
+          "coordinator_core": 32,
+          "coordinator_note": null,
+          "cores_note": null,
+          "memory_binding": "applied",
+          "node": 1,
+          "requested": "auto",
+          "status": "applied",
+          "tool": "numactl"
+        }
+      },
+      "requested": {
+        "max_load": "auto",
+        "max_load_wait_s": 600,
+        "memory_max": 64000000000,
+        "numa_node": "auto"
+      }
+    },
+    "min_repeat": 7,
+    "read_repeat": 3
+  },
+  "network": {
+    "bandwidth_mbps": 100.0,
+    "burst_ms": 2.0,
+    "clients": {
+      "bytes_read": 291018752316,
+      "requests": 34984
+    },
+    "latency_ms": 20.0,
+    "profile": "typical",
+    "server": {
+      "body_bytes": 291019178300,
+      "connections": 184,
+      "requests": 34984,
+      "unreceived_bytes": 425984
+    },
+    "target": "simulated",
+    "user_agent": "cityparquet-bench-prep/1",
+    "whole_file_scenarios": "full-read,id-lookup"
+  },
+  "profile": "full",
+  "result": {
+    "csv": "/data2/hideba/cityparquet-paper/cityparquet/benchmark/runs/network/full/typical/3dbag_n1000000.csv",
+    "files_sha256": {
+      "3dbag_n1000000.csv": "ebccaa11b186da29111b9e13e7bbe0faa24b6864e001d38c2f68f5d14480509b",
+      "3dbag_n1000000.csv.params.json": "4cbb91a4d17cab5624d415e488a993f807f7cb63876f8bb7ab31da34190840a2",
+      "3dbag_n1000000.csv.samples.json": "648c1ad45316cd8ba2d99f6d34fc8054c0584526270a914c8ca2316efa3dca05"
+    },
+    "params_sha256": "4cbb91a4d17cab5624d415e488a993f807f7cb63876f8bb7ab31da34190840a2"
+  },
+  "schema": 1,
+  "smoke": false,
+  "source": {
+    "path": "/data2/hideba/cityparquet-paper/cityparquet/benchmark/runs/data/3dbag/3dbag_n1000000.city.jsonl",
+    "sha256": "4d477e7e07f13c758d34dba30b69a942e1e0a961d5e7db2d512f0349fff3c52f"
+  },
+  "tools": {
+    "cityparquet": "cityparquet 0.1.0",
+    "cjseq": "cjseq 0.3.1",
+    "fcb": "fcb 0.9.0",
+    "rust": "rustc 1.93.1 (01f6ddf75 2026-02-11)"
+  }
+}

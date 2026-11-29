@@ -1,0 +1,489 @@
+{
+  "code": {
+    "git_head": "472880c151baaa0ebf45a23386ea4a5fba9db4f3",
+    "tracked_diff_sha256": "5ccadfab085fef3d9c6a224ec927b6441e1151388cd482c3b7206887d7d2d5f5",
+    "untracked_sources_sha256": {
+      "lib/cityparquet-rs/vendor/cjseq/Cargo.lock": "271c3f24fd37ba8295c4f11d81765f44758967de166ac554da350e255b9e39e0"
+    }
+  },
+  "corpus": {
+    "origin": "local"
+  },
+  "family": "network",
+  "machine": {
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.11.5",
+    "release": "6.8.0-147-generic",
+    "system": "Linux"
+  },
+  "measurement": {
+    "cell_budget_s": null,
+    "fixed_configuration": "network=typical; target=simulated; bandwidth_mbps=100.0; latency_ms=20.0; whole_file_scenarios=full-read,id-lookup",
+    "isolation": {
+      "applied": {
+        "command_prefix": [
+          "numactl",
+          "--all",
+          "--physcpubind=33-63,96-127",
+          "--membind=1"
+        ],
+        "coordinator_pinning": "applied",
+        "load": {
+          "cells": [
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "citygml",
+              "load1_max": 7.33,
+              "mem_available_min_bytes": 521982197760,
+              "query_tag": "",
+              "runnable_max": 14,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "citygml",
+              "load1_max": 7.33,
+              "mem_available_min_bytes": 522106527744,
+              "query_tag": "id-10pct",
+              "runnable_max": 16,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "citygml",
+              "load1_max": 7.33,
+              "mem_available_min_bytes": 522033520640,
+              "query_tag": "id-50pct",
+              "runnable_max": 10,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "citygml",
+              "load1_max": 7.3,
+              "mem_available_min_bytes": 521965727744,
+              "query_tag": "id-90pct",
+              "runnable_max": 8,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "citygml",
+              "load1_max": 7.35,
+              "mem_available_min_bytes": 522011406336,
+              "query_tag": "id-miss",
+              "runnable_max": 10,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityjson",
+              "load1_max": 7.35,
+              "mem_available_min_bytes": 522093875200,
+              "query_tag": "",
+              "runnable_max": 12,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityjson",
+              "load1_max": 7.25,
+              "mem_available_min_bytes": 521957670912,
+              "query_tag": "id-10pct",
+              "runnable_max": 8,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityjson",
+              "load1_max": 7.25,
+              "mem_available_min_bytes": 521963552768,
+              "query_tag": "id-50pct",
+              "runnable_max": 5,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityjson",
+              "load1_max": 7.25,
+              "mem_available_min_bytes": 521984348160,
+              "query_tag": "id-90pct",
+              "runnable_max": 11,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityjson",
+              "load1_max": 7.31,
+              "mem_available_min_bytes": 521894670336,
+              "query_tag": "id-miss",
+              "runnable_max": 19,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 7.31,
+              "mem_available_min_bytes": 522011750400,
+              "query_tag": "",
+              "runnable_max": 7,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 7.31,
+              "mem_available_min_bytes": 522026790912,
+              "query_tag": "id-10pct",
+              "runnable_max": 18,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 7.31,
+              "mem_available_min_bytes": 521864605696,
+              "query_tag": "id-50pct",
+              "runnable_max": 9,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 7.31,
+              "mem_available_min_bytes": 521879846912,
+              "query_tag": "id-90pct",
+              "runnable_max": 14,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 7.31,
+              "mem_available_min_bytes": 522003562496,
+              "query_tag": "id-miss",
+              "runnable_max": 7,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 7.28,
+              "mem_available_min_bytes": 522016907264,
+              "query_tag": "",
+              "runnable_max": 10,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 7.28,
+              "mem_available_min_bytes": 521857249280,
+              "query_tag": "",
+              "runnable_max": 9,
+              "scenario": "count"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 7.28,
+              "mem_available_min_bytes": 521858801664,
+              "query_tag": "bbox-1pct",
+              "runnable_max": 20,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 7.28,
+              "mem_available_min_bytes": 521940791296,
+              "query_tag": "bbox-5pct",
+              "runnable_max": 10,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 7.28,
+              "mem_available_min_bytes": 522078339072,
+              "query_tag": "bbox-25pct",
+              "runnable_max": 7,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 8.32,
+              "mem_available_min_bytes": 522019975168,
+              "query_tag": "attr=TerrainHeight>=2.45",
+              "runnable_max": 8,
+              "scenario": "attr-filter"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 8.18,
+              "mem_available_min_bytes": 522030039040,
+              "query_tag": "attr=TerrainHeight",
+              "runnable_max": 21,
+              "scenario": "attr-stats"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 8.18,
+              "mem_available_min_bytes": 522065985536,
+              "query_tag": "id-10pct",
+              "runnable_max": 16,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 8.01,
+              "mem_available_min_bytes": 522166362112,
+              "query_tag": "id-50pct",
+              "runnable_max": 12,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 8.01,
+              "mem_available_min_bytes": 522038870016,
+              "query_tag": "id-90pct",
+              "runnable_max": 9,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 8.01,
+              "mem_available_min_bytes": 522076073984,
+              "query_tag": "id-miss",
+              "runnable_max": 8,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityparquet",
+              "load1_max": 8.01,
+              "mem_available_min_bytes": 522143375360,
+              "query_tag": "",
+              "runnable_max": 9,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityparquet",
+              "load1_max": 8.01,
+              "mem_available_min_bytes": 522228670464,
+              "query_tag": "",
+              "runnable_max": 8,
+              "scenario": "count"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityparquet",
+              "load1_max": 8.01,
+              "mem_available_min_bytes": 522110009344,
+              "query_tag": "bbox-1pct",
+              "runnable_max": 10,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityparquet",
+              "load1_max": 8.01,
+              "mem_available_min_bytes": 522123460608,
+              "query_tag": "bbox-5pct",
+              "runnable_max": 7,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityparquet",
+              "load1_max": 8.01,
+              "mem_available_min_bytes": 522170077184,
+              "query_tag": "bbox-25pct",
+              "runnable_max": 6,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityparquet",
+              "load1_max": 8.01,
+              "mem_available_min_bytes": 522110906368,
+              "query_tag": "attr=TerrainHeight>=2.45",
+              "runnable_max": 9,
+              "scenario": "attr-filter"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityparquet",
+              "load1_max": 8.01,
+              "mem_available_min_bytes": 522122981376,
+              "query_tag": "attr=TerrainHeight",
+              "runnable_max": 7,
+              "scenario": "attr-stats"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityparquet",
+              "load1_max": 8.01,
+              "mem_available_min_bytes": 522094964736,
+              "query_tag": "id-10pct",
+              "runnable_max": 14,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityparquet",
+              "load1_max": 8.01,
+              "mem_available_min_bytes": 522057441280,
+              "query_tag": "id-50pct",
+              "runnable_max": 9,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityparquet",
+              "load1_max": 7.93,
+              "mem_available_min_bytes": 522165809152,
+              "query_tag": "id-90pct",
+              "runnable_max": 11,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "rotterdam_delfshaven.city.json",
+              "format": "cityparquet",
+              "load1_max": 7.93,
+              "mem_available_min_bytes": 522308501504,
+              "query_tag": "id-miss",
+              "runnable_max": 9,
+              "scenario": "id-lookup"
+            }
+          ],
+          "status": "recorded per sample",
+          "waits": []
+        },
+        "max_load": {
+          "node_cores": 64,
+          "requested": "auto",
+          "status": "applied",
+          "threshold": 32.0,
+          "total_cores": 128,
+          "wait_s": 600
+        },
+        "memory": {
+          "mem_available_bytes_at_start": 522041733120,
+          "mem_total_bytes": 540725055488,
+          "status": "recorded"
+        },
+        "memory_max": {
+          "requested_bytes": null,
+          "status": "not requested"
+        },
+        "pinning": {
+          "allowed_cpus": "0-127",
+          "child_cores": "33-63,96-127",
+          "coordinator_core": 32,
+          "coordinator_note": null,
+          "cores_note": null,
+          "memory_binding": "applied",
+          "node": 1,
+          "requested": "auto",
+          "status": "applied",
+          "tool": "numactl"
+        }
+      },
+      "requested": {
+        "max_load": "auto",
+        "max_load_wait_s": 600,
+        "memory_max": null,
+        "numa_node": "auto"
+      }
+    },
+    "min_repeat": 7,
+    "read_repeat": 3
+  },
+  "network": {
+    "bandwidth_mbps": 100.0,
+    "burst_ms": 2.0,
+    "clients": {
+      "bytes_read": 822015252,
+      "requests": 996
+    },
+    "latency_ms": 20.0,
+    "profile": "typical",
+    "server": {
+      "body_bytes": 822506772,
+      "connections": 168,
+      "requests": 996,
+      "unreceived_bytes": 491520
+    },
+    "target": "simulated",
+    "user_agent": "cityparquet-bench-prep/1",
+    "whole_file_scenarios": "full-read,id-lookup"
+  },
+  "profile": "smoke",
+  "result": {
+    "csv": "/data2/hideba/cityparquet-paper/cityparquet/benchmark/runs/network/smoke/typical/rotterdam_delfshaven.csv",
+    "files_sha256": {
+      "rotterdam_delfshaven.csv": "332ca32675d8776d2541098fc823fccda5173a9079d5637e63bbf3a05a9244dd",
+      "rotterdam_delfshaven.csv.params.json": "0c1655c551581767c366f7aaffd4fe5df1db5cb898b4d7678efc80607ee184eb",
+      "rotterdam_delfshaven.csv.samples.json": "b7f608ef599433e5c933c91d37fee3e8b522c79317e97e09bfc1032bbf2c7e28"
+    },
+    "params_sha256": "0c1655c551581767c366f7aaffd4fe5df1db5cb898b4d7678efc80607ee184eb"
+  },
+  "schema": 1,
+  "smoke": true,
+  "source": {
+    "path": "/data2/hideba/cityparquet-paper/cityparquet/benchmark/runs/data/benchmark/rotterdam_delfshaven.city.json",
+    "sha256": "958460c670b4cb85a9159d1e5e566905fba8812864f64b554ecad38333badcf6"
+  },
+  "tools": {
+    "cityparquet": "unavailable",
+    "cjseq": "cjseq 0.3.1",
+    "fcb": "fcb 0.7.8",
+    "rust": "rustc 1.93.1 (01f6ddf75 2026-02-11)"
+  }
+}
