@@ -22,12 +22,13 @@ On this machine the data and output root is
 | `formats/results/`, `formats/bloom_results/`      | Full format, size and bloom measurements                          |
 | `formats/{quick,short,smoke}/`                    | The same families under the `quick`, `short` and `smoke` profiles |
 | `databases/{prepared,results,quick,short,smoke}/` | Database lifecycle inputs and measurements                        |
+| `network/<suite-profile>/<network-profile>/`      | Network-family measurements, per dataset                          |
 | `summary/{full,short,smoke}/`                     | Rendered figures and combined HTML                                |
 
 Benchmark inputs, derived artefacts, results and rendered summaries are generated
-beneath this ignored directory. Only the full profile's result directories and
-`summary/full/` are re-included in git, so that the run on the benchmark host can
-be committed; no results are committed before it. The paper checkout may explicitly export figures
+beneath this ignored directory. Only the full profile's result directories,
+`network/` (under every suite profile) and `summary/full/` are re-included in
+git, so that the run on the benchmark host can be committed; no results are committed before it. The paper checkout may explicitly export figures
 to `paper/assets/bench/`.
 
 ## The hosted corpus
