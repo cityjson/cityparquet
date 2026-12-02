@@ -146,7 +146,7 @@
     },
     "memory": {
       "mem_total_bytes": 540725055488,
-      "mem_available_bytes_at_start": 519952965632,
+      "mem_available_bytes_at_start": 505484230656,
       "status": "recorded"
     },
     "max_load": {
@@ -166,9 +166,9 @@
           "format": "citygml",
           "scenario": "full-read",
           "query_tag": "",
-          "load1_max": 9.65,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 519700516864,
+          "load1_max": 15.41,
+          "runnable_max": 24,
+          "mem_available_min_bytes": 505307672576,
           "busy": false
         },
         {
@@ -176,9 +176,9 @@
           "format": "citygml",
           "scenario": "id-lookup",
           "query_tag": "id-10pct",
-          "load1_max": 9.73,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 519796813824,
+          "load1_max": 15.22,
+          "runnable_max": 20,
+          "mem_available_min_bytes": 505351888896,
           "busy": false
         },
         {
@@ -186,9 +186,9 @@
           "format": "citygml",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 9.47,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 519898927104,
+          "load1_max": 15.78,
+          "runnable_max": 18,
+          "mem_available_min_bytes": 505277480960,
           "busy": false
         },
         {
@@ -196,9 +196,9 @@
           "format": "citygml",
           "scenario": "id-lookup",
           "query_tag": "id-90pct",
-          "load1_max": 8.93,
-          "runnable_max": 10,
-          "mem_available_min_bytes": 519683801088,
+          "load1_max": 15.12,
+          "runnable_max": 27,
+          "mem_available_min_bytes": 505415872512,
           "busy": false
         },
         {
@@ -206,9 +206,9 @@
           "format": "citygml",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 9.38,
-          "runnable_max": 13,
-          "mem_available_min_bytes": 519855472640,
+          "load1_max": 15.01,
+          "runnable_max": 17,
+          "mem_available_min_bytes": 505346453504,
           "busy": false
         },
         {
@@ -216,39 +216,39 @@
           "format": "cityjson",
           "scenario": "full-read",
           "query_tag": "",
-          "load1_max": 9.12,
-          "runnable_max": 13,
-          "mem_available_min_bytes": 519288696832,
-          "busy": false
-        },
-        {
-          "dataset": "helsinki.city.json",
-          "format": "cityjson",
-          "scenario": "id-lookup",
-          "query_tag": "id-10pct",
-          "load1_max": 9.97,
-          "runnable_max": 10,
-          "mem_available_min_bytes": 519427579904,
-          "busy": false
-        },
-        {
-          "dataset": "helsinki.city.json",
-          "format": "cityjson",
-          "scenario": "id-lookup",
-          "query_tag": "id-50pct",
-          "load1_max": 9.17,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 519195037696,
-          "busy": false
-        },
-        {
-          "dataset": "helsinki.city.json",
-          "format": "cityjson",
-          "scenario": "id-lookup",
-          "query_tag": "id-90pct",
-          "load1_max": 8.13,
+          "load1_max": 13.89,
           "runnable_max": 15,
-          "mem_available_min_bytes": 519171584000,
+          "mem_available_min_bytes": 504884973568,
+          "busy": false
+        },
+        {
+          "dataset": "helsinki.city.json",
+          "format": "cityjson",
+          "scenario": "id-lookup",
+          "query_tag": "id-10pct",
+          "load1_max": 15.76,
+          "runnable_max": 16,
+          "mem_available_min_bytes": 504744062976,
+          "busy": false
+        },
+        {
+          "dataset": "helsinki.city.json",
+          "format": "cityjson",
+          "scenario": "id-lookup",
+          "query_tag": "id-50pct",
+          "load1_max": 14.52,
+          "runnable_max": 22,
+          "mem_available_min_bytes": 504665468928,
+          "busy": false
+        },
+        {
+          "dataset": "helsinki.city.json",
+          "format": "cityjson",
+          "scenario": "id-lookup",
+          "query_tag": "id-90pct",
+          "load1_max": 13.83,
+          "runnable_max": 42,
+          "mem_available_min_bytes": 504417796096,
           "busy": false
         },
         {
@@ -256,9 +256,9 @@
           "format": "cityjson",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 8.96,
-          "runnable_max": 12,
-          "mem_available_min_bytes": 519152365568,
+          "load1_max": 15.97,
+          "runnable_max": 26,
+          "mem_available_min_bytes": 504610070528,
           "busy": false
         },
         {
@@ -266,9 +266,9 @@
           "format": "cityjsonseq",
           "scenario": "full-read",
           "query_tag": "",
-          "load1_max": 9.13,
-          "runnable_max": 12,
-          "mem_available_min_bytes": 519262904320,
+          "load1_max": 15.04,
+          "runnable_max": 20,
+          "mem_available_min_bytes": 504582475776,
           "busy": false
         },
         {
@@ -276,9 +276,9 @@
           "format": "cityjsonseq",
           "scenario": "id-lookup",
           "query_tag": "id-10pct",
-          "load1_max": 9.0,
-          "runnable_max": 6,
-          "mem_available_min_bytes": 519263924224,
+          "load1_max": 17.06,
+          "runnable_max": 20,
+          "mem_available_min_bytes": 504712843264,
           "busy": false
         },
         {
@@ -286,9 +286,9 @@
           "format": "cityjsonseq",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 10.72,
-          "runnable_max": 12,
-          "mem_available_min_bytes": 519612395520,
+          "load1_max": 17.63,
+          "runnable_max": 17,
+          "mem_available_min_bytes": 504972800000,
           "busy": false
         },
         {
@@ -296,9 +296,9 @@
           "format": "cityjsonseq",
           "scenario": "id-lookup",
           "query_tag": "id-90pct",
-          "load1_max": 9.53,
+          "load1_max": 16.6,
           "runnable_max": 17,
-          "mem_available_min_bytes": 519618801664,
+          "mem_available_min_bytes": 505051684864,
           "busy": false
         },
         {
@@ -306,9 +306,9 @@
           "format": "cityjsonseq",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 8.99,
-          "runnable_max": 17,
-          "mem_available_min_bytes": 519639150592,
+          "load1_max": 14.2,
+          "runnable_max": 16,
+          "mem_available_min_bytes": 505062694912,
           "busy": false
         },
         {
@@ -316,9 +316,9 @@
           "format": "flatcitybuf",
           "scenario": "full-read",
           "query_tag": "",
-          "load1_max": 9.16,
-          "runnable_max": 10,
-          "mem_available_min_bytes": 519610298368,
+          "load1_max": 14.01,
+          "runnable_max": 17,
+          "mem_available_min_bytes": 505037058048,
           "busy": false
         },
         {
@@ -326,9 +326,9 @@
           "format": "flatcitybuf",
           "scenario": "count",
           "query_tag": "",
-          "load1_max": 7.86,
-          "runnable_max": 8,
-          "mem_available_min_bytes": 519844331520,
+          "load1_max": 13.81,
+          "runnable_max": 13,
+          "mem_available_min_bytes": 505215815680,
           "busy": false
         },
         {
@@ -336,9 +336,9 @@
           "format": "flatcitybuf",
           "scenario": "bbox-query",
           "query_tag": "bbox-1pct",
-          "load1_max": 7.86,
-          "runnable_max": 8,
-          "mem_available_min_bytes": 519706013696,
+          "load1_max": 13.81,
+          "runnable_max": 22,
+          "mem_available_min_bytes": 505072881664,
           "busy": false
         },
         {
@@ -346,9 +346,9 @@
           "format": "flatcitybuf",
           "scenario": "bbox-query",
           "query_tag": "bbox-5pct",
-          "load1_max": 8.67,
-          "runnable_max": 12,
-          "mem_available_min_bytes": 519759560704,
+          "load1_max": 13.75,
+          "runnable_max": 14,
+          "mem_available_min_bytes": 505077010432,
           "busy": false
         },
         {
@@ -356,9 +356,9 @@
           "format": "flatcitybuf",
           "scenario": "bbox-query",
           "query_tag": "bbox-25pct",
-          "load1_max": 8.54,
-          "runnable_max": 13,
-          "mem_available_min_bytes": 519667781632,
+          "load1_max": 13.61,
+          "runnable_max": 16,
+          "mem_available_min_bytes": 505036902400,
           "busy": false
         },
         {
@@ -366,9 +366,9 @@
           "format": "flatcitybuf",
           "scenario": "attr-filter",
           "query_tag": "attr=Rakennusaine=Puu",
-          "load1_max": 8.12,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 519701188608,
+          "load1_max": 14.02,
+          "runnable_max": 14,
+          "mem_available_min_bytes": 504972042240,
           "busy": false
         },
         {
@@ -376,9 +376,9 @@
           "format": "flatcitybuf",
           "scenario": "attr-stats",
           "query_tag": "attr=measuredHeight",
-          "load1_max": 9.34,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 519658782720,
+          "load1_max": 13.75,
+          "runnable_max": 40,
+          "mem_available_min_bytes": 505167630336,
           "busy": false
         },
         {
@@ -386,59 +386,59 @@
           "format": "flatcitybuf",
           "scenario": "id-lookup",
           "query_tag": "id-10pct",
-          "load1_max": 9.15,
+          "load1_max": 13.04,
+          "runnable_max": 18,
+          "mem_available_min_bytes": 504997830656,
+          "busy": false
+        },
+        {
+          "dataset": "helsinki.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-50pct",
+          "load1_max": 13.04,
+          "runnable_max": 15,
+          "mem_available_min_bytes": 505110241280,
+          "busy": false
+        },
+        {
+          "dataset": "helsinki.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-90pct",
+          "load1_max": 16.56,
+          "runnable_max": 20,
+          "mem_available_min_bytes": 504981172224,
+          "busy": false
+        },
+        {
+          "dataset": "helsinki.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-miss",
+          "load1_max": 16.56,
+          "runnable_max": 31,
+          "mem_available_min_bytes": 505016176640,
+          "busy": false
+        },
+        {
+          "dataset": "helsinki.city.json",
+          "format": "cityparquet",
+          "scenario": "full-read",
+          "query_tag": "",
+          "load1_max": 13.5,
+          "runnable_max": 19,
+          "mem_available_min_bytes": 504946483200,
+          "busy": false
+        },
+        {
+          "dataset": "helsinki.city.json",
+          "format": "cityparquet",
+          "scenario": "count",
+          "query_tag": "",
+          "load1_max": 13.52,
           "runnable_max": 21,
-          "mem_available_min_bytes": 519982202880,
-          "busy": false
-        },
-        {
-          "dataset": "helsinki.city.json",
-          "format": "flatcitybuf",
-          "scenario": "id-lookup",
-          "query_tag": "id-50pct",
-          "load1_max": 9.22,
-          "runnable_max": 25,
-          "mem_available_min_bytes": 519917580288,
-          "busy": false
-        },
-        {
-          "dataset": "helsinki.city.json",
-          "format": "flatcitybuf",
-          "scenario": "id-lookup",
-          "query_tag": "id-90pct",
-          "load1_max": 9.22,
-          "runnable_max": 14,
-          "mem_available_min_bytes": 519800213504,
-          "busy": false
-        },
-        {
-          "dataset": "helsinki.city.json",
-          "format": "flatcitybuf",
-          "scenario": "id-lookup",
-          "query_tag": "id-miss",
-          "load1_max": 9.48,
-          "runnable_max": 12,
-          "mem_available_min_bytes": 519598714880,
-          "busy": false
-        },
-        {
-          "dataset": "helsinki.city.json",
-          "format": "cityparquet",
-          "scenario": "full-read",
-          "query_tag": "",
-          "load1_max": 8.89,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 519685312512,
-          "busy": false
-        },
-        {
-          "dataset": "helsinki.city.json",
-          "format": "cityparquet",
-          "scenario": "count",
-          "query_tag": "",
-          "load1_max": 8.58,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 519804837888,
+          "mem_available_min_bytes": 505197232128,
           "busy": false
         },
         {
@@ -446,9 +446,9 @@
           "format": "cityparquet",
           "scenario": "bbox-query",
           "query_tag": "bbox-1pct",
-          "load1_max": 8.72,
-          "runnable_max": 17,
-          "mem_available_min_bytes": 519605088256,
+          "load1_max": 13.52,
+          "runnable_max": 51,
+          "mem_available_min_bytes": 504793608192,
           "busy": false
         },
         {
@@ -456,9 +456,9 @@
           "format": "cityparquet",
           "scenario": "bbox-query",
           "query_tag": "bbox-5pct",
-          "load1_max": 8.54,
-          "runnable_max": 14,
-          "mem_available_min_bytes": 519625146368,
+          "load1_max": 13.28,
+          "runnable_max": 17,
+          "mem_available_min_bytes": 504903065600,
           "busy": false
         },
         {
@@ -466,9 +466,9 @@
           "format": "cityparquet",
           "scenario": "bbox-query",
           "query_tag": "bbox-25pct",
-          "load1_max": 8.32,
-          "runnable_max": 10,
-          "mem_available_min_bytes": 519676088320,
+          "load1_max": 12.9,
+          "runnable_max": 16,
+          "mem_available_min_bytes": 504810106880,
           "busy": false
         },
         {
@@ -476,9 +476,9 @@
           "format": "cityparquet",
           "scenario": "attr-filter",
           "query_tag": "attr=Rakennusaine=Puu",
-          "load1_max": 8.42,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 519743205376,
+          "load1_max": 13.74,
+          "runnable_max": 20,
+          "mem_available_min_bytes": 504859168768,
           "busy": false
         },
         {
@@ -486,9 +486,9 @@
           "format": "cityparquet",
           "scenario": "attr-stats",
           "query_tag": "attr=measuredHeight",
-          "load1_max": 8.42,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 519704522752,
+          "load1_max": 13.74,
+          "runnable_max": 10,
+          "mem_available_min_bytes": 504994824192,
           "busy": false
         },
         {
@@ -496,9 +496,9 @@
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-10pct",
-          "load1_max": 8.43,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 519624171520,
+          "load1_max": 13.74,
+          "runnable_max": 9,
+          "mem_available_min_bytes": 504935559168,
           "busy": false
         },
         {
@@ -506,9 +506,9 @@
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 7.82,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 519631720448,
+          "load1_max": 13.54,
+          "runnable_max": 13,
+          "mem_available_min_bytes": 504967045120,
           "busy": false
         },
         {
@@ -516,9 +516,9 @@
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-90pct",
-          "load1_max": 7.48,
-          "runnable_max": 13,
-          "mem_available_min_bytes": 519686426624,
+          "load1_max": 14.71,
+          "runnable_max": 34,
+          "mem_available_min_bytes": 504975011840,
           "busy": false
         },
         {
@@ -526,9 +526,9 @@
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 7.12,
-          "runnable_max": 10,
-          "mem_available_min_bytes": 519600361472,
+          "load1_max": 14.42,
+          "runnable_max": 16,
+          "mem_available_min_bytes": 504971542528,
           "busy": false
         }
       ]

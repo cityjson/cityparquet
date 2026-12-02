@@ -134,7 +134,7 @@
     },
     "memory": {
       "mem_total_bytes": 540725055488,
-      "mem_available_bytes_at_start": 518478409728,
+      "mem_available_bytes_at_start": 506431885312,
       "status": "recorded"
     },
     "max_load": {
@@ -154,9 +154,9 @@
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 8.8,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 518505496576,
+          "load1_max": 13.83,
+          "runnable_max": 15,
+          "mem_available_min_bytes": 506325479424,
           "busy": false
         },
         {
@@ -164,9 +164,9 @@
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 8.53,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 518316535808,
+          "load1_max": 13.79,
+          "runnable_max": 32,
+          "mem_available_min_bytes": 506290102272,
           "busy": false
         },
         {
@@ -174,9 +174,9 @@
           "format": "cityparquet",
           "scenario": "feature-lookup",
           "query_tag": "feature-50pct",
-          "load1_max": 8.57,
-          "runnable_max": 10,
-          "mem_available_min_bytes": 518274879488,
+          "load1_max": 13.79,
+          "runnable_max": 18,
+          "mem_available_min_bytes": 506344955904,
           "busy": false
         },
         {
@@ -184,9 +184,9 @@
           "format": "cityparquet",
           "scenario": "feature-lookup",
           "query_tag": "feature-miss",
-          "load1_max": 8.31,
-          "runnable_max": 10,
-          "mem_available_min_bytes": 518282719232,
+          "load1_max": 13.42,
+          "runnable_max": 16,
+          "mem_available_min_bytes": 506482143232,
           "busy": false
         },
         {
@@ -194,9 +194,9 @@
           "format": "cityparquet",
           "scenario": "attr-lookup",
           "query_tag": "attr-identificatie-50pct;value-substituted",
-          "load1_max": 8.31,
-          "runnable_max": 15,
-          "mem_available_min_bytes": 518569156608,
+          "load1_max": 13.23,
+          "runnable_max": 24,
+          "mem_available_min_bytes": 506433036288,
           "busy": false
         },
         {
@@ -204,9 +204,9 @@
           "format": "cityparquet",
           "scenario": "attr-lookup",
           "query_tag": "attr-identificatie-miss",
-          "load1_max": 8.31,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 518600105984,
+          "load1_max": 13.23,
+          "runnable_max": 22,
+          "mem_available_min_bytes": 506318069760,
           "busy": false
         },
         {
@@ -214,9 +214,9 @@
           "format": "cityparquet+nobloom",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 8.2,
-          "runnable_max": 16,
-          "mem_available_min_bytes": 518419611648,
+          "load1_max": 13.49,
+          "runnable_max": 19,
+          "mem_available_min_bytes": 506456596480,
           "busy": false
         },
         {
@@ -224,9 +224,9 @@
           "format": "cityparquet+nobloom",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 7.86,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 518361235456,
+          "load1_max": 13.37,
+          "runnable_max": 26,
+          "mem_available_min_bytes": 506477355008,
           "busy": false
         },
         {
@@ -234,9 +234,9 @@
           "format": "cityparquet+nobloom",
           "scenario": "feature-lookup",
           "query_tag": "feature-50pct",
-          "load1_max": 7.88,
-          "runnable_max": 10,
-          "mem_available_min_bytes": 518350098432,
+          "load1_max": 13.18,
+          "runnable_max": 24,
+          "mem_available_min_bytes": 506342301696,
           "busy": false
         },
         {
@@ -244,9 +244,9 @@
           "format": "cityparquet+nobloom",
           "scenario": "feature-lookup",
           "query_tag": "feature-miss",
-          "load1_max": 8.31,
-          "runnable_max": 13,
-          "mem_available_min_bytes": 518498545664,
+          "load1_max": 12.72,
+          "runnable_max": 18,
+          "mem_available_min_bytes": 506389696512,
           "busy": false
         },
         {
@@ -254,9 +254,9 @@
           "format": "cityparquet+nobloom",
           "scenario": "attr-lookup",
           "query_tag": "attr-identificatie-50pct;value-substituted",
-          "load1_max": 8.31,
-          "runnable_max": 13,
-          "mem_available_min_bytes": 518397251584,
+          "load1_max": 12.99,
+          "runnable_max": 17,
+          "mem_available_min_bytes": 506546147328,
           "busy": false
         },
         {
@@ -264,9 +264,9 @@
           "format": "cityparquet+nobloom",
           "scenario": "attr-lookup",
           "query_tag": "attr-identificatie-miss",
-          "load1_max": 8.31,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 518432579584,
+          "load1_max": 12.99,
+          "runnable_max": 29,
+          "mem_available_min_bytes": 506437353472,
           "busy": false
         }
       ]

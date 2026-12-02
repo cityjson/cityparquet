@@ -1,6 +1,6 @@
 # Measurement host
 
-Captured by benchmark/scripts/machine_record.sh at 2026-11-24T14:40:09Z.
+Captured by benchmark/scripts/machine_record.sh at 2026-11-30T05:58:11Z.
 
 ```
 Linux 6.8.0-147-generic x86_64
@@ -20,10 +20,10 @@ Socket(s):                               2
 Stepping:                                0
 Frequency boost:                         enabled
                total        used        free      shared  buff/cache   available
-Mem:     540725055488 21944152064 22297051136  2031689728 503786676224 518780903424
+Mem:     540725055488 33963126784 243996676096  8114737152 276164784128 506761928704
 rustc 1.93.1 (01f6ddf75 2026-02-11)
 cargo 1.93.1 (083ac5135 2025-12-15)
-git abae184fb5d4e516e87badcaf520873cf3108b06
+git c7bb132b6d72470746d72b3bf0ddf0476b0cccde
 ```
 
 ## Isolation
@@ -44,9 +44,9 @@ that run under `isolation`.
 | CPU governor      | schedutil                                                                                                    |
 | SMT               | 1 (/sys/devices/system/cpu/smt/active: 1 = on)                                                               |
 | Kernel            | Linux 6.8.0-147-generic                                                                                      |
-| Other users' CPU  | 846.9% (summed ps pcpu)                                                                                      |
+| Other users' CPU  | 1423.0% (summed ps pcpu)                                                                                     |
 | MemTotal          | 540725055488 bytes                                                                                           |
-| MemAvailable      | 518759211008 bytes (at start)                                                                                |
+| MemAvailable      | 506763362304 bytes (at start)                                                                                |
 
 ## Tool versions
 
