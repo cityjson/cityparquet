@@ -50,6 +50,10 @@ def build_features(con: duckdb.DuckDBPyConnection,
         )
 
     geom = f"geometry_{suffix}"
+    # ST_3DVolume raises on a solid that is not closed, is not manifold or has
+    # self-intersecting faces, and ST_3DSurfaceArea on one with degenerate
+    # faces. TRY turns that into NULL, and a building with any such part
+    # reports NULL rather than a sum over its remaining parts.
     refs = ", ".join(f"any_value(b.{r}) AS {r}" for r in _REFS)
     query = f"""
         WITH parts AS (
@@ -60,8 +64,8 @@ def build_features(con: duckdb.DuckDBPyConnection,
         ),
         metrics AS (
           SELECT building_id,
-                 ST_3DVolume(solid) AS v,
-                 ST_3DSurfaceArea(solid) AS a,
+                 TRY(ST_3DVolume(solid)) AS v,
+                 TRY(ST_3DSurfaceArea(solid)) AS a,
                  ST_3DFootprintArea(solid) AS fp,
                  ST_3DZMin(solid) AS zmin,
                  ST_3DZMax(solid) AS zmax,
@@ -72,9 +76,10 @@ def build_features(con: duckdb.DuckDBPyConnection,
         SELECT m.building_id,
                any_value(b.oorspronkelijkbouwjaar) AS year,
                count(*) AS n_parts,
-               sum(m.v) AS volume_m3,
-               sum(m.a) AS envelope_m2,
-               sum(m.a) / nullif(sum(m.v), 0) AS sv_ratio,
+               CASE WHEN count(m.v) = count(*) THEN sum(m.v) END AS volume_m3,
+               CASE WHEN count(m.a) = count(*) THEN sum(m.a) END AS envelope_m2,
+               CASE WHEN count(m.v) = count(*) AND count(m.a) = count(*)
+                    THEN sum(m.a) / nullif(sum(m.v), 0) END AS sv_ratio,
                sum(m.fp) AS footprint_m2,
                max(m.zmax) - min(m.zmin) AS height_m,
                bool_and(m.closed) AS is_closed,
