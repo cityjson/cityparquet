@@ -3,8 +3,9 @@
 Usage: uv run --no-dev python scripts/demo_3dbag.py OUT_DIR [--url URL]
 
 Step 1 reads the envelope inputs that 3DBAG records as attributes for every
-building in the country. Step 2 extracts a 1 km window in Delft with all
-columns and geometry, as input for `energy features`. Each step writes its
+building in the country. Step 2 aggregates them to cells of 1 km for a
+national map. Step 3 extracts a 1 km window in Delft with all columns and
+geometry, as input for `energy features`. Each step writes its
 result and the DuckDB profile (time, bytes fetched, request counts) to OUT_DIR.
 """
 from __future__ import annotations
@@ -28,6 +29,21 @@ COPY (
          b3_opp_grond AS ground_m2
   FROM read_parquet('{url}')
   WHERE object_type = 'Building'
+) TO '{out}' (FORMAT parquet)
+"""
+
+# One row per cell of 1 km: the number of buildings, their volume and their
+# median construction year, for a national map.
+GRID = """
+COPY (
+  SELECT floor((bbox.xmin + bbox.xmax) / 2000)::INTEGER AS cell_x,
+         floor((bbox.ymin + bbox.ymax) / 2000)::INTEGER AS cell_y,
+         count(*) AS n_buildings,
+         sum(b3_volume_lod22) AS volume_m3,
+         median(oorspronkelijkbouwjaar) AS median_year
+  FROM read_parquet('{url}')
+  WHERE object_type = 'Building'
+  GROUP BY ALL
 ) TO '{out}' (FORMAT parquet)
 """
 
@@ -64,20 +80,22 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("out_dir", type=Path)
     parser.add_argument("--url", default=URL)
+    parser.add_argument("--only", choices=("national", "grid", "window"),
+                        help="run one step instead of all three")
     args = parser.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     (args.out_dir / "window").mkdir(exist_ok=True)
 
-    national = args.out_dir / "national_inputs.parquet"
-    window = args.out_dir / "window" / "building.parquet"
-    run("national", NATIONAL.format(url=args.url, out=national), args.out_dir)
-    run("window", WINDOW.format(url=args.url, out=window), args.out_dir)
-
-    con = duckdb.connect()
-    print("national rows, with a volume:", con.sql(
-        f"SELECT count(*), count(volume_m3) FROM '{national}'").fetchall()[0])
-    print("window rows by type:", con.sql(
-        f"SELECT object_type, count(*) FROM '{window}' GROUP BY 1 ORDER BY 1").fetchall())
+    outputs = {
+        "national": (NATIONAL, args.out_dir / "national_inputs.parquet"),
+        "grid": (GRID, args.out_dir / "national_grid.parquet"),
+        "window": (WINDOW, args.out_dir / "window" / "building.parquet"),
+    }
+    for name, (sql, out) in outputs.items():
+        if args.only in (None, name):
+            run(name, sql.format(url=args.url, out=out), args.out_dir)
+            print(f"{name} rows:", duckdb.sql(
+                f"SELECT count(*) FROM '{out}'").fetchall()[0][0])
 
 
 if __name__ == "__main__":
