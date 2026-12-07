@@ -23,6 +23,15 @@ conditions it was measured under (`meta.conditions`: attribute predicates,
 achieved window selectivities, thread configurations), and the three tables; it
 has no external dependencies.
 
+`paper/` holds the manuscript's charts (`benchviz/paper.py`): plain bar charts on
+a white background with a small legend and no title, footnote or printed factor,
+because the manuscript's caption explains them. Each file shows one quantity on
+the slice dataset: `read_time`, `network_time`, `network_bytes`, `db_storage`
+and `db_query_time`. Memory is measured and stays in the tables and heatmaps,
+but has no chart here, and the database chart shows the single-thread run only.
+A hatched bar is a whole-file reader's read-all value standing in for a query it
+answers by the same full pass.
+
 The format comparison's baseline is CityGML (`meta.baseline`). Every relative
 value is a **factor**, CityGML's value divided by the format's — read time,
 read peak RSS and on-disk bytes alike — so a larger factor is better and a
