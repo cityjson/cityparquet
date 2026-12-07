@@ -103,6 +103,17 @@ def _save(fig: plt.Figure, name: str, out: Path) -> list[Path]:
     return files
 
 
+def _value(value: float) -> str:
+    """Three significant figures, with thousands separators and no exponent."""
+    if value >= 100:
+        return f"{value:,.0f}"
+    if value >= 10:
+        return f"{value:.1f}"
+    if value >= 1:
+        return f"{value:.2f}"
+    return f"{value:.3f}" if value >= 0.01 else f"{value:.4f}"
+
+
 def _grouped(
     ax: Axes,
     groups: list[str],
@@ -134,6 +145,19 @@ def _grouped(
                 hatch=REUSED_HATCH if reused else None,
                 zorder=2,
             )
+            if not reused:
+                # The measured value, upright above its bar; a reused bar
+                # repeats the value printed on the read-all bar.
+                ax.text(
+                    position + offset,
+                    value * 1.12,
+                    _value(value),
+                    rotation=90,
+                    ha="center",
+                    va="bottom",
+                    fontsize=6,
+                    color=INK,
+                )
         handles.append(Patch(facecolor=colour, edgecolor=INK, linewidth=0.4, label=label))
     if any_reused and reused_label:
         handles.append(
@@ -141,6 +165,8 @@ def _grouped(
         )
     ax.set_yscale("log")
     ax.set_ylabel(ylabel)
+    low, high = ax.get_ylim()
+    ax.set_ylim(low, high * 5)  # room for the printed values
     ax.set_xticks(range(len(groups)), groups)
     ax.tick_params(axis="x", length=0)
     ax.yaxis.grid(True, color=RULE, linewidth=0.5, zorder=0)
