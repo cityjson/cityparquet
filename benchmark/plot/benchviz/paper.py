@@ -61,9 +61,9 @@ DATABASE_LABELS = {
 }
 DATABASE_QUERIES = (
     ("geometry-scan", "Read all\ngeometry"),
-    ("bbox-1pct", "Spatial,\n1 %"),
-    ("bbox-5pct", "Spatial,\n5 %"),
-    ("bbox-25pct", "Spatial,\n25 %"),
+    # The 5 % and 25 % windows are measured and stay in the tables; the
+    # manuscript chart shows one window.
+    ("bbox-1pct", "Spatial\nwindow, 1 %"),
     ("attr-filter", "Attribute\nfilter"),
     ("attr-range", "Attribute\nrange"),
     ("attr-stats", "Attribute\nstatistics"),
