@@ -733,6 +733,10 @@ citylake-check:
 usecase-energy-test:
     cd usecase/energy && uv run pytest
 
+# run the morphology use-case tool's tests
+usecase-morphology-test:
+    cd usecase/morphology && uv run pytest
+
 # extract features from a CityParquet package: just usecase-energy-features IN OUT
 usecase-energy-features input output="features.parquet":
     cd usecase/energy && uv run energy features --input '{{input}}' --output '{{output}}'

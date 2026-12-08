@@ -18,6 +18,7 @@ Every tool is its own `uv` project, one directory per use case:
 | Directory  | Problem                                                                          |
 | ---------- | --------------------------------------------------------------------------------- |
 | `energy/`  | UBEM envelope-feature extraction and degree-day retrofit screening for buildings |
+| `morphology/` | 3D shape indices of buildings (hemisphericality, cubeness) for urban morphology |
 
 ## Where the rationale lives
 
