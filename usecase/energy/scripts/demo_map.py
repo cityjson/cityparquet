@@ -4,8 +4,9 @@ Usage: uv run --no-dev --with matplotlib --with shapely python scripts/demo_map.
            GRID_PARQUET WINDOW_PARQUET FEATURES_PARQUET OUT_STEM
 
 Panel (a) is the national grid: the median construction year of the buildings
-in each cell of 1 km. Panel (b) is the Delft window: each building footprint,
-coloured by the ratio of envelope area to volume computed from its LoD 2.2 solid.
+in each cell of 1 km. Panels (b) and (c) are the Delft window: each building
+footprint, coloured by its construction year and by the ratio of envelope area
+to volume computed from its LoD 2.2 solid.
 """
 from __future__ import annotations
 
@@ -24,12 +25,30 @@ from shapely import from_wkb
 WINDOW = (84000, 446000, 85000, 447000)
 
 
+def draw_window(ax, polygons, values, cmap, limits, title):
+    drawn = PolyCollection(polygons, array=np.ma.masked_invalid(values),
+                           cmap=cmap, linewidths=0)
+    drawn.set_clim(*limits)
+    drawn.cmap.set_bad("#bbbbbb")
+    ax.add_collection(drawn)
+    ax.set_xlim(WINDOW[0] - 60, WINDOW[2] + 60)
+    ax.set_ylim(WINDOW[1] - 60, WINDOW[3] + 60)
+    ax.set_aspect("equal")
+    ax.set_axis_off()
+    ax.set_title(title, loc="left")
+    ax.plot([WINDOW[0], WINDOW[0] + 200], [WINDOW[1] - 40] * 2, color="black",
+            linewidth=1.0)
+    ax.text(WINDOW[0] + 100, WINDOW[1] - 50, "200 m", ha="center", va="top")
+    return drawn
+
+
 def main() -> None:
     grid_path, window_path, features_path, out_stem = sys.argv[1:5]
     con = duckdb.connect()
     plt.rcParams.update({"font.size": 7, "font.family": "sans-serif"})
-    fig, (ax_a, ax_b) = plt.subplots(
-        1, 2, figsize=(7.0, 3.9), gridspec_kw={"width_ratios": [1, 1.05]})
+    fig, (ax_a, ax_b, ax_c) = plt.subplots(
+        1, 3, figsize=(7.2, 3.0), layout="constrained",
+        gridspec_kw={"width_ratios": [0.86, 1, 1]})
 
     cells = con.sql(
         f"SELECT cell_x, cell_y, median_year FROM '{grid_path}' "
@@ -38,53 +57,47 @@ def main() -> None:
     image = np.full((cells["cell_y"].max() - y0 + 1,
                      cells["cell_x"].max() - x0 + 1), np.nan)
     image[cells["cell_y"] - y0, cells["cell_x"] - x0] = cells["median_year"]
-    shown = ax_a.imshow(
+    ax_a.imshow(
         image, origin="lower", cmap="viridis", vmin=1900, vmax=2020,
         extent=(x0, x0 + image.shape[1], y0, y0 + image.shape[0]),
         interpolation="nearest")
     ax_a.add_patch(Rectangle((WINDOW[0] / 1000 - 4, WINDOW[1] / 1000 - 4), 9, 9,
                              fill=False, edgecolor="#d62728", linewidth=1.0))
-    ax_a.annotate("Delft", (WINDOW[0] / 1000 - 5, WINDOW[1] / 1000 + 0.5),
+    ax_a.annotate("Delft", (WINDOW[0] / 1000 - 10, WINDOW[1] / 1000 + 0.5),
                   ha="right", va="center", color="#d62728")
     ax_a.set_aspect("equal")
     ax_a.set_axis_off()
-    ax_a.set_title("(a) Median construction year per 1 km cell", loc="left")
-    bar = fig.colorbar(shown, ax=ax_a, fraction=0.035, pad=0.02, extend="both")
-    bar.outline.set_visible(False)
+    ax_a.set_title("(a) Median construction year,\ncells of 1 km", loc="left")
 
     rows = con.sql(f"""
-        SELECT w.geometry_lod0_0, f.sv_ratio
+        SELECT w.geometry_lod0_0, w.oorspronkelijkbouwjaar, f.sv_ratio
         FROM '{window_path}' w LEFT JOIN '{features_path}' f
           ON f.building_id = w.id
         WHERE w.object_type = 'Building' AND w.geometry_lod0_0 IS NOT NULL
     """).fetchall()
-    polygons, values = [], []
-    for wkb, ratio in rows:
+    polygons, years, ratios = [], [], []
+    for wkb, year, ratio in rows:
         geometry = from_wkb(bytes(wkb))
-        parts = getattr(geometry, "geoms", [geometry])
-        for part in parts:
+        for part in getattr(geometry, "geoms", [geometry]):
             polygons.append(np.asarray(part.exterior.coords)[:, :2])
-            values.append(np.nan if ratio is None else ratio)
-    values = np.asarray(values)
-    drawn = PolyCollection(polygons, array=np.ma.masked_invalid(values),
-                           cmap="magma_r", linewidths=0)
-    drawn.set_clim(0.2, 1.2)
-    drawn.cmap.set_bad("#bbbbbb")
-    ax_b.add_collection(drawn)
-    ax_b.set_xlim(WINDOW[0] - 60, WINDOW[2] + 60)
-    ax_b.set_ylim(WINDOW[1] - 60, WINDOW[3] + 60)
-    ax_b.set_aspect("equal")
-    ax_b.set_axis_off()
-    ax_b.set_title("(b) Envelope area per volume (m²/m³), Delft", loc="left")
-    ax_b.plot([WINDOW[0], WINDOW[0] + 200], [WINDOW[1] - 40] * 2, color="black",
-              linewidth=1.0)
-    ax_b.text(WINDOW[0] + 100, WINDOW[1] - 50, "200 m", ha="center", va="top")
-    bar = fig.colorbar(drawn, ax=ax_b, fraction=0.035, pad=0.02, extend="both")
+            years.append(np.nan if year is None else year)
+            ratios.append(np.nan if ratio is None else ratio)
+
+    by_year = draw_window(ax_b, polygons, np.asarray(years, dtype=float),
+                          "viridis", (1900, 2020),
+                          "(b) Construction year,\nbuildings in Delft")
+    bar = fig.colorbar(by_year, ax=[ax_a, ax_b], location="bottom",
+                       fraction=0.04, pad=0.02, shrink=0.6, extend="both")
+    bar.outline.set_visible(False)
+    by_ratio = draw_window(ax_c, polygons, np.asarray(ratios, dtype=float),
+                           "magma_r", (0.2, 1.2),
+                           "(c) Envelope area per volume (m²/m³),\nbuildings in Delft")
+    bar = fig.colorbar(by_ratio, ax=ax_c, location="bottom",
+                       fraction=0.04, pad=0.02, shrink=0.8, extend="both")
     bar.outline.set_visible(False)
 
-    fig.tight_layout()
-    fig.savefig(out_stem + ".png", dpi=300)
-    fig.savefig(out_stem + ".svg")
+    fig.savefig(out_stem + ".png", dpi=300, bbox_inches="tight", pad_inches=0.05)
+    fig.savefig(out_stem + ".svg", bbox_inches="tight", pad_inches=0.05)
 
 
 if __name__ == "__main__":
