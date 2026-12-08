@@ -1,0 +1,597 @@
+{
+  "dataset": "nyc_da13_buildings.city.json",
+  "windows": [
+    {
+      "tag": "bbox-1pct",
+      "target": 0.01,
+      "achieved": 0.010009673213609791,
+      "window": [
+        998118.8615000001,
+        229971.573,
+        -9.29362,
+        999422.882,
+        232114.699,
+        685.65562
+      ],
+      "approx": false,
+      "objects": 238,
+      "features": 238
+    },
+    {
+      "tag": "bbox-5pct",
+      "target": 0.05,
+      "achieved": 0.050006308617571604,
+      "window": [
+        997427.6395,
+        228837.1105,
+        -9.29362,
+        1000113.0785000001,
+        233248.5865,
+        685.65562
+      ],
+      "approx": false,
+      "objects": 1189,
+      "features": 1189
+    },
+    {
+      "tag": "bbox-25pct",
+      "target": 0.25,
+      "achieved": 0.24998948563738066,
+      "window": [
+        995595.8795,
+        225826.9125,
+        -9.29362,
+        1001945.407,
+        236256.6305,
+        685.65562
+      ],
+      "approx": false,
+      "objects": 5944,
+      "features": 5944
+    }
+  ],
+  "id_probes": [
+    {
+      "tag": "id-10pct",
+      "id": "gml_TRUSDWNUMDSJGTJRBXEVQPIC3L07E7GXXOFP",
+      "present": true,
+      "substituted": false
+    },
+    {
+      "tag": "id-50pct",
+      "id": "gml_22UPKULP61HIY33RV1LF1DJYX3AWVD6KSQC0",
+      "present": true,
+      "substituted": false
+    },
+    {
+      "tag": "id-90pct",
+      "id": "gml_TGZ6HWHOMKIWHTBRBRQQUJEEL1PRR66B4Q6Y",
+      "present": true,
+      "substituted": false
+    },
+    {
+      "tag": "id-miss",
+      "id": "gml_I4TIUFCO6ACFEQX0O9893NJTO2TZHPCNOYL3-readbench-absent",
+      "present": false,
+      "substituted": false
+    }
+  ],
+  "attr_filter": {
+    "column": "BIN",
+    "pred": {
+      "eq": "1000000"
+    },
+    "matched": 173,
+    "share": 0.007275938932581907,
+    "hand_picked": true
+  },
+  "feature_probes": [
+    {
+      "tag": "feature-50pct",
+      "id": "gml_22UPKULP61HIY33RV1LF1DJYX3AWVD6KSQC0",
+      "present": true,
+      "substituted": false
+    },
+    {
+      "tag": "feature-miss",
+      "id": "gml_I4TIUFCO6ACFEQX0O9893NJTO2TZHPCNOYL3-readbench-absent",
+      "present": false,
+      "substituted": false
+    }
+  ],
+  "numeric_attr": null,
+  "cp_object_total": 23777,
+  "cp_feature_total": 23777,
+  "swap_xy": false,
+  "quantum": [
+    0.001,
+    0.001,
+    0.001
+  ],
+  "sampling": {
+    "repeat": 3,
+    "cell_budget_s": null,
+    "min_repeat": 3
+  },
+  "isolation": {
+    "command_prefix": [
+      "systemd-run",
+      "--user",
+      "--scope",
+      "--quiet",
+      "-p",
+      "MemoryMax=64000000000",
+      "--",
+      "numactl",
+      "--all",
+      "--physcpubind=33-63,96-127",
+      "--membind=1"
+    ],
+    "pinning": {
+      "requested": "auto",
+      "node": 1,
+      "tool": "numactl",
+      "child_cores": "33-63,96-127",
+      "coordinator_core": 32,
+      "status": "applied",
+      "memory_binding": "applied",
+      "coordinator_note": null,
+      "allowed_cpus": "0-127",
+      "cores_note": null
+    },
+    "coordinator_pinning": "applied",
+    "memory_max": {
+      "requested_bytes": 64000000000,
+      "status": "applied"
+    },
+    "memory": {
+      "mem_total_bytes": 540725055488,
+      "mem_available_bytes_at_start": 503662620672,
+      "status": "recorded"
+    },
+    "max_load": {
+      "requested": "auto",
+      "threshold": 32.0,
+      "node_cores": 64,
+      "total_cores": 128,
+      "wait_s": 600,
+      "status": "applied"
+    },
+    "load": {
+      "status": "recorded per sample",
+      "waits": [],
+      "cells": [
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "citygml",
+          "scenario": "full-read",
+          "query_tag": "",
+          "load1_max": 15.86,
+          "runnable_max": 23,
+          "mem_available_min_bytes": 503662620672,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "citygml",
+          "scenario": "id-lookup",
+          "query_tag": "id-10pct",
+          "load1_max": 15.94,
+          "runnable_max": 18,
+          "mem_available_min_bytes": 503823699968,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "citygml",
+          "scenario": "id-lookup",
+          "query_tag": "id-50pct",
+          "load1_max": 16.49,
+          "runnable_max": 15,
+          "mem_available_min_bytes": 503888097280,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "citygml",
+          "scenario": "id-lookup",
+          "query_tag": "id-90pct",
+          "load1_max": 15.25,
+          "runnable_max": 19,
+          "mem_available_min_bytes": 504074399744,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "citygml",
+          "scenario": "id-lookup",
+          "query_tag": "id-miss",
+          "load1_max": 16.82,
+          "runnable_max": 19,
+          "mem_available_min_bytes": 504145571840,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityjson",
+          "scenario": "full-read",
+          "query_tag": "",
+          "load1_max": 14.22,
+          "runnable_max": 19,
+          "mem_available_min_bytes": 505920004096,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityjson",
+          "scenario": "id-lookup",
+          "query_tag": "id-10pct",
+          "load1_max": 14.31,
+          "runnable_max": 12,
+          "mem_available_min_bytes": 505388826624,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityjson",
+          "scenario": "id-lookup",
+          "query_tag": "id-50pct",
+          "load1_max": 13.39,
+          "runnable_max": 21,
+          "mem_available_min_bytes": 505286541312,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityjson",
+          "scenario": "id-lookup",
+          "query_tag": "id-90pct",
+          "load1_max": 14.52,
+          "runnable_max": 30,
+          "mem_available_min_bytes": 505478496256,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityjson",
+          "scenario": "id-lookup",
+          "query_tag": "id-miss",
+          "load1_max": 13.27,
+          "runnable_max": 20,
+          "mem_available_min_bytes": 505545646080,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityjsonseq",
+          "scenario": "full-read",
+          "query_tag": "",
+          "load1_max": 14.02,
+          "runnable_max": 19,
+          "mem_available_min_bytes": 505919561728,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityjsonseq",
+          "scenario": "id-lookup",
+          "query_tag": "id-10pct",
+          "load1_max": 12.45,
+          "runnable_max": 21,
+          "mem_available_min_bytes": 506307166208,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityjsonseq",
+          "scenario": "id-lookup",
+          "query_tag": "id-50pct",
+          "load1_max": 12.97,
+          "runnable_max": 22,
+          "mem_available_min_bytes": 506515329024,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityjsonseq",
+          "scenario": "id-lookup",
+          "query_tag": "id-90pct",
+          "load1_max": 13.36,
+          "runnable_max": 17,
+          "mem_available_min_bytes": 506558935040,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityjsonseq",
+          "scenario": "id-lookup",
+          "query_tag": "id-miss",
+          "load1_max": 14.16,
+          "runnable_max": 13,
+          "mem_available_min_bytes": 506467258368,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "flatcitybuf",
+          "scenario": "full-read",
+          "query_tag": "",
+          "load1_max": 14.07,
+          "runnable_max": 27,
+          "mem_available_min_bytes": 506565885952,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "flatcitybuf",
+          "scenario": "count",
+          "query_tag": "",
+          "load1_max": 13.31,
+          "runnable_max": 22,
+          "mem_available_min_bytes": 506575097856,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "flatcitybuf",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-1pct",
+          "load1_max": 13.31,
+          "runnable_max": 25,
+          "mem_available_min_bytes": 506425933824,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "flatcitybuf",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-5pct",
+          "load1_max": 13.31,
+          "runnable_max": 13,
+          "mem_available_min_bytes": 506457051136,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "flatcitybuf",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-25pct",
+          "load1_max": 13.45,
+          "runnable_max": 41,
+          "mem_available_min_bytes": 506270175232,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "flatcitybuf",
+          "scenario": "attr-filter",
+          "query_tag": "attr=BIN=1000000",
+          "load1_max": 14.59,
+          "runnable_max": 20,
+          "mem_available_min_bytes": 506402533376,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-10pct",
+          "load1_max": 14.06,
+          "runnable_max": 18,
+          "mem_available_min_bytes": 506500968448,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-50pct",
+          "load1_max": 13.34,
+          "runnable_max": 18,
+          "mem_available_min_bytes": 506598330368,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-90pct",
+          "load1_max": 13.34,
+          "runnable_max": 18,
+          "mem_available_min_bytes": 506498506752,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-miss",
+          "load1_max": 12.52,
+          "runnable_max": 15,
+          "mem_available_min_bytes": 506505842688,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityparquet",
+          "scenario": "full-read",
+          "query_tag": "",
+          "load1_max": 14.68,
+          "runnable_max": 21,
+          "mem_available_min_bytes": 506484969472,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityparquet",
+          "scenario": "count",
+          "query_tag": "",
+          "load1_max": 14.89,
+          "runnable_max": 17,
+          "mem_available_min_bytes": 506501767168,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityparquet",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-1pct",
+          "load1_max": 15.06,
+          "runnable_max": 19,
+          "mem_available_min_bytes": 506528542720,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityparquet",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-5pct",
+          "load1_max": 15.14,
+          "runnable_max": 15,
+          "mem_available_min_bytes": 506552471552,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityparquet",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-25pct",
+          "load1_max": 15.61,
+          "runnable_max": 22,
+          "mem_available_min_bytes": 506318757888,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityparquet",
+          "scenario": "attr-filter",
+          "query_tag": "attr=BIN=1000000",
+          "load1_max": 15.32,
+          "runnable_max": 22,
+          "mem_available_min_bytes": 506380193792,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityparquet",
+          "scenario": "id-lookup",
+          "query_tag": "id-10pct",
+          "load1_max": 15.45,
+          "runnable_max": 23,
+          "mem_available_min_bytes": 506449420288,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityparquet",
+          "scenario": "id-lookup",
+          "query_tag": "id-50pct",
+          "load1_max": 15.45,
+          "runnable_max": 16,
+          "mem_available_min_bytes": 506458804224,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityparquet",
+          "scenario": "id-lookup",
+          "query_tag": "id-90pct",
+          "load1_max": 15.34,
+          "runnable_max": 14,
+          "mem_available_min_bytes": 506571370496,
+          "busy": false
+        },
+        {
+          "dataset": "nyc_da13_buildings.city.json",
+          "format": "cityparquet",
+          "scenario": "id-lookup",
+          "query_tag": "id-miss",
+          "load1_max": 14.37,
+          "runnable_max": 22,
+          "mem_available_min_bytes": 506629906432,
+          "busy": false
+        }
+      ]
+    }
+  },
+  "whole_file_derivation": {
+    "scenarios_measured": "full-read,id-lookup",
+    "formats": {
+      "citygml": {
+        "status": "derived",
+        "artefact_size": 568258538,
+        "requests": 1,
+        "samples_checked": 8,
+        "cells": [
+          "citygml/count",
+          "citygml/bbox-query/bbox-1pct",
+          "citygml/bbox-query/bbox-5pct",
+          "citygml/bbox-query/bbox-25pct",
+          "citygml/attr-filter/attr=BIN=1000000"
+        ]
+      },
+      "cityjson": {
+        "status": "derived",
+        "artefact_size": 110083137,
+        "requests": 1,
+        "samples_checked": 8,
+        "cells": [
+          "cityjson/count",
+          "cityjson/bbox-query/bbox-1pct",
+          "cityjson/bbox-query/bbox-5pct",
+          "cityjson/bbox-query/bbox-25pct",
+          "cityjson/attr-filter/attr=BIN=1000000"
+        ]
+      },
+      "cityjsonseq": {
+        "status": "derived",
+        "artefact_size": 100087976,
+        "requests": 1,
+        "samples_checked": 8,
+        "cells": [
+          "cityjsonseq/count",
+          "cityjsonseq/bbox-query/bbox-1pct",
+          "cityjsonseq/bbox-query/bbox-5pct",
+          "cityjsonseq/bbox-query/bbox-25pct",
+          "cityjsonseq/attr-filter/attr=BIN=1000000"
+        ]
+      }
+    },
+    "consistency_skipped": [
+      "citygml/count",
+      "citygml/bbox-query/bbox-1pct",
+      "citygml/bbox-query/bbox-5pct",
+      "citygml/bbox-query/bbox-25pct",
+      "citygml/attr-filter/attr=BIN=1000000",
+      "cityjson/count",
+      "cityjson/bbox-query/bbox-1pct",
+      "cityjson/bbox-query/bbox-5pct",
+      "cityjson/bbox-query/bbox-25pct",
+      "cityjson/attr-filter/attr=BIN=1000000",
+      "cityjsonseq/count",
+      "cityjsonseq/bbox-query/bbox-1pct",
+      "cityjsonseq/bbox-query/bbox-5pct",
+      "cityjsonseq/bbox-query/bbox-25pct",
+      "cityjsonseq/attr-filter/attr=BIN=1000000"
+    ]
+  },
+  "network": {
+    "profile": "typical",
+    "user_agent": "cityparquet-bench-prep/1",
+    "whole_file_scenarios": "full-read,id-lookup",
+    "target": "simulated",
+    "bandwidth_mbps": 100.0,
+    "latency_ms": 20.0,
+    "burst_ms": 2.0,
+    "clients": {
+      "requests": 2148,
+      "bytes_read": 13809424904
+    },
+    "server": {
+      "requests": 2148,
+      "body_bytes": 13810063880,
+      "connections": 172,
+      "unreceived_bytes": 638976
+    }
+  }
+}

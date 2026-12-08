@@ -32,6 +32,22 @@ def test_preparation_and_paper_figure_set(tmp_path: Path):
     assert not any("pareto" in name or "heatmap" in name for name in names)
 
 
+def test_the_manuscript_charts_show_one_quantity_each(tmp_path: Path):
+    bench = fixture_bench(tmp_path)
+    data, _ = prep.build(prep.Inputs(bench))
+    slice_id = data["datasets"][0]["id"]
+    data["meta"]["slice_dataset"] = slice_id
+    path = tmp_path / "bench_data.json"
+    path.write_text(prep.json.dumps(data), encoding="utf-8")
+    output = figures.main(path, tmp_path / "figures")
+    names = {p.name for p in (output / "paper").glob("*")}
+    assert {"read_time.svg", "read_time.png"} <= names
+    # Memory is measured but not drawn, and nothing combines two quantities.
+    assert not any("rss" in name or "memory" in name for name in names)
+    svg = (output / "paper" / "read_time.svg").read_text(encoding="utf-8")
+    assert "CityParquet" in svg and "Read time (s)" in svg
+
+
 def test_the_compression_table_beside_the_results_is_not_a_dataset(tmp_path: Path):
     """`bench-run --families sizes` leaves `compression.csv` next to the dataset
     CSVs; the loader must not read it as a dataset."""
