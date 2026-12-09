@@ -1,0 +1,2 @@
+# The compiled module inside the package, re-exported by its __init__.py and typed by cityparquet.pyi.
+cityparquet\.cityparquet
