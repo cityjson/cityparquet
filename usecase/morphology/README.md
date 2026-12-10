@@ -31,21 +31,34 @@ are left out.
 ## Run
 
 ```sh
-uv run morphology fetch OUT_DIR      # both queries against the hosted national 3DBAG
-uv run morphology indices OUT_DIR    # indices, and summary.json
+uv run morphology fetch OUT_DIR             # the two queries, three runs each
+uv run morphology solids OUT_DIR            # solids of 25 km by 18 km around Amsterdam
+uv run morphology solids OUT_DIR --country  # solids of the whole table
+uv run morphology indices OUT_DIR           # indices, and summary.json
 uv run --extra plot python scripts/figure.py OUT_DIR paper_figure
 ```
 
-`fetch` writes `national.parquet` and `window.parquet`, each with a
-`.profile.txt` holding the wall time and the DuckDB profile (bytes fetched,
-request counts). `--only national|window` runs one query, `--url` names
-another package and `--window XMIN YMIN XMAX YMAX` another rectangle, in the
-CRS of the package. The default window is 1 km in the centre of Amsterdam.
+`fetch` writes `national.parquet` and `window.parquet`. `--only
+national|window` runs one query, `--url` names another package and `--window
+XMIN YMIN XMAX YMAX` another rectangle, in the CRS of the package. The default
+window is 1 km in the centre of Amsterdam.
+
+`solids` measures the volume and the surface area of every building from its
+LoD 2.2 solids while the table is read, and writes one row per building to
+`solids_extent.parquet` or `solids_country.parquet`. `--extent XMIN YMIN XMAX
+YMAX` names another rectangle. The solids themselves are not kept.
+
+Every query runs on a new connection, `--repeat N` times (3 for `fetch`, 1 for
+`solids`). Each run leaves a `.profile.txt` with the wall time and the DuckDB
+profile, and `runs.json` records, per query, the run conditions (DuckDB
+version, threads, machine), the time, the bytes received and the GET requests
+of every run, and their medians.
 
 `indices` writes `national_indices.parquet` (one row per building),
 `window_indices.parquet` (one row per building of the window, with both
-paths) and `summary.json` (quartiles for the country, for the four cities of
-the study and for each of them, and the comparison of the two paths).
+paths), `solids_*_indices.parquet` if `solids` was run, and `summary.json`
+(quartiles for the country, for the four cities of the study and for each of
+them, and the comparison of the two paths for the window and for the solids).
 
 ## Verification
 

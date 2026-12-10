@@ -25,6 +25,15 @@ CITY_SQL = ("CASE regexp_extract(building_id, '([0-9]{4})[0-9]{12}$', 1) "
             + " ".join(f"WHEN '{code}' THEN '{name}'" for code, name in CITIES.items())
             + " END")
 
+# One row per building from a relation `parts(building_id, solid)`: the sum of
+# the volume and of the area of its parts, or NULL if a part has none.
+MEASURED_SQL = """SELECT building_id,
+                   CASE WHEN count(TRY(ST_3DVolume(solid))) = count(*)
+                        THEN sum(TRY(ST_3DVolume(solid))) END AS volume_m3,
+                   CASE WHEN count(TRY(ST_3DSurfaceArea(solid))) = count(*)
+                        THEN sum(TRY(ST_3DSurfaceArea(solid))) END AS area_m2
+            FROM parts GROUP BY building_id"""
+
 
 def connect() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
@@ -71,12 +80,7 @@ def window_indices(con: duckdb.DuckDBPyConnection, window: str, out: str) -> Non
                    ST_3DTryFromWKB(solid_wkb) AS solid
             FROM '{window}' WHERE solid_wkb IS NOT NULL
           ), measured AS (
-            SELECT building_id,
-                   CASE WHEN count(TRY(ST_3DVolume(solid))) = count(*)
-                        THEN sum(TRY(ST_3DVolume(solid))) END AS volume_m3,
-                   CASE WHEN count(TRY(ST_3DSurfaceArea(solid))) = count(*)
-                        THEN sum(TRY(ST_3DSurfaceArea(solid))) END AS area_m2
-            FROM parts GROUP BY building_id
+            {MEASURED_SQL}
           ), solid AS (
             SELECT *, {HEMISPHERICALITY_SQL} AS hemisphericality,
                    {CUBENESS_SQL} AS cubeness
@@ -99,6 +103,53 @@ def window_indices(con: duckdb.DuckDBPyConnection, window: str, out: str) -> Non
     """)
 
 
+def solids_indices(con: duckdb.DuckDBPyConnection, national: str, solids: str,
+                   out: str) -> None:
+    """The buildings of the solids table with both paths to their indices.
+
+    `national` gives the attributes of every building and `solids` the volume
+    and the area that the solids query measured from the geometry.
+    """
+    con.execute(f"""
+        COPY (
+          WITH solid AS (
+            SELECT *, {HEMISPHERICALITY_SQL} AS hemisphericality,
+                   {CUBENESS_SQL} AS cubeness
+            FROM '{solids}'
+          ), attribute AS (
+            SELECT *, {HEMISPHERICALITY_SQL} AS hemisphericality,
+                   {CUBENESS_SQL} AS cubeness
+            FROM (SELECT building_id, construction_year, x, y,
+                         val3dity = '[]' AS valid, volume_m3,
+                         {AREA_SQL} AS area_m2
+                  FROM '{national}')
+          )
+          SELECT s.building_id, a.construction_year, a.x, a.y, a.valid,
+                 a.volume_m3 AS attr_volume_m3, a.area_m2 AS attr_area_m2,
+                 a.hemisphericality AS attr_hemisphericality,
+                 a.cubeness AS attr_cubeness,
+                 s.volume_m3, s.area_m2, s.hemisphericality, s.cubeness
+          FROM solid s LEFT JOIN attribute a USING (building_id)
+        ) TO '{out}' (FORMAT parquet)
+    """)
+
+
+def _two_paths(con: duckdb.DuckDBPyConnection, table: str) -> dict:
+    """How far the geometry and the attributes differ over one table."""
+    n, n_vol, n_area, dv, da, dh, dc = con.sql(f"""
+        SELECT count(*), count(volume_m3), count(area_m2),
+               median(abs(volume_m3 - attr_volume_m3) / attr_volume_m3),
+               median(abs(area_m2 - attr_area_m2) / attr_area_m2),
+               median(abs(hemisphericality - attr_hemisphericality)),
+               median(abs(cubeness - attr_cubeness))
+        FROM '{table}'
+    """).fetchall()[0]
+    return {"n_buildings": n, "n_with_volume": n_vol, "n_with_area": n_area,
+            "median_rel_diff_volume": dv, "median_rel_diff_area": da,
+            "median_abs_diff_hemisphericality": dh,
+            "median_abs_diff_cubeness": dc}
+
+
 def _quartiles(con, table: str, where: str = "TRUE") -> dict:
     row = con.sql(f"""
         SELECT count(*), quantile_cont(hemisphericality, [0.25, 0.5, 0.75]),
@@ -113,7 +164,8 @@ def _quartiles(con, table: str, where: str = "TRUE") -> dict:
     return dict(zip(keys, row))
 
 
-def summarise(con: duckdb.DuckDBPyConnection, national_idx: str, window_idx: str | None) -> dict:
+def summarise(con: duckdb.DuckDBPyConnection, national_idx: str,
+              window_idx: str | None, solids_idx: str | None = None) -> dict:
     table = f"(SELECT * FROM '{national_idx}' WHERE consistent)"
     n_all, n_inconsistent = con.sql(
         f"SELECT count(*), count(*) FILTER (NOT consistent) FROM '{national_idx}'"
@@ -129,18 +181,10 @@ def summarise(con: duckdb.DuckDBPyConnection, national_idx: str, window_idx: str
                     for city in CITIES.values()},
     }
     if window_idx is not None:
-        n, n_vol, n_area, dv, da, dh, dc = con.sql(f"""
-            SELECT count(*), count(volume_m3), count(area_m2),
-                   median(abs(volume_m3 - attr_volume_m3) / attr_volume_m3),
-                   median(abs(area_m2 - attr_area_m2) / attr_area_m2),
-                   median(abs(hemisphericality - attr_hemisphericality)),
-                   median(abs(cubeness - attr_cubeness))
-            FROM '{window_idx}'
-        """).fetchall()[0]
-        summary["window"] = {
-            "n_buildings": n, "n_with_volume": n_vol, "n_with_area": n_area,
-            "median_rel_diff_volume": dv, "median_rel_diff_area": da,
-            "median_abs_diff_hemisphericality": dh,
-            "median_abs_diff_cubeness": dc,
-        }
+        summary["window"] = _two_paths(con, window_idx)
+    if solids_idx is not None:
+        summary["solids"] = _two_paths(con, solids_idx)
+        measured = (f"(SELECT * FROM '{solids_idx}' WHERE volume_m3 >= {MIN_VOLUME_M3} "
+                    f"AND area_m2 > 0 AND hemisphericality <= {MAX_HEMISPHERICALITY})")
+        summary["solids"]["from_geometry"] = _quartiles(con, measured)
     return summary
