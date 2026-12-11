@@ -135,7 +135,7 @@ async fn http_count_matches_local_count_and_reports_bytes_and_requests() {
 /// The last whitespace-separated line of `stdout` — the child's own result
 /// line. Taking the LAST one rather than the whole capture keeps this
 /// robust against a dependency printing progress of its own before it
-/// (`fcb_core` 0.7.6 does, on a numeric-range index query).
+/// (`fcb_core` can, on an index query).
 fn result_line(stdout: &str) -> Vec<String> {
     stdout
         .lines()
@@ -347,15 +347,11 @@ async fn http_string_attr_filter_matches_the_local_transport_on_tokyo() {
     );
 }
 
-/// An attribute filter the HTTP index answers with no hits is verified by
-/// the full walk, never published as 0 on the index's word: `fcb_core`
-/// 0.7.6's HTTP reader also answers 0 for a key naming 4,096 or more
-/// features (on Tokyo, `usage = "401"`: 12,348 objects locally, 0 over
-/// HTTP). A value absent from the cut (`usage = "999"`) drives that path:
-/// the HTTP arm discloses `attr-index-failed`, reads the whole file and
-/// returns the same verified 0 as the local arm, which trusts its index.
+/// An attribute filter that matches nothing is answered by the index on
+/// both transports. A value absent from the cut (`usage = "999"`) drives that
+/// path: each arm returns 0 without a fallback tag.
 #[tokio::test(flavor = "multi_thread")]
-async fn an_empty_http_attr_index_answer_is_verified_by_the_full_walk() {
+async fn an_empty_attr_index_answer_is_no_fallback() {
     if fcb_cli_missing() {
         eprintln!("skipping: `fcb` CLI not found on PATH");
         return;
@@ -372,7 +368,6 @@ async fn an_empty_http_attr_index_answer_is_verified_by_the_full_walk() {
         .output()
         .expect("failed to run `fcb ser`");
     assert!(output.status.success(), "fcb ser failed");
-    let fcb_len = std::fs::metadata(&fcb_path).unwrap().len();
     let local_input = fcb_path.to_str().unwrap().to_string();
     let addr = spawn_server(parent.path().to_path_buf()).await;
     let base_url = format!("http://{addr}");
@@ -413,14 +408,9 @@ async fn an_empty_http_attr_index_answer_is_verified_by_the_full_walk() {
     let (ok, out, http_err) = run_child(&http_args);
     assert!(ok, "http child failed: {http_err}");
     let http = result_line(&out);
-    assert_eq!(http[3], "0", "the verified answer is still empty");
+    assert_eq!(http[3], "0");
     assert!(
-        http_err.contains("(attr-index-failed)"),
-        "an empty HTTP index answer must be disclosed as a fallback: {http_err}"
-    );
-    assert!(
-        http[4].parse::<u64>().unwrap() >= fcb_len.saturating_sub(64 * 1024),
-        "the verifying walk reads the whole file ({} bytes of {fcb_len})",
-        http[4]
+        !http_err.contains("attr-index-failed"),
+        "the HTTP arm trusts its index's empty answer: {http_err}"
     );
 }

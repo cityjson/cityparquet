@@ -70,7 +70,7 @@ fn main() -> Result<()> {
 
     // `FeatureIter::next` does not return `None` at end of stream on its
     // own; the header's `features_count` bounds the walk, exactly as
-    // `fcb deser` bounds its own (fcb_cli 0.7.6, `deserialize`).
+    // `fcb deser` bounds its own (`fcb_cli`, `deserialize`).
     let mut seen = 0u64;
     let summaries = write_slices(
         &header_line,

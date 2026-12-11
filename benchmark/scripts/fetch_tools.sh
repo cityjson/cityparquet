@@ -12,7 +12,7 @@
 #
 # THE PINS: citygml-tools 2.5.0, cjseq 0.3.1, and the `fcb` CLI 0.9.0 from
 # crates.io (it writes the `.fcb` artefact and provides `fcb inspect`).
-# The FlatCityBuf READER is a separate pin, `fcb_core =0.7.6` in
+# The FlatCityBuf READER is a separate pin, `fcb_core =0.10.0` in
 # benchmark/readbench/Cargo.toml. `readbench_prepare.sh` reads the cjseq and
 # fcb pins from this file and warns, on every run, when the binary on PATH
 # reports another version.
