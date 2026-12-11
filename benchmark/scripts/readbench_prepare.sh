@@ -144,13 +144,8 @@
 #     of one another at every factor (the indexed filter sits at ~5.3 ms on
 #     all four, the file sizes within 0.5%). No factor wins, so the default
 #     stands.
-#   - R-tree node size. `--index-node-size` MUST be left alone. `fcb_core`
-#     0.7.6's own `FcbReader::select_query` — the seekable path this
-#     benchmark reads through — passes `PackedRTree::DEFAULT_NODE_SIZE`
-#     instead of the header's `index_node_size` (its streaming sibling
-#     `select_query_seq` reads the header correctly), so a file written
-#     `--index-node-size 64` panics on every `bbox-query` with a capacity
-#     overflow. Measured, not assumed.
+#   - R-tree node size. `--index-node-size` stays at its default: the
+#     benchmark measures the one configuration `fcb ser -A` writes.
 #
 # `fcb ser` STREAMS ITS CityJSONSeq INPUT (fcb 0.9.0): it reads the file once
 # per pass instead of holding every feature, so the national 3DBAG stream

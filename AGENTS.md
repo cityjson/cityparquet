@@ -80,7 +80,7 @@ fourth. Consequences:
 - `benchmark/readbench` path-depends on `../../lib/cityparquet-rs/crates/core`,
   and through it on the same git `cjseq` the library pins; it declares no
   `cjseq` of its own.
-- Its `fcb_core`/`cjseq2` pins are **exact** (`=0.7.6`, `=0.1.0`). They are a
+- Its `fcb_core` pin is **exact** (`=0.10.0`). It is a
   measured format's reader; a caret range would let a later release change what
   the published figures mean.
 - Recipes that reach both the library and the benchmark — `bench`,

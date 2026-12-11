@@ -66,25 +66,14 @@ doc = false
 [dependencies]
 cityparquet = { path = "../../lib/cityparquet-rs/crates/core", features = ["object-store"] }
 cityparquet-schema = { path = "../../lib/cityparquet-rs/crates/schema" }
-# EXACT pins, both of them, and they must stay exact.
+# An EXACT pin, and it must stay exact.
 #
 # `fcb_core` is a MEASURED format's reader: the FlatCityBuf numbers in
-# benchmark/runs/formats/results/ are produced by 0.7.6, so a caret range would
-# let a later release silently change what the published figures mean. 0.7.8
-# also moved `ser` to positional arguments (breaking readbench_prepare.sh) and
-# changed which crate its public `CityObject` comes from, which is a compile
-# error here rather than a subtle one — but only because the types differ.
-#
-# `cjseq2` supplies `fcb_core` 0.7.6's own `CityJSONFeature`/`CityObject` types.
-# It is a DIFFERENT crate from the `cjseq` that `cityparquet` and this
-# crate's `cityjsonseq` runner use, and the two must not be conflated.
-#
-# The library workspace expressed these as ranges and was protected only by its
-# committed Cargo.lock. Splitting this crate into its own workspace resolved
-# them afresh and broke the build — so the intent is written into the manifest
-# now, where it holds regardless of lockfile state.
-fcb_core = "=0.7.6"
-cjseq2 = "=0.1.0"
+# benchmark/runs/formats/results/ are produced by this version, so a caret
+# range would let a later release silently change what the published figures
+# mean. Its `CityJSONFeature`/`CityObject` types are those of the `cjseq`
+# that `cityparquet` pins, so the graph holds one copy of them.
+fcb_core = "=0.10.0"
 peak_alloc = "0.3.0"
 clap = { version = "4", features = ["derive", "env"] }
 # `preserve_order`: `lod::drop_lods` re-serialises a feature, and its keys must
