@@ -37,7 +37,10 @@ pub fn sniff(path: &Path) -> Option<Version> {
 /// [`sniff`] over any `BufRead`. It consumes what it reads (the declaration
 /// and the root element's start tag), so a streaming caller that still needs
 /// those bytes records them and replays them ahead of the rest.
-pub fn sniff_from<R: BufRead>(input: R) -> Option<Version> {
+pub fn sniff_from<R: BufRead>(mut input: R) -> Option<Version> {
+    if !may_be_xml(input.fill_buf().ok()?) {
+        return None;
+    }
     let mut reader = NsReader::from_reader(input);
     let mut buf = Vec::new();
     // The root element appears within the first handful of events
@@ -67,6 +70,20 @@ pub fn sniff_from<R: BufRead>(input: R) -> Option<Version> {
         }
     }
     None
+}
+
+/// Whether the bytes at the head of a document can open an XML document: its
+/// first byte after any whitespace is `<`, or belongs to a byte order mark.
+///
+/// The XML parser reads a text node whole before it returns it, so a file
+/// with no `<` in it, such as a CityJSONSeq file, would be buffered to its
+/// end only to be refused. A head that is all whitespace is left to the
+/// parser.
+fn may_be_xml(head: &[u8]) -> bool {
+    match head.iter().find(|b| !b.is_ascii_whitespace()) {
+        Some(b) => matches!(b, b'<' | 0xEF | 0xFE | 0xFF),
+        None => true,
+    }
 }
 
 /// The trailing version segment of a CityGML core namespace

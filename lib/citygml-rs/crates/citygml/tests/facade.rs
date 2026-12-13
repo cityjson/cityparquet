@@ -115,3 +115,36 @@ fn text_before_the_root_is_not_a_citygml_document() {
     let path = data("citygml3", "ingolstadt_python_bytes_head.gml");
     assert_eq!(sniff(&path), None);
 }
+
+/// Counts the bytes a reader hands out.
+struct Counted<R> {
+    inner: R,
+    read: std::rc::Rc<std::cell::Cell<usize>>,
+}
+
+impl<R: std::io::Read> std::io::Read for Counted<R> {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        let n = self.inner.read(buf)?;
+        self.read.set(self.read.get() + n);
+        Ok(n)
+    }
+}
+
+#[test]
+fn a_file_that_does_not_start_with_a_tag_is_refused_without_reading_it() {
+    // A CityJSONSeq file holds no `<`, so an XML parser asked for its first
+    // event would buffer the whole file as one text node before refusing it.
+    let path = data("citygml2", "3dbag/delft_100.city.jsonl");
+    let size = std::fs::metadata(&path).unwrap().len() as usize;
+    let read = std::rc::Rc::new(std::cell::Cell::new(0));
+    let input = std::io::BufReader::new(Counted {
+        inner: std::fs::File::open(&path).unwrap(),
+        read: read.clone(),
+    });
+    assert_eq!(sniff_from(input), None);
+    assert!(
+        read.get() <= 64 * 1024 && read.get() < size,
+        "read {} of {size} bytes",
+        read.get()
+    );
+}
