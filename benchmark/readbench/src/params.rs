@@ -1237,23 +1237,29 @@ enum Key {
 /// The derived rule below would pick *a* workable attribute on each of
 /// these, but not the one a reader of the paper would recognise as the
 /// query the format is for: a roof type on 3DBAG, a building class on
-/// Zurich, a roof type on Vienna. Every entry names a column that is a
+/// Zurich, a roof type on Vienna. Each value is the one of its column whose
+/// share of rows lies closest to [`FALLBACK_TARGET_SHARE`], so that the
+/// filter is selective. Every entry names a column that is a
 /// member of the CityJSON `attributes` map (so FlatCityBuf's `fcb ser -A`
 /// B+-tree indexes it) and that every format carries, and every predicate
 /// was verified to return the same `result_count` on every runner.
 const HAND_PICKED: [(Key, &str, Pick); 6] = [
     // The natural roof-type query; 3DBAG carries it on the Building, one
     // per feature.
-    (Key::Family("3dbag_"), "b3_dak_type", Pick::Eq("slanted")),
+    (
+        Key::Family("3dbag_"),
+        "b3_dak_type",
+        Pick::Eq("multiple horizontal"),
+    ),
     (
         Key::Dataset("zurich_building_lod2"),
         "class",
-        Pick::Eq("BB01"),
+        Pick::Eq("BB07"),
     ),
     (
         Key::Dataset("vienna_102081"),
         "roofType",
-        Pick::Eq("FLACHDACH"),
+        Pick::Eq("WALMDACH"),
     ),
     // NYC's only categorical attributes are identifiers; `1000000` is the
     // placeholder BIN, a legitimate low-selectivity equality.
@@ -1262,9 +1268,9 @@ const HAND_PICKED: [(Key, &str, Pick); 6] = [
         "BIN",
         Pick::Eq("1000000"),
     ),
-    // PLATEAU's building-use code; `401` is the commonest use in Chiyoda.
-    (Key::Dataset("tokyo"), "usage", Pick::Eq("401")),
-    // Montréal's attributes are measurements; the tallest quarter is the
+    // PLATEAU's building-use code.
+    (Key::Dataset("tokyo"), "usage", Pick::Eq("402")),
+    // Montréal's attributes are measurements; the tallest twentieth is the
     // natural selective range query.
     (
         Key::Dataset("montreal"),
@@ -1307,12 +1313,12 @@ fn pick_stats_attribute(base: &str, meta: &CityMetadata, schema: &Schema) -> Opt
 /// The share of rows [`fallback_attr_filter`]'s string branch aims a
 /// predicate at — selective enough that an index can help, common enough
 /// that the result is not a rounding error.
-const FALLBACK_TARGET_SHARE: f64 = 0.25;
+const FALLBACK_TARGET_SHARE: f64 = 0.05;
 
 /// The quantile the numeric branch (and Montréal's hand-picked entry)
 /// thresholds at, so that `>=` selects about [`FALLBACK_TARGET_SHARE`] of
 /// the non-null rows.
-const FALLBACK_QUANTILE: f64 = 0.75;
+const FALLBACK_QUANTILE: f64 = 0.95;
 
 /// A string attribute needs at least this many distinct values to be a
 /// candidate — a constant column has no selective equality.
@@ -2127,7 +2133,7 @@ mod tests {
         for base in ["3dbag_n1000", "3dbag_n5000", "3dbag_n1000000"] {
             assert_eq!(
                 hand_picked_for(base),
-                Some(("b3_dak_type", Pick::Eq("slanted"))),
+                Some(("b3_dak_type", Pick::Eq("multiple horizontal"))),
                 "{base} must share the 3DBAG family's roof-type predicate"
             );
         }
@@ -2137,18 +2143,18 @@ mod tests {
     fn a_hand_picked_dataset_is_matched_by_its_exact_name() {
         assert_eq!(
             hand_picked_for("vienna_102081"),
-            Some(("roofType", Pick::Eq("FLACHDACH")))
+            Some(("roofType", Pick::Eq("WALMDACH")))
         );
         assert_eq!(hand_picked_for("vienna_102081_extra"), None);
         assert_eq!(
             hand_picked_for("zurich_building_lod2"),
-            Some(("class", Pick::Eq("BB01")))
+            Some(("class", Pick::Eq("BB07")))
         );
     }
 
     #[test]
     fn tokyo_and_montreal_have_their_hand_picked_predicates() {
-        assert_eq!(hand_picked_for("tokyo"), Some(("usage", Pick::Eq("401"))));
+        assert_eq!(hand_picked_for("tokyo"), Some(("usage", Pick::Eq("402"))));
         assert_eq!(
             hand_picked_for("montreal"),
             Some(("measuredHeight", Pick::Quantile(FALLBACK_QUANTILE)))

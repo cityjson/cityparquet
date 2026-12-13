@@ -251,25 +251,24 @@ of the prepared packages; the share is of all CityObject rows:
 
 | dataset                                                        | predicate                  | share |
 | -------------------------------------------------------------- | -------------------------- | ----- |
-| `3dbag_*` (the slice, and any smaller prefix `fcb-slice` cuts) | `b3_dak_type == "slanted"` | ~35%  |
-| `zurich_building_lod2`                                         | `class == "BB01"`          | 19.4% |
-| `vienna_102081`                                                | `roofType == "FLACHDACH"`  | 45.4% |
+| `3dbag_*` (the slice, and any smaller prefix `fcb-slice` cuts) | `b3_dak_type == "multiple horizontal"` | ~1%  |
+| `zurich_building_lod2`                                         | `class == "BB07"`          | 2.4% |
+| `vienna_102081`                                                | `roofType == "WALMDACH"`  | 1.9% |
 | `nyc_da13_buildings`                                           | `BIN == "1000000"`         | 0.7%  |
 
 NYC's only categorical attributes are identifiers, so its entry is the
 placeholder `BIN` — a legitimate low-selectivity equality. Montréal's
 attributes are measurements, so its entry is a numeric range; the bound is the
-column's own 0.75 quantile (linear interpolation, i.e. DuckDB's
+column's own 0.95 quantile (linear interpolation, i.e. DuckDB's
 `quantile_cont`), computed from the data at derivation time rather than
 written down here. Helsinki has no hand-picked `attr-filter` entry: the
-derived rule below selects `Rakennusaine == "Puu"` (building material:
-wood), 28.6% of its source's CityObjects.
+derived rule below selects its predicate.
 
 **Derived, for any other dataset.** The string attribute column with between 2
 and 1000 distinct values whose most frequent value's share of rows lies
-closest to 0.25 (ties by column name); its predicate is equality with that
+closest to 0.05 (ties by column name); its predicate is equality with that
 value. Failing that, the alphabetically-first numeric attribute, thresholded
-at `>=` its own 0.75 quantile. Failing that, `attr-filter` is **skipped** and
+at `>=` its own 0.95 quantile. Failing that, `attr-filter` is **skipped** and
 the coordinator says so on stderr — the same "never fabricated" treatment
 `attr-stats` already gets on a dataset with no numeric attribute.
 
