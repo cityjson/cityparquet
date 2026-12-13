@@ -67,7 +67,7 @@ root checks them out).
 (cd lib/cityparquet-rs && just fixtures)
 ls lib/cityparquet-rs/tests/fixtures/
 # b1_lod2_cs_w_sem.gml  b1_lod2_s.gml  berlin_citygml1.gml  delft.city.jsonl  delft.fcb
-# empty.city.jsonl  freiburg_no_preamble_srs.gml  lod3_railway.city.json  lod4_building_v2.gml
+# empty.city.jsonl  lod3_railway.city.json  lod4_building_v2.gml
 ```
 
 - `delft.city.jsonl` — a 3DBAG tile of Delft, 2231 objects (the workhorse).
@@ -75,8 +75,6 @@ ls lib/cityparquet-rs/tests/fixtures/
   modules, materials, textures and implicit geometries.
 - `delft.fcb` — the published FlatCityBuf encoding of Delft (1.12).
 - `lod4_building_v2.gml` — the SIG3D LoD4 building, as citygml4j ships it (1.13).
-- `freiburg_no_preamble_srs.gml` is a **400 kB HTTP range request** against a
-  1.5 GiB source; a full download is neither needed nor attempted.
 
 ### 0.3 vcpkg must contain the pinned baseline
 
