@@ -1,0 +1,13 @@
+dataset,lookup,configuration,statistic,time_s,bytes_read,http_requests,note,conditions
+3dbag_n1000000,id-50pct,with filters,median,3.660904,42611469,6,,"Network profile 'typical': simulated network (net-sim, local); 100 Mbps, 20 ms per request; time = median, 3 repetitions"
+3dbag_n1000000,id-miss,with filters,median,0.446059,4250106,4,,"Network profile 'typical': simulated network (net-sim, local); 100 Mbps, 20 ms per request; time = median, 3 repetitions"
+3dbag_n1000000,feature-50pct,with filters,median,3.664704,42602194,6,,"Network profile 'typical': simulated network (net-sim, local); 100 Mbps, 20 ms per request; time = median, 3 repetitions"
+3dbag_n1000000,feature-miss,with filters,median,0.438788,4135418,4,,"Network profile 'typical': simulated network (net-sim, local); 100 Mbps, 20 ms per request; time = median, 3 repetitions"
+3dbag_n1000000,attr-identificatie-50pct,with filters,median,0.503607,4374829,6,,"Network profile 'typical': simulated network (net-sim, local); 100 Mbps, 20 ms per request; time = median, 3 repetitions"
+3dbag_n1000000,attr-identificatie-miss,with filters,median,0.434337,4086266,4,,"Network profile 'typical': simulated network (net-sim, local); 100 Mbps, 20 ms per request; time = median, 3 repetitions"
+3dbag_n1000000,id-50pct,without filters,median,3.375084,38780774,6,,"Network profile 'typical': simulated network (net-sim, local); 100 Mbps, 20 ms per request; time = median, 3 repetitions"
+3dbag_n1000000,id-miss,without filters,median,0.630196,2066771,18,,"Network profile 'typical': simulated network (net-sim, local); 100 Mbps, 20 ms per request; time = median, 3 repetitions"
+3dbag_n1000000,feature-50pct,without filters,median,3.802419,40112404,19,,"Network profile 'typical': simulated network (net-sim, local); 100 Mbps, 20 ms per request; time = median, 3 repetitions"
+3dbag_n1000000,feature-miss,without filters,median,0.608784,1760155,18,,"Network profile 'typical': simulated network (net-sim, local); 100 Mbps, 20 ms per request; time = median, 3 repetitions"
+3dbag_n1000000,attr-identificatie-50pct,without filters,median,0.431653,1617643,11,,"Network profile 'typical': simulated network (net-sim, local); 100 Mbps, 20 ms per request; time = median, 3 repetitions"
+3dbag_n1000000,attr-identificatie-miss,without filters,median,0.713845,2769453,18,,"Network profile 'typical': simulated network (net-sim, local); 100 Mbps, 20 ms per request; time = median, 3 repetitions"
