@@ -696,19 +696,9 @@ each cold number stands alone, one per format, one `full-read` only.
     is written by default, Caveat 19). If the attribute index cannot answer, the runner falls back to a
     full walk and **says so in the CSV `notes`**: `no-attr-index` when the
     column carries no B+-tree at all, `attr-index-failed` when the index
-    query errored, returned a hit list longer than the file's feature
-    count, or, over HTTP, returned no hits. The second case is a known
-    truncation in `fcb_core` 0.7.6: its attribute-index iterator stops
-    after as many entries as the file has features, while the index holds
-    one entry per matching CityObject, so a predicate that matches more
-    CityObjects than there are features would otherwise lose matches
-    silently. The third is a defect in the same library's HTTP index
-    reader, which answers no hits for a key that names 4,096 or more
-    features (see "FlatCityBuf's HTTP attribute index drops every key that
-    names 4,096 or more features" later in this section), so the HTTP arm
-    verifies an empty answer by the full walk; a walk that also finds
-    nothing is a verified empty result. An index-vs-scan measurement is
-    therefore never mislabelled. That fallback is a raw-flatbuffer walk, not a
+    query errored. An empty answer is the index's own on both transports,
+    and the index returns each matching feature once, in file order. An
+    index-vs-scan measurement is therefore never mislabelled. That fallback is a raw-flatbuffer walk, not a
     CityJSON conversion — see Caveat 32. No artefact is read through an
     external compression layer: `citygml`, `cityjson` and `cityjsonseq` are
     read as uncompressed text and `flatcitybuf` as an uncompressed file, so
@@ -1260,13 +1250,10 @@ slanted`) 5.2-5.4 ms and the `id-lookup` miss 0.31-0.32 s — every
     matches (`GebaeudeStatus` in [1, 1], 52 834 rows): 0.605/0.605/0.607 s
     over 7 interleaved repeats. No factor wins, so the default stands.
 
-    `--index-node-size` must be left alone for a different reason: it is
-    **unreadable**. `fcb_core` 0.7.6's `FcbReader::select_query` — the
-    seekable path this benchmark reads through — passes
-    `PackedRTree::DEFAULT_NODE_SIZE` where its streaming sibling
-    `select_query_seq` passes the header's own `index_node_size`, so a file
-    written `fcb ser -A --index-node-size 64` panics with a capacity
-    overflow on every `bbox-query`. Reproduced here, not inferred.
+    `--index-node-size` stays at its default too: the reader takes the node
+    size from the file's header, so another value reads back the same
+    answer, and the benchmark measures the one configuration `fcb ser -A`
+    writes.
 
 34. **`peak_rss_bytes` is the child's own `VmHWM` on Linux, because
     `ru_maxrss` there is floored at the coordinator's RSS.** A child that
@@ -1552,55 +1539,17 @@ slanted`) 5.2-5.4 ms and the `id-lookup` miss 0.31-0.32 s — every
   `full-read,id-lookup` (the default), `full-read` or `all`, the last
   measuring every query.
 
-- **FlatCityBuf's indexed attribute filter over HTTP reads many times its
-  file, and the cause is the pinned library, not the format.** On
-  Rotterdam (a 2.95 MB `.fcb`) the `attr-filter` query
-  (`TerrainHeight >= 2.45`, 217 matching CityObjects) issues 144 ranged
-  `GET`s and reads 113.5 MB, about 38 times the file, while `full-read`
-  takes 4 requests and 2.95 MB and the 1 % window 4 requests and 85 kB.
-  The runner opens the file once and reads each hit once; the bytes come
-  from `fcb_core` 0.7.6 and `http-range-client` 0.9.1. The B+-tree node
-  fetch (`static_btree/stree.rs`) sets the buffered client's minimum
-  request size to 1 MiB and nothing resets it, and the hit list comes
-  back in key order, not file order, so a hit that falls before the
-  buffer, or past its end, clears the buffer and fetches 1 MiB (or up
-  to the end of the file) from that feature's offset; the next hit
-  usually falls outside that buffer again. The spatial window does not
-  show this because its iterator sets its own request size and visits
-  the features in file order. Neither text equality filter on this
-  corpus reaches this path. Vienna's `roofType = FLACHDACH` names 600
-  CityObjects in a 307-feature file, so its hit list is longer than the
-  feature count and the row falls back to a `select_all` walk (tagged
-  `attr-index-failed`; 9 requests, 4.6 MB for a 3.6 MB file). Tokyo's
-  `usage = "401"` gets no hits from the HTTP index at all and takes the
-  same tagged walk (next item). The
-  attribute filter's bytes, requests and time over HTTP are therefore a
-  property of this client, and a reader should not cite them as the
-  cost of FlatCityBuf's attribute index; the local arm reads a file
-  handle and is not affected.
-
-- **FlatCityBuf's HTTP attribute index drops every key that names 4,096 or more features**, and the cause is the pinned library, not the format.
-  On Tokyo (a 265 MB `.fcb`), `usage = "401"` names 12,348 CityObjects
-  through the local index, but the same query through `fcb_core` 0.7.6's
-  `HttpFcbReader` returns an empty hit list after 4 requests and 1.09 MB.
-  The same happens to `class = "3001"` (11,599 locally) and to
-  `延べ面積換算係数 = "1"` (19,956), while keys with 566 and 84 matches
-  come back whole. A key's B+-tree payload entry is 4 bytes plus 8 per
-  matching feature. The HTTP reader prefetches 16 KiB of the payload
-  section for a column with few distinct values
-  (`compute_payload_prefetch_size`). It re-fetches an entry that does not
-  fit in that prefetch with a fixed 32 KiB request
-  (`batch_resolve_payloads`, `static_btree/stree.rs`). An entry longer
-  than 32 KiB, which is any key naming 4,096 or more features, then fails
-  to decode, and the reader drops it without an error. The local reader
-  reads the whole entry from the file handle and is not affected. The HTTP
-  arm therefore never publishes an empty index answer: it verifies it by
-  the full `select_all` walk, tagged `attr-index-failed`. On Tokyo that
-  walk returns the 12,348 objects, with the same identifier digest as the
-  local index, for 254 requests and 261.4 MB. A genuine miss costs the
-  same walk. A range predicate is not guarded: one heavy key inside the
-  range would be dropped from a non-empty answer, which only the
-  cross-format consistency check detects.
+- **FlatCityBuf's indexed attribute filter over HTTP reads its hits in
+  file order, in batches.** The index returns the offset of each matching
+  feature once. The reader sorts the offsets, groups hits that lie within
+  256 KiB of one another into one ranged `GET`, and reads a hit that
+  stands alone in one request sized from the features it has read so far
+  (16 KiB for the first; a longer feature costs a second request for the
+  missing bytes). A dense predicate therefore approaches the cost of
+  reading the matching part of the file once, and a sparse one costs
+  about one request per hit. A key's payload entry is read whole, however
+  many features it names, so the HTTP arm returns the same objects as the
+  local arm, and the cross-format consistency check compares both.
 
 ## Environment
 
@@ -1627,16 +1576,14 @@ java          = openjdk 21.0.11 (2026-04-21)   # citygml-tools 2.x needs 17+
 `fcb` (FlatCityBuf serialisation) is listed with the machine below, because
 unlike the two above it is not pinned by a fetch script.
 
-**FlatCityBuf is written and read by different versions, and that is
-deliberate.** `readbench_prepare.sh` writes the `.fcb` with whatever `fcb`
-CLI is on PATH (`fcb 0.7.8` on this host); the harness reads it with
-`fcb_core` pinned **exactly** to `0.7.6` in
-`benchmark/readbench/Cargo.toml`, because that is the release the published
-FlatCityBuf figures were produced by and a caret range would let a later
-one silently change what they mean. The skew is real and it bites: Caveat
-33's `--index-node-size` panic is a 0.7.8-written index the 0.7.6 reader
-mis-reads. Record BOTH versions with a run — the writing CLI's `fcb
---version` and the manifest's `fcb_core` pin — because neither alone
+**FlatCityBuf is written and read by different versions.**
+`readbench_prepare.sh` writes the `.fcb` with the `fcb` CLI
+`fetch_tools.sh` pins (0.9.0); the harness reads it with `fcb_core` pinned
+**exactly** to `0.10.0` in `benchmark/readbench/Cargo.toml`, because a
+caret range would let a later release change what the published figures
+mean. The 0.10.0 writer is the 0.9.0 one: the two releases differ in
+their readers only. Record BOTH versions with a run (the writing CLI's `fcb
+--version` and the manifest's `fcb_core` pin), because neither alone
 identifies the bytes that were measured.
 
 ### Machine
