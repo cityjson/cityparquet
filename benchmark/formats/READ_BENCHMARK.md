@@ -247,14 +247,17 @@ count, share); `benchmark/databases` derives its own with the same rule
 
 **Hand-picked, for the datasets this benchmark actually measures.** These are
 the queries a reader of the corpus would recognise, chosen once from a survey
-of the prepared packages; the share is of all CityObject rows:
+of the prepared packages. Each value is the one of its column whose share of
+rows lies closest to 5 %, so that the filter is selective: an index or a
+row-group statistic can only help a query that returns a small part of the
+data. The share is of all CityObject rows:
 
-| dataset                                                        | predicate                  | share |
-| -------------------------------------------------------------- | -------------------------- | ----- |
-| `3dbag_*` (the slice, and any smaller prefix `fcb-slice` cuts) | `b3_dak_type == "multiple horizontal"` | ~1%  |
-| `zurich_building_lod2`                                         | `class == "BB07"`          | 2.4% |
-| `vienna_102081`                                                | `roofType == "WALMDACH"`  | 1.9% |
-| `nyc_da13_buildings`                                           | `BIN == "1000000"`         | 0.7%  |
+| dataset                                                        | predicate                              | share |
+| -------------------------------------------------------------- | -------------------------------------- | ----- |
+| `3dbag_*` (the slice, and any smaller prefix `fcb-slice` cuts) | `b3_dak_type == "multiple horizontal"` | ~1%   |
+| `zurich_building_lod2`                                         | `class == "BB07"`                      | 2.4%  |
+| `vienna_102081`                                                | `roofType == "WALMDACH"`               | 1.9%  |
+| `nyc_da13_buildings`                                           | `BIN == "1000000"`                     | 0.7%  |
 
 NYC's only categorical attributes are identifiers, so its entry is the
 placeholder `BIN` — a legitimate low-selectivity equality. Montréal's
@@ -262,7 +265,8 @@ attributes are measurements, so its entry is a numeric range; the bound is the
 column's own 0.95 quantile (linear interpolation, i.e. DuckDB's
 `quantile_cont`), computed from the data at derivation time rather than
 written down here. Helsinki has no hand-picked `attr-filter` entry: the
-derived rule below selects its predicate.
+derived rule below selects its predicate when the run starts, and the sidecar
+records the column, the value and the share it matched.
 
 **Derived, for any other dataset.** The string attribute column with between 2
 and 1000 distinct values whose most frequent value's share of rows lies

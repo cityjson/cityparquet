@@ -207,9 +207,11 @@ own. `append-object` is then recorded as `skipped:`.
 `attr-filter` filters a real **CityJSON attribute**, picked per dataset by
 the same rule the format family uses (`citybench.params.HAND_PICKED`, a
 port of `params.rs`): 3DBAG `b3_dak_type = 'multiple horizontal'`, Zurich
-`class = 'BB07'`, Vienna `roofType = 'WALMDACH'`, NYC `BIN = '1000000'`. A dataset with no hand-picked entry falls back to
-the string attribute whose most frequent value's share lands closest to
-25 %, then to the alphabetically first numeric attribute at its 0.75
+`class = 'BB07'`, Vienna `roofType = 'WALMDACH'`, NYC `BIN = '1000000'`.
+Each value is the one of its column whose share of rows lies closest to
+5 %, so the filter is selective. A dataset with no hand-picked entry falls
+back to the string attribute whose most frequent value's share lands closest
+to 5 %, then to the alphabetically first numeric attribute at its 0.95
 quantile, then to `skipped:`.
 
 The predicate is a CityJSON attribute rather than a structural column

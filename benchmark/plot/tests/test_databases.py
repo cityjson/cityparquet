@@ -254,3 +254,37 @@ def test_format_conditions_print_the_predicate_and_the_windows(tmp_path: Path):
     assert next(line for line in lines if line.startswith("nyc:")) == (
         "nyc: attribute filter attr=BIN=1000000"
     )
+
+
+def test_format_conditions_keep_a_predicate_value_with_a_space_whole(tmp_path: Path):
+    """3DBAG's `b3_dak_type == "multiple horizontal"`: the value contains a
+    space, in the sidecar and in the `notes` tag alike, and neither path may
+    cut it at the space."""
+    bench = _bench(tmp_path, databases=False)
+    inputs = prep.Inputs(bench)
+    (inputs.read_dir / "3dbag_n1000.csv.params.json").write_text(
+        json.dumps(
+            {
+                "attr_filter": {
+                    "column": "b3_dak_type",
+                    "pred": {"eq": "multiple horizontal"},
+                    "matched": 202,
+                    "share": 0.0905,
+                    "hand_picked": True,
+                }
+            }
+        )
+    )
+    tag = "attr=b3_dak_type=multiple horizontal;no-attr-index"
+    records = [
+        {"dataset": "3dbag_n1000", "scenario_key": "attr-filter", "notes": tag},
+        {"dataset": "no_sidecar", "scenario_key": "attr-filter", "notes": tag},
+    ]
+    lines = prep.format_conditions(inputs, records)
+    assert next(line for line in lines if line.startswith("3dbag_n1000:")) == (
+        "3dbag_n1000: attribute filter b3_dak_type = 'multiple horizontal' "
+        "(202 matched, share 9.05 %, hand-picked)"
+    )
+    assert next(line for line in lines if line.startswith("no_sidecar:")) == (
+        "no_sidecar: attribute filter attr=b3_dak_type=multiple horizontal"
+    )

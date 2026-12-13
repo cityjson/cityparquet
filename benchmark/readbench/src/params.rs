@@ -1165,7 +1165,7 @@ fn pick_numeric_attribute(meta: &CityMetadata, schema: &Schema) -> Option<String
 ///
 /// Serialised into the sidecar externally tagged and lower-cased, so a
 /// consumer can dispatch on it with `jq` alone
-/// (`{"eq": "slanted"}` / `{"ge": 2.45}`).
+/// (`{"eq": "multiple horizontal"}` / `{"ge": 2.45}`).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum AttrFilterPred {
@@ -2179,6 +2179,22 @@ mod tests {
         );
     }
 
+    /// The derived rule refuses a value that would corrupt the `notes`
+    /// column; a hand-picked value does not pass through that filter, so the
+    /// table itself must hold none. A space (3DBAG's `multiple horizontal`)
+    /// is not one of them.
+    #[test]
+    fn no_hand_picked_value_is_csv_hostile() {
+        for (_, column, pick) in HAND_PICKED {
+            if let Pick::Eq(value) = pick {
+                assert!(
+                    !value.is_empty() && !value.contains(NOTES_HOSTILE),
+                    "{column} == {value:?} would corrupt the CSV notes column"
+                );
+            }
+        }
+    }
+
     /// Nothing in [`HAND_PICKED`] may name `object_type` (or any other
     /// reserved structural column): it is not a member of the CityJSON
     /// `attributes` map, which is exactly what FlatCityBuf's B+-tree index
@@ -2194,17 +2210,18 @@ mod tests {
     }
 
     /// The `notes` tag must stay inside one CSV field and one `;`-separated
-    /// disclosure slot.
+    /// disclosure slot. 3DBAG's value contains a space, which is neither a
+    /// field nor a slot separator and is kept as it is.
     #[test]
     fn the_notes_tag_renders_both_predicate_shapes_without_csv_hostile_characters() {
         let eq = AttrFilterSpec {
             column: "b3_dak_type".to_string(),
-            pred: AttrFilterPred::Eq("slanted".to_string()),
-            matched: 356,
-            share: 0.356,
+            pred: AttrFilterPred::Eq("multiple horizontal".to_string()),
+            matched: 202,
+            share: 0.0905,
             hand_picked: true,
         };
-        assert_eq!(eq.notes_tag(), "attr=b3_dak_type=slanted");
+        assert_eq!(eq.notes_tag(), "attr=b3_dak_type=multiple horizontal");
 
         let ge = AttrFilterSpec {
             column: "TerrainHeight".to_string(),
@@ -2227,8 +2244,9 @@ mod tests {
     /// `.attr_filter.pred.eq` / `.attr_filter.pred.ge`.
     #[test]
     fn the_predicate_serialises_jq_dispatchably() {
-        let eq = serde_json::to_value(AttrFilterPred::Eq("BB01".to_string())).unwrap();
-        assert_eq!(eq["eq"], serde_json::json!("BB01"));
+        let eq =
+            serde_json::to_value(AttrFilterPred::Eq("multiple horizontal".to_string())).unwrap();
+        assert_eq!(eq["eq"], serde_json::json!("multiple horizontal"));
         let ge = serde_json::to_value(AttrFilterPred::Ge(2.45)).unwrap();
         assert_eq!(ge["ge"], serde_json::json!(2.45));
     }
