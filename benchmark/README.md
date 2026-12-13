@@ -31,6 +31,21 @@ beneath this ignored directory. Only the full profile's result directories,
 git, so that the run on the benchmark host can be committed; no results are committed before it. The paper checkout may explicitly export figures
 to `paper/assets/bench/`.
 
+## The documentation's copy
+
+The documentation site's benchmark page shows a copy of a rendered summary,
+kept in `documents/public/benchmarks/` so that the site builds without the
+data root. After `just bench-summary`, replace the copy with:
+
+```sh
+python3 benchmark/scripts/docs_export.py --note "<the run: host, profile, families, caveats>"
+```
+
+It copies the summary's raster figures, tables, data and HTML page unmodified
+and writes `provenance.json` with the note and every file's sha256. The page's
+prose (`documents/docs/08-benchmark/index.mdx`) quotes values from the figures
+and is revised by hand in the same change.
+
 ## The hosted corpus
 
 The prepared corpus is published on Cloudflare R2, so that a machine obtains
