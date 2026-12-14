@@ -12,7 +12,7 @@ from citybench.scenarios.sql_duckdb import (
     BUILDING_PART_TYPE, BUILDING_TYPE, highest_lod_geometry, sql_for,
     write_reset_statements, write_statements,
 )
-from conftest import ge_attr_filter, make_params, make_probes
+from conftest import ge_attr_filter, make_params, make_probes, spaced_attr_filter
 
 TABLE = "read_parquet('/data/example/building.parquet')"
 
@@ -123,6 +123,14 @@ def test_attr_filter_uses_the_derived_attribute_and_returns_ids():
     assert args == ("slanted",)   # bound, not interpolated
     assert "slanted" not in sql
     assert "object_type" not in sql   # never the structural column again
+
+
+def test_attr_filter_binds_a_value_with_a_space_whole():
+    """3DBAG's `multiple horizontal`: one bound parameter, never SQL text."""
+    sql, args = sql_for("attr-filter", _params(attr_filter=spaced_attr_filter()), TABLE)
+    assert '"b3_dak_type" = ?' in sql
+    assert args == ("multiple horizontal",)
+    assert "multiple" not in sql and "horizontal" not in sql
 
 
 def test_attr_filter_supports_the_numeric_lower_bound_form():

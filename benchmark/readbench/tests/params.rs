@@ -293,13 +293,16 @@ fn schema_of(table: &Path) -> arrow_schema::Schema {
 
 /// `delft.city.jsonl` is not named in `params::HAND_PICKED`, so its
 /// predicate comes from the derived rule: of its string attribute columns
-/// with between 2 and 1000 distinct values, `b3_dak_type`'s most frequent
-/// value (`slanted`) has the share of rows closest to 0.25 — 584 of 2231
-/// CityObjects, independently confirmed with DuckDB over the converted
+/// with between 2 and 1000 distinct values, `documentnummer`'s most
+/// frequent value (`1098447`) has the share of rows closest to 0.05 — 266
+/// of 2231 CityObjects (11.9 %), independently confirmed with DuckDB over
+/// the converted package. The rule weighs only each column's MOST FREQUENT
+/// value, and no string column of this fixture has one nearer the target:
+/// the next is `b3_dak_type`'s `slanted` at 26.2 %, and the two timestamp
+/// attributes whose commonest value is rarer are not string columns in the
 /// package. It is an attribute of the CityJSON `attributes` map, so
 /// FlatCityBuf's `fcb ser -A` B+-tree indexes it; the reserved
-/// `object_type` column this scenario used to be driven with is not, which
-/// is why every committed FlatCityBuf row carried `no-attr-index`.
+/// `object_type` column is not.
 #[test]
 fn the_derived_rule_picks_an_indexable_attribute_near_the_target_share() {
     let (_dir, table) = delft_table();
@@ -312,15 +315,15 @@ fn the_derived_rule_picks_an_indexable_attribute_near_the_target_share() {
     .expect("deriving the attr-filter predicate")
     .expect("delft has string attribute columns");
 
-    assert_eq!(picked.column, "b3_dak_type");
-    assert_eq!(picked.pred, AttrFilterPred::Eq("slanted".to_string()));
-    assert_eq!(picked.matched, 584);
+    assert_eq!(picked.column, "documentnummer");
+    assert_eq!(picked.pred, AttrFilterPred::Eq("1098447".to_string()));
+    assert_eq!(picked.matched, 266);
     assert!(
         !picked.hand_picked,
         "delft is not in the hand-picked table; it must come from the derived rule"
     );
     assert!(
-        (picked.share - 584.0 / 2231.0).abs() < 1e-9,
+        (picked.share - 266.0 / 2231.0).abs() < 1e-9,
         "share must be the matched fraction of the table's rows, got {}",
         picked.share
     );
@@ -329,7 +332,9 @@ fn the_derived_rule_picks_an_indexable_attribute_near_the_target_share() {
 /// The same package, asked for under a 3DBAG slice's name: the hand-picked
 /// table wins over the derived rule, and says so. (`delft.city.jsonl` IS
 /// 3DBAG data, so the pick resolves against this table — which is what
-/// makes this checkable without the multi-gigabyte corpus.)
+/// makes this checkable without the multi-gigabyte corpus.) The hand-picked
+/// value contains a space, and matches 202 of the fixture's 2231 CityObjects
+/// (independently confirmed with DuckDB over the converted package).
 #[test]
 fn the_hand_picked_table_wins_over_the_derived_rule_and_is_disclosed() {
     let (_dir, table) = delft_table();
@@ -343,7 +348,12 @@ fn the_hand_picked_table_wins_over_the_derived_rule_and_is_disclosed() {
     .expect("the hand-picked column is present in this package");
 
     assert_eq!(picked.column, "b3_dak_type");
-    assert_eq!(picked.pred, AttrFilterPred::Eq("slanted".to_string()));
+    assert_eq!(
+        picked.pred,
+        AttrFilterPred::Eq("multiple horizontal".to_string())
+    );
+    assert_eq!(picked.matched, 202);
+    assert_eq!(picked.notes_tag(), "attr=b3_dak_type=multiple horizontal");
     assert!(
         picked.hand_picked,
         "a hand-picked predicate must be disclosed as one in the sidecar"
@@ -366,7 +376,7 @@ fn a_hand_picked_column_the_package_lacks_falls_back_to_the_derived_rule() {
     .expect("the derived rule still finds a predicate");
 
     assert_eq!(
-        picked.column, "b3_dak_type",
+        picked.column, "documentnummer",
         "delft carries no roofType, so the derived rule must answer instead"
     );
     assert!(!picked.hand_picked);

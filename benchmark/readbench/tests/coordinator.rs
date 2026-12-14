@@ -589,15 +589,15 @@ fn attr_filter_selectivity_uses_the_shared_cityparquet_object_total_as_denominat
         "AttrFilter result_count must match across formats (both CityObject-level)"
     );
     // `delft.city.jsonl` is not in `params::HAND_PICKED`, so its predicate
-    // comes from the derived rule: `b3_dak_type` is the string attribute
-    // whose most frequent value's share of rows lands closest to 0.25, and
-    // that value is `slanted` — 584 of the 2231 CityObjects (independently
+    // comes from the derived rule: `documentnummer` is the string attribute
+    // whose most frequent value's share of rows lands closest to 0.05, and
+    // that value is `1098447` — 266 of the 2231 CityObjects (independently
     // confirmed with DuckDB over the converted package). 3DBAG carries the
     // attribute on the `Building` only, so the count is CityObject-level
     // and a strict subset of the 1115 parents.
     assert_eq!(
-        cp_count, 584,
-        "delft.city.jsonl's known `b3_dak_type == \"slanted\"` count"
+        cp_count, 266,
+        "delft.city.jsonl's known `documentnummer == \"1098447\"` count"
     );
 
     let cp_selectivity: f64 = cityparquet_row.field("selectivity").parse().unwrap();
