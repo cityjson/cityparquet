@@ -1243,7 +1243,7 @@ enum Key {
 /// member of the CityJSON `attributes` map (so FlatCityBuf's `fcb ser -A`
 /// B+-tree indexes it) and that every format carries, and every predicate
 /// was verified to return the same `result_count` on every runner.
-const HAND_PICKED: [(Key, &str, Pick); 6] = [
+const HAND_PICKED: [(Key, &str, Pick); 7] = [
     // The natural roof-type query; 3DBAG carries it on the Building, one
     // per feature.
     (
@@ -1277,6 +1277,8 @@ const HAND_PICKED: [(Key, &str, Pick); 6] = [
         "measuredHeight",
         Pick::Quantile(FALLBACK_QUANTILE),
     ),
+    // The building material of Helsinki's register; `Tiili` is brick.
+    (Key::Dataset("helsinki"), "Rakennusaine", Pick::Eq("Tiili")),
 ];
 
 /// The per-dataset `attr-stats` column, chosen by hand where the derived rule
@@ -2153,11 +2155,15 @@ mod tests {
     }
 
     #[test]
-    fn tokyo_and_montreal_have_their_hand_picked_predicates() {
+    fn tokyo_montreal_and_helsinki_have_their_hand_picked_predicates() {
         assert_eq!(hand_picked_for("tokyo"), Some(("usage", Pick::Eq("402"))));
         assert_eq!(
             hand_picked_for("montreal"),
             Some(("measuredHeight", Pick::Quantile(FALLBACK_QUANTILE)))
+        );
+        assert_eq!(
+            hand_picked_for("helsinki"),
+            Some(("Rakennusaine", Pick::Eq("Tiili")))
         );
         let stats: Vec<&str> = HAND_PICKED_STATS
             .iter()

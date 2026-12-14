@@ -48,7 +48,7 @@ data share.
 | `zurich_building_lod2` | Zurich              | <https://3d.bk.tudelft.nl/opendata/cityjson/3dcities/v2.0/Zurich_Building_LoD2_V10.city.json>                      | `class == "BB07"`                      | `GebaeudeStatus`                               |
 | `tokyo`                | Tokyo (Chiyoda)     | <https://pub-7aad9a74319741828dbafdbf5e2df201.r2.dev/cityparquet-paper/benchmark/cityjson20/tokyo.city.json>       | `usage == "402"`                       | `measuredHeight`, `-9999` placeholder included |
 | `montreal`             | Montréal            | <https://pub-7aad9a74319741828dbafdbf5e2df201.r2.dev/cityparquet-paper/benchmark/cityjson20/montreal.city.json>    | `measuredHeight >=` its 0.95 quantile  | `measuredHeight`                               |
-| `helsinki`             | Helsinki            | <https://surfdrive.surf.nl/index.php/s/mmRRDvMwg7UadBY/download?path=%2F&files=Helsinki.city.json>                 | derived rule, resolved at run time     | `measuredHeight`                               |
+| `helsinki`             | Helsinki            | <https://surfdrive.surf.nl/index.php/s/mmRRDvMwg7UadBY/download?path=%2F&files=Helsinki.city.json>                 | `Rakennusaine == "Tiili"`              | `measuredHeight`                               |
 | `3dbag_n1000000`       | 3DBAG (Netherlands) | cut by `just fetch-3dbag` from <https://flatcitybuf.open3d.city/data/3dbag_subset2_all_index.fcb>, without LoD 1.2 | `b3_dak_type == "multiple horizontal"` | `b3_bag_bag_overlap`                           |
 
 The national dataset, `3dbag_national` (3DBAG (Netherlands, national)), is

@@ -258,15 +258,15 @@ data. The share is of all CityObject rows:
 | `zurich_building_lod2`                                         | `class == "BB07"`                      | 2.4%  |
 | `vienna_102081`                                                | `roofType == "WALMDACH"`               | 1.9%  |
 | `nyc_da13_buildings`                                           | `BIN == "1000000"`                     | 0.7%  |
+| `helsinki`                                                     | `Rakennusaine == "Tiili"`              | 7.5%  |
 
 NYC's only categorical attributes are identifiers, so its entry is the
 placeholder `BIN` — a legitimate low-selectivity equality. Montréal's
 attributes are measurements, so its entry is a numeric range; the bound is the
 column's own 0.95 quantile (linear interpolation, i.e. DuckDB's
 `quantile_cont`), computed from the data at derivation time rather than
-written down here. Helsinki has no hand-picked `attr-filter` entry: the
-derived rule below selects its predicate when the run starts, and the sidecar
-records the column, the value and the share it matched.
+written down here. Helsinki's entry is the building material of its register;
+`Tiili` is brick.
 
 **Derived, for any other dataset.** The string attribute column with between 2
 and 1000 distinct values whose most frequent value's share of rows lies
