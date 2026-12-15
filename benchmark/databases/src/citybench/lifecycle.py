@@ -31,6 +31,11 @@ POSTGRES_CONF = Path(__file__).resolve().parents[2] / "docker" / "postgresql.con
 CPU_LIMIT = "16"
 MEMORY_LIMIT = "32g"
 SHM_SIZE = "2g"
+#: What a run may reserve: both containers' memory limits (2 x 32 GiB). Each
+#: server reserves its 8 GB of shared buffers when it starts; the queries and
+#: DuckDB come on top, for hours.
+MIN_COMMIT_BYTES = 2 * 32 * 1024**3
+LOG_TAIL_LINES = 30
 DEFAULT_TMPDIR = Path("/data2/hideba/tmp")
 
 
@@ -85,6 +90,60 @@ def _run(*args: str, capture: bool = False) -> str:
     return subprocess.run(args, check=True, text=True, capture_output=capture).stdout if capture else (subprocess.run(args, check=True), "")[1]
 
 
+def commit_headroom(meminfo: Path = Path("/proc/meminfo"),
+                    overcommit: Path = Path("/proc/sys/vm/overcommit_memory")) -> int | None:
+    """Bytes the kernel still lets processes reserve, or None without a limit.
+
+    Only a strict kernel (``vm.overcommit_memory=2``) has one: it refuses a
+    reservation beyond ``CommitLimit`` however much memory is unused, so a
+    job of another user can make PostgreSQL fail with "out of memory".
+    """
+    try:
+        if overcommit.read_text().strip() != "2":
+            return None
+        fields = dict(line.split(":", 1) for line in meminfo.read_text().splitlines() if ":" in line)
+    except OSError:
+        return None
+    limit, committed = (int(fields[key].split()[0]) for key in ("CommitLimit", "Committed_AS"))
+    return (limit - committed) * 1024
+
+
+def require_commit_headroom() -> None:
+    """Refuse a run the kernel would not give its memory to.
+
+    ``CITYBENCH_MIN_COMMIT_BYTES`` replaces the requirement (0 disables it).
+    """
+    headroom = commit_headroom()
+    required = int(os.environ.get("CITYBENCH_MIN_COMMIT_BYTES") or MIN_COMMIT_BYTES)
+    if headroom is not None and headroom < required:
+        raise RuntimeError(
+            f"only {headroom / 1e9:.1f} GB of memory can still be reserved on this host and the run "
+            f"needs {required / 1e9:.1f} GB (vm.overcommit_memory=2, see CommitLimit and Committed_AS "
+            "in /proc/meminfo); wait until other jobs have ended, or set CITYBENCH_MIN_COMMIT_BYTES")
+
+
+def _follow_log(engine, name: str, path: Path) -> subprocess.Popen | None:
+    """Copy a container's log to ``path`` while it runs.
+
+    The containers are started with ``--rm``, so one that fails takes its log
+    with it; the follower is what is left to read afterwards.
+    """
+    try:
+        with path.open("wb") as log:
+            return subprocess.Popen(engine.follow_logs_args(name), stdin=subprocess.DEVNULL,
+                                    stdout=log, stderr=subprocess.STDOUT)
+    except OSError:
+        return None
+
+
+def _log_tail(path: Path) -> str:
+    try:
+        lines = path.read_text(errors="replace").splitlines()
+    except OSError:
+        lines = []
+    return "\n".join(lines[-LOG_TAIL_LINES:]) or "(no log was captured)"
+
+
 def _wait(port: int, *, citydb: bool = False) -> None:
     deadline = time.monotonic() + 180
     while time.monotonic() < deadline:
@@ -115,6 +174,7 @@ def isolated_databases(data_root: Path, srid: int, *, container_args: list[str] 
     allowed = runs_root()
     if root != allowed and allowed not in root.parents:
         raise ValueError(f"data root must be below {allowed}")
+    require_commit_headroom()
     run_id = uuid.uuid4().hex
     run_root = root / "databases" / run_id
     run_root.mkdir(parents=True)
@@ -137,6 +197,8 @@ def isolated_databases(data_root: Path, srid: int, *, container_args: list[str] 
     extra = list(container_args or [])
     ports = {key: container_engine.free_host_port() for key in names}
     created: list[str] = []
+    followers: list[subprocess.Popen] = []
+    logs = {key: run_root / f"{key}.log" for key in names}
     try:
         for key, image in (("cjdb", CJDB_IMAGE), ("3dcitydb", CITYDB_IMAGE)):
             data = run_root / key
@@ -167,11 +229,24 @@ def isolated_databases(data_root: Path, srid: int, *, container_args: list[str] 
                 extra = []
                 _run(*run_args(extra))
             created.append(names[key])
-        _wait(ports["cjdb"]); _wait(ports["3dcitydb"], citydb=True)
+            follower = _follow_log(engine, names[key], logs[key])
+            if follower is not None:
+                followers.append(follower)
+        for key in names:
+            try:
+                _wait(ports[key], citydb=key == "3dcitydb")
+            except TimeoutError as exc:
+                raise TimeoutError(f"{key}: {exc}; the end of {logs[key]}:\n{_log_tail(logs[key])}") from None
         yield {"ports": ports, "containers": names, "run_root": run_root, "temp_root": temp_root, "temp_dirs": temp_dirs, "container_args_applied": bool(container_args) and extra == list(container_args)}
     finally:
         for name in reversed(created):
             subprocess.run(engine.stop_args(name), check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for follower in followers:
+            try:
+                follower.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                follower.kill()
+                follower.wait()
         for name, previous_value in previous_temp_environment.items():
             if previous_value is None:
                 os.environ.pop(name, None)

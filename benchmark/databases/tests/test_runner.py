@@ -515,3 +515,15 @@ def test_anything_else_stays_unexplained(summaries):
 def test_only_bbox_query_is_explained():
     summaries = {"duckdb-cityparquet": _ids("a", "b"), "cjdb": _ids("a")}
     assert explained_footprint_deviation("attr-range", summaries, [_Footprint(set())]) is None
+
+
+def test_run_matrix_hands_over_the_rows_of_each_query_as_it_finishes():
+    """A run that dies keeps the queries it finished, so each one's rows
+    leave the process before the next one starts."""
+    saved = []
+    systems = [FakeSystem("duckdb-cityparquet", 10), FakeSystem("cjdb", 10)]
+    rows = run_matrix(systems, PARAMS, "delft", repeat=1,
+                      scenarios=("geometry-scan", "attr-stats"), on_rows=saved.append)
+    assert [[r["scenario"] for r in batch] for batch in saved] == [
+        ["geometry-scan"] * 2, ["attr-stats"] * 2]
+    assert [r for batch in saved for r in batch] == rows

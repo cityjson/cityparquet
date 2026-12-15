@@ -56,6 +56,14 @@ until the full run on the benchmark host; the directory is re-included in
 | `<dataset>.indexes.sql`       | the DDL this harness added, plus a live `pg_indexes` dump for both PostgreSQL schemas                                                                              |
 | `<dataset>.append.city.jsonl` | the one-feature CityJSONSeq file the `append-object` scenario imports                                                                                              |
 
+These files are written once, when the run is complete. Until then the rows
+of every finished query are saved to `partial/<dataset>-<start>-<id>.csv` in
+the same directory, with the ingest times, sizes and parameters in the
+`.json` of the same name. Both are removed at the end of the run, so a file
+left in `partial/` belongs to a run that stopped early. Such a run cannot be
+resumed: its rows can be read, but the results of the family come from one
+complete run, and the figures do not read `partial/`.
+
 ## Systems
 
 | tag                            | what it is                                                                                                                                                                                                                                     | runs                                                              | index support                                                                                                                                                                  |
@@ -613,6 +621,19 @@ PostgreSQL entrypoint applies to its data directory, so on that engine
 `PGDATA` is set to `/var/lib/postgresql/pgdata` inside the container's own
 filesystem and is removed with the container, rather than bound to a host
 directory (`bind_mount_ownership` among the recorded capabilities).
+
+A host with `vm.overcommit_memory=2` refuses memory reservations beyond
+`CommitLimit`, even while memory is unused, so a large job of another user
+can make PostgreSQL fail to start or fail a query with "out of memory". On
+such a host a run starts only if 68.7 GB can still be reserved, the memory
+limits of both containers together; `CITYBENCH_MIN_COMMIT_BYTES` replaces
+that requirement (`0` disables it). The check is made once, before the
+containers start, so a job that starts later can still end a run.
+
+The log of each database is copied to `<data-root>/databases/<run-id>/` as
+`cjdb.log` and `3dcitydb.log` while its container runs, because a container
+that fails is removed with its own log. When a database does not become
+ready, the error message ends with the last lines of that file.
 
 Both PostgreSQL images (`postgis/postgis:16-3.4` and
 `3dcitydb/3dcitydb-pg:16-3.4-5.1.2-alpine`) publish `linux/amd64` only, so

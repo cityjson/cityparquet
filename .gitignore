@@ -72,6 +72,8 @@ ai/skills/
 !/benchmark/runs/databases/
 /benchmark/runs/databases/*
 !/benchmark/runs/databases/results/
+# rows of a database run that has not finished, or never did
+/benchmark/runs/databases/results/partial/
 !/benchmark/runs/formats/
 /benchmark/runs/formats/*
 !/benchmark/runs/formats/results/

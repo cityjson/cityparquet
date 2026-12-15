@@ -14,6 +14,9 @@ from __future__ import annotations
 
 import csv
 import json
+import os
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 from citybench.config import Measurement
@@ -125,3 +128,34 @@ def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
         writer = csv.DictWriter(fh, fieldnames=list(COLUMNS))
         writer.writeheader()
         writer.writerows(rows)
+
+
+class PartialResults:
+    """The rows of a run in progress, kept on disk in case it never finishes.
+
+    ``<dataset>.csv`` is written once, at the end. Until then every finished
+    query is appended to ``partial/<dataset>-<start>-<id>.csv``, and what was
+    measured before the first query (ingest times, sizes) is in the ``.json``
+    of the same name. ``discard`` removes both once the run's own files are
+    complete, so a file left in ``partial/`` is a run that stopped early. No
+    run overwrites another's, and the plotting code does not read them.
+    """
+
+    def __init__(self, results_dir: Path, dataset: str, context: dict) -> None:
+        start = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        stem = f"{dataset}-{start}-{uuid.uuid4().hex[:8]}"
+        directory = results_dir / "partial"
+        self.path = directory / f"{stem}.csv"
+        self.context_path = directory / f"{stem}.json"
+        write_csv(self.path, [])
+        self.context_path.write_text(json.dumps(context, indent=2, sort_keys=True) + "\n")
+
+    def append(self, rows: list[dict[str, str]]) -> None:
+        with self.path.open("a", newline="") as fh:
+            csv.DictWriter(fh, fieldnames=list(COLUMNS)).writerows(rows)
+            fh.flush()
+            os.fsync(fh.fileno())
+
+    def discard(self) -> None:
+        self.path.unlink(missing_ok=True)
+        self.context_path.unlink(missing_ok=True)
