@@ -1,13 +1,26 @@
 {
   "code": {
-    "git_head": "abae184fb5d4e516e87badcaf520873cf3108b06",
-    "tracked_diff_sha256": "e4b473c9f4f006e1535f1284ac1f1acf1c15d84d91e42f1934d0dedf27affc00",
+    "git_head": "aee8379ff92660f2aa064a14e9b371c81f9b68b7",
+    "tracked_diff_sha256": "d0735b55720c36e649c18b28379cbc4e4c42036ec2c5355e3185fa669be62dcb",
     "untracked_sources_sha256": {
-      "lib/cityparquet-rs/vendor/cjseq/Cargo.lock": "271c3f24fd37ba8295c4f11d81765f44758967de166ac554da350e255b9e39e0"
+      "benchmark/runs/network/smoke/typical/vienna_102081.csv": "35b2a0da6455f9cc5d9529521054a235474c1681c8684063384434a15230d6da",
+      "benchmark/runs/network/smoke/typical/vienna_102081.csv.params.json": "cff6fc91f1f0debb7aa5038c385be5a135f7fd9ca4b42e3a526654e0323664dd",
+      "benchmark/runs/network/smoke/typical/vienna_102081.csv.samples.json": "77f20f8e67f5e07b6b20a9d1f3b0415be492ce4c5034088482d676318216f5b9",
+      "benchmark/runs/network/smoke/typical/vienna_102081.model.csv": "e5e938e91d3920e1e59e04d1c507e3b9e1e4c70a24cee1c99abda2ee161f7de9",
+      "benchmark/runs/network/smoke/typical/vienna_102081.run.json": "9cea25a30c8a5bcf82496a792d18622ac5a259e2f2406c5bb15704a68f62d5cd"
     }
   },
   "corpus": {
-    "origin": "local"
+    "chain_version": 10,
+    "config": {
+      "base_url": "https://other-data.open3d.city",
+      "bucket": "other-data",
+      "prefix": "cityparquet-paper/benchmark",
+      "remote": "r2"
+    },
+    "manifest_sha256": "5d9a314282390d78c9f2620d6332571ad7361871f5641d65aefbf2d443013fbc",
+    "manifest_url": "https://other-data.open3d.city/cityparquet-paper/benchmark/v10/manifest.json",
+    "origin": "bucket"
   },
   "family": "formats",
   "machine": {
@@ -42,370 +55,370 @@
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "citygml",
-              "load1_max": 9.73,
-              "mem_available_min_bytes": 520587636736,
+              "load1_max": 29.28,
+              "mem_available_min_bytes": 496554852352,
               "query_tag": "",
-              "runnable_max": 21,
+              "runnable_max": 35,
               "scenario": "full-read"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "citygml",
-              "load1_max": 10.42,
-              "mem_available_min_bytes": 520477601792,
+              "load1_max": 29.09,
+              "mem_available_min_bytes": 496746745856,
               "query_tag": "id-10pct",
-              "runnable_max": 16,
+              "runnable_max": 39,
               "scenario": "id-lookup"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "citygml",
-              "load1_max": 9.52,
-              "mem_available_min_bytes": 520487079936,
+              "load1_max": 32.95,
+              "mem_available_min_bytes": 496628613120,
               "query_tag": "id-50pct",
-              "runnable_max": 17,
+              "runnable_max": 40,
               "scenario": "id-lookup"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "citygml",
-              "load1_max": 10.85,
-              "mem_available_min_bytes": 520332488704,
+              "load1_max": 28.5,
+              "mem_available_min_bytes": 496528052224,
               "query_tag": "id-90pct",
-              "runnable_max": 22,
+              "runnable_max": 39,
               "scenario": "id-lookup"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "citygml",
-              "load1_max": 10.29,
-              "mem_available_min_bytes": 520198795264,
+              "load1_max": 28.04,
+              "mem_available_min_bytes": 496195764224,
               "query_tag": "id-miss",
-              "runnable_max": 12,
+              "runnable_max": 44,
               "scenario": "id-lookup"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "cityjson",
-              "load1_max": 9.83,
-              "mem_available_min_bytes": 519916638208,
+              "load1_max": 27.57,
+              "mem_available_min_bytes": 495024549888,
               "query_tag": "",
-              "runnable_max": 12,
+              "runnable_max": 49,
               "scenario": "full-read"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "cityjson",
-              "load1_max": 11.42,
-              "mem_available_min_bytes": 519344685056,
+              "load1_max": 26.72,
+              "mem_available_min_bytes": 494392651776,
               "query_tag": "id-10pct",
-              "runnable_max": 26,
+              "runnable_max": 36,
               "scenario": "id-lookup"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "cityjson",
-              "load1_max": 11.42,
-              "mem_available_min_bytes": 519260884992,
+              "load1_max": 28.01,
+              "mem_available_min_bytes": 494034972672,
               "query_tag": "id-50pct",
-              "runnable_max": 13,
+              "runnable_max": 123,
               "scenario": "id-lookup"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "cityjson",
-              "load1_max": 10.34,
-              "mem_available_min_bytes": 519378739200,
+              "load1_max": 28.84,
+              "mem_available_min_bytes": 494730244096,
               "query_tag": "id-90pct",
-              "runnable_max": 21,
+              "runnable_max": 48,
               "scenario": "id-lookup"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "cityjson",
-              "load1_max": 10.1,
-              "mem_available_min_bytes": 519143075840,
+              "load1_max": 26.54,
+              "mem_available_min_bytes": 494508961792,
               "query_tag": "id-miss",
-              "runnable_max": 16,
+              "runnable_max": 36,
               "scenario": "id-lookup"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "cityjsonseq",
-              "load1_max": 9.41,
-              "mem_available_min_bytes": 520258519040,
+              "load1_max": 25.81,
+              "mem_available_min_bytes": 495240286208,
               "query_tag": "",
+              "runnable_max": 46,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 26.21,
+              "mem_available_min_bytes": 496681373696,
+              "query_tag": "id-10pct",
+              "runnable_max": 41,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 26.75,
+              "mem_available_min_bytes": 496618196992,
+              "query_tag": "id-50pct",
+              "runnable_max": 54,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 28.05,
+              "mem_available_min_bytes": 494852521984,
+              "query_tag": "id-90pct",
+              "runnable_max": 52,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 30.16,
+              "mem_available_min_bytes": 496643747840,
+              "query_tag": "id-miss",
+              "runnable_max": 45,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 26.46,
+              "mem_available_min_bytes": 496559509504,
+              "query_tag": "",
+              "runnable_max": 38,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 26.46,
+              "mem_available_min_bytes": 496593993728,
+              "query_tag": "",
+              "runnable_max": 24,
+              "scenario": "count"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 26.46,
+              "mem_available_min_bytes": 496521060352,
+              "query_tag": "bbox-1pct",
+              "runnable_max": 34,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 26.46,
+              "mem_available_min_bytes": 496520089600,
+              "query_tag": "bbox-5pct",
+              "runnable_max": 43,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 26.39,
+              "mem_available_min_bytes": 496500240384,
+              "query_tag": "bbox-25pct",
+              "runnable_max": 35,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 26.39,
+              "mem_available_min_bytes": 496642732032,
+              "query_tag": "attr=class=BB07",
+              "runnable_max": 44,
+              "scenario": "attr-filter"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 26.39,
+              "mem_available_min_bytes": 496550645760,
+              "query_tag": "attr=GebaeudeStatus",
+              "runnable_max": 36,
+              "scenario": "attr-stats"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 24.6,
+              "mem_available_min_bytes": 496711950336,
+              "query_tag": "id-10pct",
+              "runnable_max": 38,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 24.71,
+              "mem_available_min_bytes": 496908349440,
+              "query_tag": "id-50pct",
+              "runnable_max": 36,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 24.71,
+              "mem_available_min_bytes": 496920182784,
+              "query_tag": "id-90pct",
+              "runnable_max": 34,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 24.71,
+              "mem_available_min_bytes": 496948690944,
+              "query_tag": "id-miss",
+              "runnable_max": 39,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "cityparquet",
+              "load1_max": 24.71,
+              "mem_available_min_bytes": 496678363136,
+              "query_tag": "",
+              "runnable_max": 43,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "cityparquet",
+              "load1_max": 20.68,
+              "mem_available_min_bytes": 496959832064,
+              "query_tag": "",
+              "runnable_max": 31,
+              "scenario": "count"
+            },
+            {
+              "busy": false,
+              "dataset": "zurich_building_lod2.city.json",
+              "format": "cityparquet",
+              "load1_max": 20.68,
+              "mem_available_min_bytes": 496715845632,
+              "query_tag": "bbox-1pct",
               "runnable_max": 27,
-              "scenario": "full-read"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "cityjsonseq",
-              "load1_max": 9.27,
-              "mem_available_min_bytes": 519848472576,
-              "query_tag": "id-10pct",
-              "runnable_max": 18,
-              "scenario": "id-lookup"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "cityjsonseq",
-              "load1_max": 10.81,
-              "mem_available_min_bytes": 519803842560,
-              "query_tag": "id-50pct",
-              "runnable_max": 20,
-              "scenario": "id-lookup"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "cityjsonseq",
-              "load1_max": 11.93,
-              "mem_available_min_bytes": 520637009920,
-              "query_tag": "id-90pct",
-              "runnable_max": 12,
-              "scenario": "id-lookup"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "cityjsonseq",
-              "load1_max": 10.07,
-              "mem_available_min_bytes": 520752582656,
-              "query_tag": "id-miss",
-              "runnable_max": 13,
-              "scenario": "id-lookup"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "flatcitybuf",
-              "load1_max": 9.11,
-              "mem_available_min_bytes": 521117450240,
-              "query_tag": "",
-              "runnable_max": 14,
-              "scenario": "full-read"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "flatcitybuf",
-              "load1_max": 9.06,
-              "mem_available_min_bytes": 521756872704,
-              "query_tag": "",
-              "runnable_max": 22,
-              "scenario": "count"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "flatcitybuf",
-              "load1_max": 9.06,
-              "mem_available_min_bytes": 521848123392,
-              "query_tag": "bbox-1pct",
-              "runnable_max": 15,
               "scenario": "bbox-query"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
-              "format": "flatcitybuf",
-              "load1_max": 9.22,
-              "mem_available_min_bytes": 521725132800,
+              "format": "cityparquet",
+              "load1_max": 19.83,
+              "mem_available_min_bytes": 496718249984,
               "query_tag": "bbox-5pct",
-              "runnable_max": 16,
+              "runnable_max": 38,
               "scenario": "bbox-query"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
-              "format": "flatcitybuf",
-              "load1_max": 9.22,
-              "mem_available_min_bytes": 521737027584,
+              "format": "cityparquet",
+              "load1_max": 23.45,
+              "mem_available_min_bytes": 496776790016,
               "query_tag": "bbox-25pct",
-              "runnable_max": 15,
-              "scenario": "bbox-query"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "flatcitybuf",
-              "load1_max": 9.12,
-              "mem_available_min_bytes": 521664049152,
-              "query_tag": "attr=class=BB01",
-              "runnable_max": 21,
-              "scenario": "attr-filter"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "flatcitybuf",
-              "load1_max": 9.05,
-              "mem_available_min_bytes": 521697681408,
-              "query_tag": "attr=GebaeudeStatus",
-              "runnable_max": 14,
-              "scenario": "attr-stats"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "flatcitybuf",
-              "load1_max": 8.97,
-              "mem_available_min_bytes": 521715257344,
-              "query_tag": "id-10pct",
-              "runnable_max": 12,
-              "scenario": "id-lookup"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "flatcitybuf",
-              "load1_max": 8.97,
-              "mem_available_min_bytes": 521549639680,
-              "query_tag": "id-50pct",
-              "runnable_max": 32,
-              "scenario": "id-lookup"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "flatcitybuf",
-              "load1_max": 8.82,
-              "mem_available_min_bytes": 521528254464,
-              "query_tag": "id-90pct",
-              "runnable_max": 16,
-              "scenario": "id-lookup"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "flatcitybuf",
-              "load1_max": 8.96,
-              "mem_available_min_bytes": 521568968704,
-              "query_tag": "id-miss",
-              "runnable_max": 19,
-              "scenario": "id-lookup"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "cityparquet",
-              "load1_max": 8.88,
-              "mem_available_min_bytes": 521588944896,
-              "query_tag": "",
-              "runnable_max": 26,
-              "scenario": "full-read"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "cityparquet",
-              "load1_max": 8.76,
-              "mem_available_min_bytes": 521587032064,
-              "query_tag": "",
-              "runnable_max": 26,
-              "scenario": "count"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "cityparquet",
-              "load1_max": 8.76,
-              "mem_available_min_bytes": 521406152704,
-              "query_tag": "bbox-1pct",
-              "runnable_max": 25,
+              "runnable_max": 37,
               "scenario": "bbox-query"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "cityparquet",
-              "load1_max": 8.76,
-              "mem_available_min_bytes": 521495646208,
-              "query_tag": "bbox-5pct",
-              "runnable_max": 13,
-              "scenario": "bbox-query"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "cityparquet",
-              "load1_max": 8.8,
-              "mem_available_min_bytes": 521480396800,
-              "query_tag": "bbox-25pct",
-              "runnable_max": 21,
-              "scenario": "bbox-query"
-            },
-            {
-              "busy": false,
-              "dataset": "zurich_building_lod2.city.json",
-              "format": "cityparquet",
-              "load1_max": 8.98,
-              "mem_available_min_bytes": 521487351808,
-              "query_tag": "attr=class=BB01",
-              "runnable_max": 26,
+              "load1_max": 22.53,
+              "mem_available_min_bytes": 496708648960,
+              "query_tag": "attr=class=BB07",
+              "runnable_max": 37,
               "scenario": "attr-filter"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "cityparquet",
-              "load1_max": 8.98,
-              "mem_available_min_bytes": 521505173504,
+              "load1_max": 22.41,
+              "mem_available_min_bytes": 496911273984,
               "query_tag": "attr=GebaeudeStatus",
-              "runnable_max": 14,
+              "runnable_max": 31,
               "scenario": "attr-stats"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "cityparquet",
-              "load1_max": 8.98,
-              "mem_available_min_bytes": 521425575936,
+              "load1_max": 23.26,
+              "mem_available_min_bytes": 496745263104,
               "query_tag": "id-10pct",
-              "runnable_max": 13,
+              "runnable_max": 34,
               "scenario": "id-lookup"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "cityparquet",
-              "load1_max": 8.9,
-              "mem_available_min_bytes": 521376034816,
+              "load1_max": 23.26,
+              "mem_available_min_bytes": 496682049536,
               "query_tag": "id-50pct",
-              "runnable_max": 21,
+              "runnable_max": 36,
               "scenario": "id-lookup"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "cityparquet",
-              "load1_max": 9.23,
-              "mem_available_min_bytes": 521369993216,
+              "load1_max": 23.26,
+              "mem_available_min_bytes": 496619630592,
               "query_tag": "id-90pct",
-              "runnable_max": 33,
+              "runnable_max": 37,
               "scenario": "id-lookup"
             },
             {
               "busy": false,
               "dataset": "zurich_building_lod2.city.json",
               "format": "cityparquet",
-              "load1_max": 9.23,
-              "mem_available_min_bytes": 521476501504,
+              "load1_max": 22.67,
+              "mem_available_min_bytes": 496701857792,
               "query_tag": "id-miss",
-              "runnable_max": 18,
+              "runnable_max": 17,
               "scenario": "id-lookup"
             }
           ],
@@ -421,7 +434,7 @@
           "wait_s": 600
         },
         "memory": {
-          "mem_available_bytes_at_start": 521175560192,
+          "mem_available_bytes_at_start": 497020469248,
           "mem_total_bytes": 540725055488,
           "status": "recorded"
         },
@@ -456,11 +469,11 @@
   "result": {
     "csv": "/data2/hideba/cityparquet-paper/cityparquet/benchmark/runs/formats/results/zurich_building_lod2.csv",
     "files_sha256": {
-      "zurich_building_lod2.csv": "46d626b957947e382f1d32c2773e596350cb6a56544b77c06b6d0b7981671311",
-      "zurich_building_lod2.csv.params.json": "29ebe49cb0bbe11f1530e05a3b7e3a4f60a14eea321d992bf9098fcb474dff9e",
-      "zurich_building_lod2.csv.samples.json": "41e13082b4227c31e1df75389d2d0f51bad43d11a8c4d5679d941dcb151692e4"
+      "zurich_building_lod2.csv": "aad4c4cb3704618d15453482c762e80a1b7c3c548966f622a2199968a586d39e",
+      "zurich_building_lod2.csv.params.json": "ab4698ed0d5c11116d5f30f67c36a7605d5c39dc6578d7082dfc84afc192cdda",
+      "zurich_building_lod2.csv.samples.json": "c9806791e958e66d9683600d46f1d661cbd2fcdee7573a17a07a9134eea6c68e"
     },
-    "params_sha256": "29ebe49cb0bbe11f1530e05a3b7e3a4f60a14eea321d992bf9098fcb474dff9e"
+    "params_sha256": "ab4698ed0d5c11116d5f30f67c36a7605d5c39dc6578d7082dfc84afc192cdda"
   },
   "schema": 1,
   "smoke": false,
