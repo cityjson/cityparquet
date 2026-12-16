@@ -5,13 +5,12 @@
 //! say), or text before the root, which XML does not allow, means "not
 //! CityGML", so a caller can fall back to another format.
 
-use std::fs::File;
-use std::io::{BufRead, BufReader};
-use std::path::Path;
+use std::io::BufRead;
 
 use quick_xml::events::Event;
 use quick_xml::reader::NsReader;
 
+use crate::Source;
 use crate::xml::{NS_CITYGML_FAMILY, ns_eq, ns_is};
 
 /// The CityGML 2.0 core namespace, the one a 2.0 `CityModel` is in.
@@ -28,10 +27,10 @@ pub enum Version {
     Other(String),
 }
 
-/// The CityGML version of the document at `path`, or `None` when it is not
-/// CityGML at all.
-pub fn sniff(path: &Path) -> Option<Version> {
-    sniff_from(BufReader::new(File::open(path).ok()?))
+/// The CityGML version of the document `source` opens (a path is a
+/// [`Source`]), or `None` when it is not CityGML at all.
+pub fn sniff<S: Source + ?Sized>(source: &S) -> Option<Version> {
+    sniff_from(source.open().ok()?)
 }
 
 /// [`sniff`] over any `BufRead`. It consumes what it reads (the declaration

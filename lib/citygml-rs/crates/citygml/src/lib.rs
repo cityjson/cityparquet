@@ -20,7 +20,6 @@
 //! not build a second, incompatible copy.
 
 use std::io::{BufRead, Write};
-use std::path::Path;
 use std::sync::Arc;
 
 use citygml_core::reader::{Features, ObjectStream};
@@ -31,7 +30,7 @@ pub use cjseq;
 pub use citygml_core::convert::cjseq::{Report, WriterOptions, header_from, header_with};
 pub use citygml_core::crs;
 pub use citygml_core::reader::{Document, Preamble, scan_preamble};
-pub use citygml_core::{Error, Result, Version, sniff, sniff_from};
+pub use citygml_core::{Error, Result, Source, Version, sniff, sniff_from};
 
 /// A version no reader or writer here handles, as an error.
 fn unsupported(version: &Version) -> Error {
@@ -47,16 +46,15 @@ fn unsupported(version: &Version) -> Error {
 
 /// The version of the document at `path`, or an error when it is not
 /// CityGML.
-fn version_of(path: &Path) -> Result<Version> {
-    sniff(path)
-        .ok_or_else(|| Error::invalid(format!("{} is not a CityGML document", path.display())))
+fn version_of(path: &dyn Source) -> Result<Version> {
+    sniff(path).ok_or_else(|| Error::invalid(format!("{} is not a CityGML document", path.name())))
 }
 
 /// Read the document at `path`, of `version`, once for what its objects
 /// need from elsewhere in it and what a CityJSON header declares: the
 /// CityModel-level appearance, the groups' members, the relative geometries
 /// its `ImplicitGeometry`s place and the ADEs it uses.
-pub fn read_document(path: &Path, version: &Version) -> Result<Document> {
+pub fn read_document<S: Source + ?Sized>(path: &S, version: &Version) -> Result<Document> {
     match version {
         Version::V2_0 => citygml2::read_document(path),
         Version::V3_0 => citygml3::read_document(path),
@@ -66,7 +64,10 @@ pub fn read_document(path: &Path, version: &Version) -> Result<Document> {
 
 /// [`read_document`] without the CityModel-level appearance and the ADE
 /// index, for [`FeatureReader::open_without_appearance`].
-pub fn read_document_without_appearance(path: &Path, version: &Version) -> Result<Document> {
+pub fn read_document_without_appearance<S: Source + ?Sized>(
+    path: &S,
+    version: &Version,
+) -> Result<Document> {
     match version {
         Version::V2_0 => citygml2::read_document_without_appearance(path),
         Version::V3_0 => citygml3::read_document_without_appearance(path),
@@ -76,15 +77,15 @@ pub fn read_document_without_appearance(path: &Path, version: &Version) -> Resul
 
 /// The CityJSON header of the document at `path` (see [`header_with`]),
 /// after a pass over the whole document for its templates and ADEs.
-pub fn header(path: &Path) -> Result<CityJSON> {
-    header_with(path, &read_document(path, &version_of(path)?)?)
+pub fn header<S: Source + ?Sized>(path: &S) -> Result<CityJSON> {
+    header_with(path, &read_document(path, &version_of(&path)?)?)
 }
 
 /// The CityJSON header of the document at `path` and its features,
 /// quantised against the header's transform, with one pass over the
 /// document before the features stream.
-pub fn open(path: &Path) -> Result<(CityJSON, FeatureReader)> {
-    let version = version_of(path)?;
+pub fn open<S: Source + ?Sized>(path: &S) -> Result<(CityJSON, FeatureReader)> {
+    let version = version_of(&path)?;
     let document = read_document(path, &version)?;
     let header = header_with(path, &document)?;
     let features =
@@ -103,23 +104,26 @@ pub struct FeatureReader {
 impl FeatureReader {
     /// Open `path`, with the CityModel-level appearance (two passes over the
     /// file unless it has none).
-    pub fn open(path: &Path, transform: &Transform) -> Result<Self> {
-        let version = version_of(path)?;
+    pub fn open<S: Source + ?Sized>(path: &S, transform: &Transform) -> Result<Self> {
+        let version = version_of(&path)?;
         let document = read_document(path, &version)?;
         Self::with_document(path, &version, transform, Arc::new(document))
     }
 
     /// Open `path` without the CityModel-level appearance: one pass.
-    pub fn open_without_appearance(path: &Path, transform: &Transform) -> Result<Self> {
-        let version = version_of(path)?;
+    pub fn open_without_appearance<S: Source + ?Sized>(
+        path: &S,
+        transform: &Transform,
+    ) -> Result<Self> {
+        let version = version_of(&path)?;
         let document = read_document_without_appearance(path, &version)?;
         Self::with_document(path, &version, transform, Arc::new(document))
     }
 
     /// Open `path`, of `version`, with what [`read_document`] read from it
     /// beforehand: one pass over the file.
-    pub fn with_document(
-        path: &Path,
+    pub fn with_document<S: Source + ?Sized>(
+        path: &S,
         version: &Version,
         transform: &Transform,
         document: Arc<Document>,
