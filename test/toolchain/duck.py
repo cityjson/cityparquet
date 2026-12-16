@@ -1,7 +1,9 @@
 """The DuckDB side of the tool-chain test, one operation per process.
 
-    python duck.py write    SOURCE FORMAT PACKAGE    # cityjson|cityjsonseq|fcb -> package
-    python duck.py export   PACKAGE OUTPUT FORMAT    # package -> cityjson|cityjsonseq|flatcitybuf
+    python duck.py write    SOURCE FORMAT PACKAGE    # cityjson|cityjsonseq|fcb|citygml2|citygml3 -> package
+    python duck.py export   PACKAGE OUTPUT FORMAT [VERSION]   # package -> cityjson|cityjsonseq|flatcitybuf|citygml
+    python duck.py convert  SOURCE FORMAT OUTPUT OUT_FORMAT [VERSION [lossy]]   # a file to a file, no package between
+    python duck.py capabilities                      # what this build of the extension can do
     python duck.py rewrite  PACKAGE OUTPUT           # cityparquet_read, then cityparquet_write
     python duck.py validate PACKAGE                  # PRAGMA cityparquet_validate
     python duck.py measure  INPUT KIND OUT.parquet   # duckdb-3d metrics; KIND package|cityjson|cityjsonseq|fcb
@@ -43,8 +45,53 @@ def lit(s: str) -> str:
     return "'" + s.replace("'", "''") + "'"
 
 
-INSERT = {"cityjson": "insert_cityjson", "cityjsonseq": "insert_cityjsonseq", "fcb": "insert_flatcitybuf"}
-READ = {"cityjson": "read_cityjson", "cityjsonseq": "read_cityjsonseq", "fcb": "read_flatcitybuf"}
+INSERT = {
+    "cityjson": "insert_cityjson",
+    "cityjsonseq": "insert_cityjsonseq",
+    "fcb": "insert_flatcitybuf",
+    "citygml2": "insert_citygml",
+    "citygml3": "insert_citygml",
+}
+READ = {
+    "cityjson": "read_cityjson",
+    "cityjsonseq": "read_cityjsonseq",
+    "fcb": "read_flatcitybuf",
+    "citygml2": "read_citygml",
+    "citygml3": "read_citygml",
+}
+
+
+def capabilities() -> dict:
+    """CityGML is in the extension only where it was built with Rust, and in
+    no release before the one that added it."""
+    c = connect()
+    n = c.execute("SELECT count(*) FROM duckdb_functions() WHERE function_name = 'read_citygml'").fetchone()[0]
+    return {"citygml": n > 0}
+
+
+def _citygml_options(fmt: str, version: str | None, strict: bool = True) -> list[str]:
+    """`strict` makes the COPY fail on what the CityGML version cannot hold,
+    with the kinds and counts in the error, so that a loss is a step's
+    failure. Without it the losses are warnings, which `_warnings` collects."""
+    if fmt != "citygml":
+        return []
+    return [f"VERSION {lit(version or '2.0')}", *(["STRICT true"] if strict else [])]
+
+
+def _warnings(c) -> list[str]:
+    return [r[0] for r in c.execute("SELECT message FROM duckdb_logs WHERE log_level = 'WARNING'").fetchall()]
+
+
+def convert(source: str, fmt: str, output: str, out_fmt: str, version: str | None = None, lossy: str = "") -> dict:
+    """`lossy` (any text) writes CityGML without `strict`: for a document of
+    another version than its source, where the two versions do not hold the
+    same things and the losses are reported, not refused."""
+    c = connect()
+    c.execute("CALL enable_logging(level = 'warning')")
+    options = [f"FORMAT {out_fmt}", *_citygml_options(out_fmt, version, strict=not lossy)]
+    sql = f"COPY (SELECT * FROM {READ[fmt]}({lit(source)})) TO {lit(output)} ({', '.join(options)})"
+    c.execute(sql)
+    return {"sql": sql, "warnings": _warnings(c)}
 
 
 def write(source: str, fmt: str, package: str) -> dict:
@@ -83,7 +130,7 @@ def _union(c, objects: list[str]) -> str:
     return " UNION ALL BY NAME ".join(parts)
 
 
-def export(package: str, output: str, fmt: str) -> dict:
+def export(package: str, output: str, fmt: str, version: str | None = None) -> dict:
     c = connect()
     c.execute(f"PRAGMA cityparquet_read({lit(package)}, 'p')")
     roles = _tables(c, "p")
@@ -109,7 +156,12 @@ def export(package: str, output: str, fmt: str) -> dict:
         + "max(cityparquet_city_field(city, ''extensions'')) AS extensions "
         "FROM p.__cityparquet WHERE role = ''object''"
     )
-    options = [f"FORMAT {fmt}", f"metadata_query '{meta}'"]
+    # CityGML from a package is written without `strict`: a package holds a
+    # group's members inside the group's feature, and CityGML 3.0 writes them as
+    # objects of their own, which the writer reports beside real losses. The
+    # report goes with the step, and the round trip judges the content.
+    c.execute("CALL enable_logging(level = 'warning')")
+    options = [f"FORMAT {fmt}", *_citygml_options(fmt, version, strict=False), f"metadata_query '{meta}'"]
     sidecars = set(roles.get("sidecar", [])) | {
         t for r, ts in roles.items() if r not in ("object",) for t in ts
     }
@@ -121,7 +173,7 @@ def export(package: str, output: str, fmt: str) -> dict:
         options.append("implicit_geometries_query 'SELECT * FROM p.implicit_geometries'")
     sql = f"COPY ({relation}) TO {lit(output)} ({', '.join(options)})"
     c.execute(sql)
-    return {"tables": roles, "sql": sql}
+    return {"tables": roles, "sql": sql, "warnings": _warnings(c)}
 
 
 def rewrite(package: str, output: str) -> dict:
@@ -185,7 +237,16 @@ def measure(src: str, kind: str, out: str) -> dict:
 def main() -> int:
     op, *args = sys.argv[1:]
     try:
-        res = {"write": write, "export": export, "rewrite": rewrite, "validate": validate, "measure": measure}[op](*args)
+        ops = {
+            "write": write,
+            "export": export,
+            "convert": convert,
+            "capabilities": capabilities,
+            "rewrite": rewrite,
+            "validate": validate,
+            "measure": measure,
+        }
+        res = ops[op](*args)
         print(json.dumps({"ok": True, **res}, default=str))
         return 0
     except Exception as e:  # noqa: BLE001 -- the error is the result
