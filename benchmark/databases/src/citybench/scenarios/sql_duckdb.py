@@ -243,13 +243,13 @@ def write_statements(scenario: str, schema: str, footprint_area: str,
                      append: AppendSpec | None = None
                      ) -> list[tuple[str, tuple]]:
     """The TIMED statements of one write scenario, against the package
-    schema `cityparquet_read` loaded (`<schema>.building`, ...).
+    schema `cityparquet_load` loaded (`<schema>.building`, ...).
 
     CityParquet has no in-place update path of its own — a Parquet file's
     smallest rewritable unit is a column chunk — so the comparable operation
     is the one the DuckDB extension's package model offers: load the package
     into DuckDB tables (untimed), mutate them, and write the package back.
-    `PRAGMA cityparquet_read` is the load; `cityparquet_write` is the
+    `PRAGMA cityparquet_load` is the load; `cityparquet_write` is the
     write-back, and it is timed only on the `-writeback` system tag so the
     reader sees the in-engine cost and the file cost separately.
 
@@ -304,7 +304,7 @@ def write_statements(scenario: str, schema: str, footprint_area: str,
         # systems' importers also do, differently, and the point of the row.
         #
         # It needs a build of the extension that accepts an insert into a
-        # package loaded by `cityparquet_read`: the community builds
+        # package loaded by `cityparquet_load`: the community builds
         # refuse it with a `BinderException` (a column of the loaded
         # package that the incoming file types differently "cannot be
         # widened"). The harness therefore loads an explicitly chosen

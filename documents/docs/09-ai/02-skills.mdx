@@ -43,7 +43,7 @@ without it, because they name the same SQL for the `duckdb` command line.
 | Skill | Loaded when | What it carries |
 | --- | --- | --- |
 | `cityparquet` | A task mentions CityParquet or its specification | The format in brief. Describe a dataset before querying it. Quote the specification rather than recalling it. Which skill to use next. |
-| `cityparquet-query` | Reading, filtering or aggregating | `cityparquet_read` keeps each file's footer and its CRS, and `read_parquet` does not. Package pragmas need a local directory. `Building` and `BuildingPart` rows both carry LoD0. Filter on `bbox`. |
+| `cityparquet-query` | Reading, filtering or aggregating | `cityparquet_read` opens a package, local or remote, as views and keeps each file's footer and its CRS; `read_parquet` does not. `cityparquet_load` loads it into tables for editing. `Building` and `BuildingPart` rows both carry LoD0. Filter on `bbox`. |
 | `cityparquet-write` | Building, editing, writing or converting | Send each pragma as its own statement. The CRS must match and is never reprojected. Conversion from Parquet must state `crs`. Read back what you wrote. |
 | `cityparquet-3d-analysis` | Measuring volume, footprint or height, checking validity, reprojecting | Gate `ST_3DVolume` on validity in a `WHERE`, not a `FILTER`. Pass the geometry properties. Group by `feature_id`. Which `three_d` function replaces which `spatial` one. |
 

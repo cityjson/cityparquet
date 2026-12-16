@@ -1028,24 +1028,24 @@ cityparquet-rs does **not** compare equal to its source, for a reason unrelated
 to the address — see Known issue #16; the reverse chain on the same fixture
 (rs → duckdb-cityjson → rs) compares `equal` (closed Known issue #17).
 
-**Loading a cityparquet-rs package.** `cityparquet_read` loads a package
+**Loading a cityparquet-rs package.** `cityparquet_load` loads a package
 directory into a schema, footers included:
 
 ```sh
 ./build/release/duckdb -list -c "CREATE SCHEMA delft;" \
-                       -c "PRAGMA cityparquet_read('$OUT/delft', 'delft');" \
+                       -c "PRAGMA cityparquet_load('$OUT/delft', 'delft');" \
                        -c "SELECT count(*) FROM delft.building;"
 # 2231
 ```
 
-**The CRS survives `cityparquet_read` → `cityparquet_write` without `crs =>`.**
-A package that was read keeps its footer, and the footer's CRS is written back,
+**The CRS survives `cityparquet_load` → `cityparquet_write` without `crs =>`.**
+A package that was loaded keeps its footer, and the footer's CRS is written back,
 full PROJJSON included:
 
 ```sh
 ./build/release/duckdb -list $OUT/crscheck.db -c "
 CREATE SCHEMA delft2;
-PRAGMA cityparquet_read('$OUT/delft', 'delft2');
+PRAGMA cityparquet_load('$OUT/delft', 'delft2');
 SELECT * FROM cityparquet_write('delft2', '$OUT/delft_nocrs_arg');"
 ```
 
@@ -1435,7 +1435,7 @@ mkdir -p $OUT/n
 $CP convert lib/cityparquet-rs/tests/fixtures/delft.city.jsonl -o $OUT/n/rs --overwrite
 $DK -list -c "
 CREATE SCHEMA d;
-PRAGMA cityparquet_read('$OUT/n/rs','d');
+PRAGMA cityparquet_load('$OUT/n/rs','d');
 SELECT * FROM cityparquet_write('d','$OUT/n/rt');"
 $CP export $OUT/n/rt $OUT/n/rt.city.jsonl
 $CP compare lib/cityparquet-rs/tests/fixtures/delft.city.jsonl $OUT/n/rt.city.jsonl
@@ -1452,7 +1452,7 @@ equal (excluded: 20)
 exit=0
 ```
 
-`cityparquet_read` tolerates the `CREATE SCHEMA` in the same script (unlike
+`cityparquet_load` tolerates the `CREATE SCHEMA` in the same script (unlike
 `cityparquet_init`, 2.4). No `crs =>` and no `SET
 enable_geoparquet_conversion=false` are needed: the CRS rides the footer
 (2.7), and `cityparquet_write` keeps a `GEOMETRY` column `GEOMETRY`-typed.
@@ -1464,7 +1464,7 @@ implicit geometries and nine module tables through both writers:
 $CP convert lib/cityparquet-rs/tests/fixtures/lod3_railway.city.json -o $OUT/n/rs_rail --overwrite
 $DK -list -c "
 CREATE SCHEMA d;
-PRAGMA cityparquet_read('$OUT/n/rs_rail','d');
+PRAGMA cityparquet_load('$OUT/n/rs_rail','d');
 SELECT * FROM cityparquet_write('d','$OUT/n/rt_rail');"
 $CP export $OUT/n/rt_rail $OUT/n/rt_rail.city.json
 $CP compare lib/cityparquet-rs/tests/fixtures/lod3_railway.city.json $OUT/n/rt_rail.city.json

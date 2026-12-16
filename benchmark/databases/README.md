@@ -442,7 +442,7 @@ import` pays a container start and a JVM start, which for a one-feature
 ### Which build of the DuckDB CityJSON extension
 
 The write tier runs through the extension's package model
-(`PRAGMA cityparquet_read`, `PRAGMA insert_cityjsonseq`,
+(`PRAGMA cityparquet_load`, `PRAGMA insert_cityjsonseq`,
 `cityparquet_write`), so which build answered is part of the result
 (`src/citybench/extension.py`). The DuckDB systems load one explicitly
 chosen build:
