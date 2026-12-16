@@ -27,7 +27,9 @@ has no external dependencies.
 a white background with a small legend and no title, footnote or printed factor,
 because the manuscript's caption explains them. Each file shows one quantity on
 the slice dataset: `read_time`, `network_time`, `network_bytes`, `db_storage`
-and `db_query_time`. Memory is measured and stays in the tables and heatmaps,
+and `db_query_time`. Two more serve the appendix and show all ten queries:
+`read_time_all`, and `network_all` with one panel each for time, bytes and
+requests. Memory is measured and stays in the tables and heatmaps,
 but has no chart here, and the database chart shows the single-thread run only.
 A hatched bar is a whole-file reader's read-all value standing in for a query it
 answers by the same full pass.

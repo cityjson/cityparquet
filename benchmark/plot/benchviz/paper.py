@@ -9,6 +9,9 @@ text column. Each file shows one quantity:
 - ``read_time``     read time per query and format, local disk;
 - ``network_time``  the same over the simulated network;
 - ``network_bytes`` bytes fetched per query and format;
+- ``read_time_all`` read time of all ten queries, for the appendix;
+- ``network_all``   time, bytes and HTTP requests of all ten queries over the
+  simulated network, for the appendix;
 - ``db_storage``    storage of the database comparison, data and indexes;
 - ``db_query_time`` its query time, single thread.
 
@@ -19,7 +22,7 @@ quantity the run did not measure produces no file.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import matplotlib
 
@@ -52,6 +55,19 @@ FORMAT_QUERIES = (
     ("attr-filter", "Attribute\nfilter"),
     ("attr-stats", "Attribute\nstatistics"),
     ("id-50pct", "Identifier\nlookup"),
+)
+# Every query of the format comparison, numbered as in the manuscript's appendix.
+ALL_FORMAT_QUERIES = (
+    ("full-read", "Q1\nRead all"),
+    ("bbox-1pct", "Q2\nSpatial,\n1 %"),
+    ("bbox-5pct", "Q3\nSpatial,\n5 %"),
+    ("bbox-25pct", "Q4\nSpatial,\n25 %"),
+    ("attr-filter", "Q5\nAttribute\nfilter"),
+    ("attr-stats", "Q6\nAttribute\nstatistics"),
+    ("id-10pct", "Q7\nIdentifier\nat 10 %"),
+    ("id-50pct", "Q8\nIdentifier\nat 50 %"),
+    ("id-90pct", "Q9\nIdentifier\nat 90 %"),
+    ("id-miss", "Q10\nIdentifier,\nmissing"),
 )
 DATABASE_FILL = {"3dcitydb": "#E6E6E6", "cjdb": "#9E9E9E", "duckdb-cityparquet": SUBJECT}
 DATABASE_LABELS = {
@@ -120,6 +136,10 @@ def _grouped(
     series: list[tuple[str, str, list[tuple[float | None, bool]]]],
     ylabel: str,
     reused_label: str | None,
+    *,
+    value_size: float = 6,
+    number: Callable[[float], str] = _value,
+    legend: bool = True,
 ) -> None:
     """Log-scale grouped bars: one group per query, one bar per series.
 
@@ -151,11 +171,11 @@ def _grouped(
                 ax.text(
                     position + offset,
                     value * 1.12,
-                    _value(value),
+                    number(value),
                     rotation=90,
                     ha="center",
                     va="bottom",
-                    fontsize=6,
+                    fontsize=value_size,
                     color=INK,
                 )
         handles.append(Patch(facecolor=colour, edgecolor=INK, linewidth=0.4, label=label))
@@ -171,6 +191,8 @@ def _grouped(
     ax.tick_params(axis="x", length=0)
     ax.yaxis.grid(True, color=RULE, linewidth=0.5, zorder=0)
     ax.set_axisbelow(True)
+    if not legend:
+        return
     ax.legend(
         handles=handles,
         loc="lower center",
@@ -186,15 +208,15 @@ def _slice(data: dict[str, Any]) -> str | None:
     return (data.get("meta") or {}).get("slice_dataset")
 
 
-def read_time(data: dict[str, Any], out: Path) -> list[Path]:
-    """Local read time of the paper's five queries on the slice dataset."""
+def _read_series(data: dict[str, Any], queries: tuple[tuple[str, str], ...]) -> list:
+    """Local read time per format over ``queries``, on the slice dataset."""
     dataset = _slice(data)
     records = {
         (r["format"], r["scenario_key"]): r
         for r in data.get("read", [])
         if r["dataset"] == dataset and not r.get("unavailable")
     }
-    series = [
+    return [
         (
             FORMAT_LABELS[fmt],
             FORMAT_FILL[fmt],
@@ -203,17 +225,40 @@ def read_time(data: dict[str, Any], out: Path) -> list[Path]:
                     (records.get((fmt, key)) or {}).get("time_s"),
                     bool((records.get((fmt, key)) or {}).get("reused")),
                 )
-                for key, _ in FORMAT_QUERIES
+                for key, _ in queries
             ],
         )
         for fmt in FORMAT_FILL
-        if any((fmt, key) in records for key, _ in FORMAT_QUERIES)
+        if any((fmt, key) in records for key, _ in queries)
     ]
+
+
+def read_time(data: dict[str, Any], out: Path) -> list[Path]:
+    """Local read time of the paper's five queries on the slice dataset."""
+    series = _read_series(data, FORMAT_QUERIES)
     if not series:
         return []
     fig, ax = plt.subplots(figsize=(6.3, 2.5))
     _grouped(ax, [label for _, label in FORMAT_QUERIES], series, "Read time (s)", "read-all time")
     return _save(fig, "read_time", out)
+
+
+def read_time_all(data: dict[str, Any], out: Path) -> list[Path]:
+    """Local read time of all ten queries on the slice dataset."""
+    series = _read_series(data, ALL_FORMAT_QUERIES)
+    if not series:
+        return []
+    fig, ax = plt.subplots(figsize=(6.3, 2.7))
+    _grouped(
+        ax,
+        [label for _, label in ALL_FORMAT_QUERIES],
+        series,
+        "Read time (s)",
+        "read-all time",
+        value_size=5,
+    )
+    ax.tick_params(axis="x", labelsize=6.5)
+    return _save(fig, "read_time_all", out)
 
 
 def _network_records(data: dict[str, Any]) -> dict[tuple[str, str], dict]:
@@ -263,6 +308,57 @@ def network_time(data: dict[str, Any], out: Path) -> list[Path]:
 
 def network_bytes(data: dict[str, Any], out: Path) -> list[Path]:
     return _network(data, out, "bytes_read", 1e6, "Bytes fetched (MB)", "network_bytes")
+
+
+def network_all(data: dict[str, Any], out: Path) -> list[Path]:
+    """Time, bytes and requests of all ten queries over the simulated network.
+
+    A whole-file reader was not timed on the queries it answers by fetching the
+    file; its bars repeat read all in the three panels and are hatched.
+    """
+    records = _network_records(data)
+    if not records:
+        return []
+    panels = (
+        ("time_s", 1.0, "Read time (s)", _value),
+        ("bytes_read", 1e6, "Bytes fetched (MB)", _value),
+        ("http_requests", 1.0, "HTTP requests", lambda value: f"{value:,.0f}"),
+    )
+    formats = [f for f in FORMAT_FILL if any((f, key) in records for key, _ in ALL_FORMAT_QUERIES)]
+
+    def cell(fmt: str, key: str, field: str, scale: float) -> tuple[float | None, bool]:
+        record = records.get((fmt, key)) or {}
+        derived = bool(record.get("derived"))
+        source = (records.get((fmt, "full-read")) or {}) if derived else record
+        value = source.get(field)
+        return (None if value is None else value / scale, derived)
+
+    fig, axes = plt.subplots(
+        len(panels), 1, figsize=(6.3, 6.0), sharex=True, gridspec_kw={"hspace": 0.08}
+    )
+    for index, (ax, (field, scale, ylabel, number)) in enumerate(zip(axes, panels)):
+        series = [
+            (
+                FORMAT_LABELS[fmt],
+                FORMAT_FILL[fmt],
+                [cell(fmt, key, field, scale) for key, _ in ALL_FORMAT_QUERIES],
+            )
+            for fmt in formats
+        ]
+        _grouped(
+            ax,
+            [label for _, label in ALL_FORMAT_QUERIES],
+            series,
+            ylabel,
+            "read-all value, not timed",
+            value_size=5,
+            number=number,
+            legend=index == 0,
+        )
+        ax.tick_params(axis="x", labelsize=6.5)
+    axes[-1].set_ylim(bottom=0.5)  # one request is a bar, not the axis
+    fig.align_ylabels(axes)
+    return _save(fig, "network_all", out)
 
 
 def db_storage(data: dict[str, Any], out: Path) -> list[Path]:
@@ -339,8 +435,10 @@ def render(data: dict[str, Any], out: Path) -> list[Path]:
     with plt.rc_context(RC):
         return (
             read_time(data, out)
+            + read_time_all(data, out)
             + network_time(data, out)
             + network_bytes(data, out)
+            + network_all(data, out)
             + db_storage(data, out)
             + db_query_time(data, out)
         )
