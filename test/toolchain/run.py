@@ -49,7 +49,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PROFILES = {"quick": {"quick"}, "full": {"quick", "full"}, "xl": {"quick", "full", "xl"}}
 EXT = {"cityjson": ".city.json", "cityjsonseq": ".city.jsonl", "fcb": ".fcb", "citygml2": ".gml", "citygml3": ".gml"}
-DUCK_FORMAT = {"cityjson": "cityjson", "cityjsonseq": "cityjsonseq", "fcb": "flatcitybuf"}
+DUCK_FORMAT = {
+    "cityjson": "cityjson",
+    "cityjsonseq": "cityjsonseq",
+    "fcb": "flatcitybuf",
+    "citygml2": "citygml",
+    "citygml3": "citygml",
+}
+GML_VERSION = {"citygml2": "2.0", "citygml3": "3.0"}
 STEP_TIMEOUT = int(os.environ.get("TOOLCHAIN_STEP_TIMEOUT", "3600"))
 
 
@@ -239,6 +246,16 @@ class Run:
         self.known = load_known()
         self.results = open(out / "results.jsonl", "a", encoding="utf-8")
         self.env = dict(os.environ, **tools.extension_env())
+        self._dk_citygml: bool | None = None
+
+    @property
+    def dk_citygml(self) -> bool:
+        """Whether this build of the cityjson extension reads and writes
+        CityGML: one built with Rust, of a release that has it."""
+        if self._dk_citygml is None:
+            res, _ = self.duck("capabilities") if "cityjson_ext" not in self.missing else ({}, 0.0)
+            self._dk_citygml = bool(res.get("citygml"))
+        return self._dk_citygml
 
     def record(self, ds: dict, step: str, status: str, detail: str = "", failures: list[str] | None = None, **extra) -> dict:
         if status == "fail":
@@ -407,6 +424,68 @@ def census_diff(a: Counter, b: Counter) -> list[str]:
     return [f"{k}: {a.get(k, 0)} -> {b.get(k, 0)}" for k in sorted(set(a) | set(b)) if a.get(k, 0) != b.get(k, 0)]
 
 
+def gml_back(r: Run, ds: dict, d: Path, step: str, src: Path, reference: Path | None, written: Path, census_of: str) -> Path | None:
+    """A written CityGML document against the source it came from: the census
+    of its elements, then the two as citygml-tools reads them. Returns
+    citygml-tools' reading of the written document."""
+    census = census_diff(gml_census(src), gml_census(written))
+    r.record(ds, f"gml census source = {census_of}", "pass" if not census else "fail", "\n".join(census))
+    if reference is None:
+        return None
+    back = r.gml_to_cityjson(written, d / f"cgt_{written.stem}")
+    if back is None:
+        r.record(ds, f"{step} (gml)", "fail", "citygml-tools could not read the written CityGML")
+        return None
+    r.compare(ds, step, reference, back, "0.001", pair=True, any_face_order=True)
+    return back
+
+
+def dk_direct(r: Run, ds: dict, d: Path, src: Path, reference: Path | None, rs_ok: bool) -> None:
+    """The extension on a CityGML file with no package between: read it, write
+    it back in its own version, and write it in the other one."""
+    fmt = ds["format"]
+    version = GML_VERSION[fmt]
+    other = "3.0" if version == "2.0" else "2.0"
+    cp = r.tools.cityparquet
+
+    # The same crates read the file here and under `rs convert`, so a
+    # difference is in how the extension turns a feature into rows and back.
+    seq = d / "dk_read.city.jsonl"
+    res, secs = r.duck("convert", src, fmt, seq, "cityjsonseq")
+    r.record(ds, "dk read gml (-> cityjsonseq)", "pass" if res.get("ok") else "fail", res.get("error", ""), seconds=secs)
+    rs_seq = d / "rs_out_seq.city.jsonl"
+    if res.get("ok") and rs_seq.exists():
+        r.compare(ds, "readers agree on the source (rs vs dk)", rs_seq, seq)
+
+    out = d / "dk_direct.gml"
+    res, secs = r.duck("convert", src, fmt, out, "citygml", version)
+    r.record(ds, "dk write gml (direct)", "pass" if res.get("ok") else "fail", res.get("error", ""), seconds=secs)
+    if res.get("ok"):
+        gml_back(r, ds, d, "round trip dk direct", src, reference, out, "dk direct")
+
+    # Into the other CityGML version. The two versions do not hold the same
+    # things, so the written document is compared with what cityparquet-rs
+    # writes in that version from the same source, and the losses the
+    # extension reports are listed with the step.
+    dk_other = d / "dk_other.gml"
+    res, secs = r.duck("convert", src, fmt, dk_other, "citygml", other, "lossy")
+    step = f"dk write gml {version} -> {other}"
+    r.record(ds, step, "pass" if res.get("ok") else "fail", res.get("error", "") or "\n".join(res.get("warnings", [])), seconds=secs)
+    if not (res.get("ok") and rs_ok and "citygml_tools" not in r.missing):
+        return
+    rs_other = d / "rs_other.gml"
+    rc, out_text, secs = r.sh([cp, "export", d / "pkg_rs", rs_other, "--citygml-version", other])
+    if rc != 0:
+        r.record(ds, f"rs export {version} -> {other}", "fail", out_text[-1500:], seconds=secs)
+        return
+    a = r.gml_to_cityjson(rs_other, d / "cgt_rs_other")
+    b = r.gml_to_cityjson(dk_other, d / "cgt_dk_other")
+    if a is None or b is None:
+        r.record(ds, f"writers agree on {other} (rs vs dk)", "fail", "citygml-tools could not read " + ("the rs document" if a is None else "the dk document"))
+        return
+    r.compare(ds, f"writers agree on {other} (rs vs dk)", a, b, "0.001", pair=True, any_face_order=True)
+
+
 def run_dataset(r: Run, ds: dict, corpus: Path, keep: bool) -> None:
     src = corpus / ds["file"]
     fmt = ds["format"]
@@ -438,6 +517,8 @@ def run_dataset(r: Run, ds: dict, corpus: Path, keep: bool) -> None:
             if reference is None:
                 r.record(ds, "citygml-tools source", "fail", "citygml-tools could not read the source")
     gml_tol = "0.001" if is_gml else None
+    dk_gml = is_gml and have_dk and r.dk_citygml
+    rs_back = None
 
     pkg_rs = d / "pkg_rs"
     rs_ok = False
@@ -459,7 +540,7 @@ def run_dataset(r: Run, ds: dict, corpus: Path, keep: bool) -> None:
                 census = census_diff(gml_census(src), gml_census(rs_out))
                 r.record(ds, "gml census source = rs export", "pass" if not census else "fail", "\n".join(census))
                 if reference is not None:
-                    back = r.gml_to_cityjson(rs_out, d / "cgt_rs_out")
+                    back = rs_back = r.gml_to_cityjson(rs_out, d / "cgt_rs_out")
                     if back is None:
                         r.record(ds, "round trip rs (gml)", "fail", "citygml-tools could not read the written CityGML")
                     else:
@@ -479,12 +560,12 @@ def run_dataset(r: Run, ds: dict, corpus: Path, keep: bool) -> None:
 
     pkg_dk = d / "pkg_dk"
     dk_ok = False
-    if have_dk and not is_gml:
+    if have_dk and (not is_gml or dk_gml):
         res, secs = r.duck("write", src, fmt, pkg_dk)
         dk_ok = bool(res.get("ok"))
         r.record(ds, "dk write", "pass" if dk_ok else "fail", res.get("error", ""), seconds=secs)
-    elif is_gml:
-        r.record(ds, "dk write", "skip", "duckdb-cityjson reads no CityGML")
+    elif is_gml and have_dk:
+        r.record(ds, "dk write", "skip", "this build of the cityjson extension reads no CityGML")
     else:
         r.record(ds, "dk write", "skip", "cityjson extension not found")
 
@@ -495,19 +576,29 @@ def run_dataset(r: Run, ds: dict, corpus: Path, keep: bool) -> None:
             rc, out, secs = r.sh([cp, "validate", pkg_dk])
             r.record(ds, "rs validate (dk package)", "pass" if rc == 0 else "fail", out[-1500:], seconds=secs)
         dk_out = d / f"dk_out{EXT[fmt]}"
-        res, secs = r.duck("export", pkg_dk, dk_out, DUCK_FORMAT[fmt])
-        r.record(ds, "dk export (dk package)", "pass" if res.get("ok") else "fail", res.get("error", ""), seconds=secs)
-        r.compare(ds, "round trip dk", src, dk_out)
+        res, secs = r.duck("export", pkg_dk, dk_out, DUCK_FORMAT[fmt], *([GML_VERSION[fmt]] if is_gml else []))
+        r.record(ds, "dk export (dk package)", "pass" if res.get("ok") else "fail", res.get("error", "") or "\n".join(res.get("warnings", [])), seconds=secs)
+        if not is_gml:
+            r.compare(ds, "round trip dk", src, dk_out)
+        elif res.get("ok"):
+            gml_back(r, ds, d, "round trip dk", src, reference, dk_out, "dk export")
         if have_rs:
             rs_of_dk = d / f"rs_of_dk{out_ext}"
-            rc, out, secs = r.sh([cp, "export", pkg_dk, rs_of_dk])
+            rc, out, secs = r.sh([cp, "export", pkg_dk, rs_of_dk, *(["--citygml-version", "3.0"] if fmt == "citygml3" else [])])
             r.record(ds, "rs export (dk package)", "pass" if rc == 0 else "fail", out[-1500:], seconds=secs)
-            r.compare(ds, "cross dk package -> rs export", src, rs_of_dk)
-            if rs_ok:
-                # The same exporter over the two writers' packages: any
-                # difference is between the packages, not the exporters.
-                r.compare(ds, "packages agree (rs export of each)", d / f"rs_out{out_ext}", rs_of_dk)
-                structure(r, ds, pkg_rs, pkg_dk)
+            if not is_gml:
+                r.compare(ds, "cross dk package -> rs export", src, rs_of_dk)
+                if rs_ok:
+                    # The same exporter over the two writers' packages: any
+                    # difference is between the packages, not the exporters.
+                    r.compare(ds, "packages agree (rs export of each)", d / f"rs_out{out_ext}", rs_of_dk)
+                    structure(r, ds, pkg_rs, pkg_dk)
+            elif rc == 0:
+                back = gml_back(r, ds, d, "cross dk package -> rs export", src, reference, rs_of_dk, "rs export of dk package")
+                if rs_ok:
+                    if rs_back is not None and back is not None:
+                        r.compare(ds, "packages agree (rs export of each)", rs_back, back, gml_tol, pair=True, any_face_order=True)
+                    structure(r, ds, pkg_rs, pkg_dk)
 
     if rs_ok and have_dk:
         cross_fmt = "cityjsonseq" if is_gml else fmt
@@ -521,6 +612,12 @@ def run_dataset(r: Run, ds: dict, corpus: Path, keep: bool) -> None:
                 r.compare(ds, "exporters agree on the rs package (rs vs dk)", rs_seq, dk_of_rs)
         else:
             r.compare(ds, "cross rs package -> dk export", src, dk_of_rs)
+        if dk_gml:
+            dk_gml_of_rs = d / "dk_of_rs.gml"
+            res, secs = r.duck("export", pkg_rs, dk_gml_of_rs, "citygml", GML_VERSION[fmt])
+            r.record(ds, "dk export gml (rs package)", "pass" if res.get("ok") else "fail", res.get("error", "") or "\n".join(res.get("warnings", [])), seconds=secs)
+            if res.get("ok"):
+                gml_back(r, ds, d, "cross rs package -> dk export", src, reference, dk_gml_of_rs, "dk export of rs package")
         # DuckDB loads the rs package and writes it again: the rewritten
         # package must still export to the source.
         pkg_rw = d / "pkg_rs_rewritten"
@@ -535,6 +632,9 @@ def run_dataset(r: Run, ds: dict, corpus: Path, keep: bool) -> None:
                 r.compare(ds, "rewritten package = rs package", d / "rs_out_seq.city.jsonl", rw_out)
             else:
                 r.compare(ds, "rewritten package round trip", src, rw_out)
+
+    if dk_gml:
+        dk_direct(r, ds, d, src, reference, rs_ok)
 
     if have_3d:
         measures = {}

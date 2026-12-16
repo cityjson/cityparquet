@@ -29,6 +29,13 @@ commit in the report. The report's environment records which build answered
 (`installed_from`). A missing tool skips its steps, and the report lists
 them.
 
+The extension reads and writes CityGML only in a build that links the
+CityGML crates (`CITYJSON_ENABLE_CITYGML`, on by default, needs a Rust
+toolchain). The harness asks the loaded build (`duck.py capabilities`): where
+`read_citygml` is missing, as in v0.5.0, every extension step on a CityGML
+dataset is a skip that says so, and the CityGML round trip of the extension
+was not tested. Say that in the report; do not count it as a pass.
+
 ## 2. Run
 
 ```sh
@@ -76,6 +83,34 @@ The step name says which tool produced the output:
 | `packages agree (...)`                                      | the two writers disagree; the round trips say which is right                 |
 | `three_d ...`                                               | duckdb-3d, or a package it cannot parse                                      |
 | `round trip rs` on CityGML only                             | the GML writer: `gml census` counts elements, citygml-tools reads both sides |
+
+On a CityGML dataset the extension goes through the same crates as
+cityparquet-rs (`lib/citygml-rs`), behind its own C interface
+(`lib/duckdb-cityjson/rust/citygml-ffi`), so the steps come in pairs:
+
+| Extension step on CityGML                                                | What it does                                                                          |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `dk write`, `dk export (dk package)`, `round trip dk`                    | `insert_citygml` into a package, `COPY (FORMAT citygml)` back in the source's version |
+| `dk read gml (-> cityjsonseq)`, `readers agree on the source (rs vs dk)` | `read_citygml` alone, against what cityparquet-rs reads from the same document        |
+| `dk write gml (direct)`, `round trip dk direct`                          | `read_citygml` straight to `COPY (FORMAT citygml, STRICT true)`, no package between   |
+| `dk write gml X -> Y`, `writers agree on Y (rs vs dk)`                   | the other CityGML version, compared with `cityparquet export --citygml-version Y`     |
+| `dk export gml (rs package)`, `cross rs package -> dk export`            | the extension writes CityGML from the package cityparquet-rs made                     |
+
+Read a failure there against its pair:
+
+- The same failure line in the `rs` step and the `dk` step is the crates
+  (reader or GML writer), once, not two defects.
+- A `dk` step failing where its `rs` pair passes is the extension: the C
+  interface, the CityJSONSeq text it hands the crates (`COPY ... (FORMAT
+cityjsonseq)` of the same query shows it), or the package's way in and out.
+- `readers agree` or `writers agree` failing while both round trips pass is
+  the two front ends giving the crates different input or options.
+
+Same-version direct writes are `STRICT`: a loss the writer reports fails the
+step. Writes from a package and into the other version are not, because the
+writer reports restructuring there too (a group's members written as
+objects of their own in 3.0); the report lists what the extension warned
+about with the step, and the round trip judges the content.
 
 Before calling it a tool bug, rule out the harness: reproduce with the
 tool alone on the source file (a `cityparquet` command or one SQL
