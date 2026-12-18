@@ -678,7 +678,7 @@ def memory_ceiling(requested: str | None, profile: str) -> int | None:
     return int(requested)
 
 
-def run_suite(manifest: dict, locations: dict[str, Path], families: list[str], datasets: list[str], profile: str, read_formats: str = "", cell_budget_s: float | None = None, min_repeat: int = 7, isolation: dict | None = None, database_datasets: str = "", bloom_attributes: list[str] | None = None, network: dict | None = None, formats_whole_file_scenarios: str | None = None) -> None:
+def run_suite(manifest: dict, locations: dict[str, Path], families: list[str], datasets: list[str], profile: str, read_formats: str = "", cell_budget_s: float | None = None, min_repeat: int = 7, isolation: dict | None = None, database_datasets: str = "", bloom_attributes: list[str] | None = None, network: dict | None = None, formats_whole_file_scenarios: str | None = None, database_only: str = "") -> None:
     smoke = profile == "smoke"
     repeat = read_repeat(profile)
     budget = "" if cell_budget_s is None else str(cell_budget_s)
@@ -775,6 +775,7 @@ def run_suite(manifest: dict, locations: dict[str, Path], families: list[str], d
             # run manifest.
             command("uv", "run", "--project", "benchmark/databases", "python", "-m", "citybench.cli", "smoke" if smoke else "run", "--data-root", str(root), "--prepared-dir", str(locations["prepared"]), "--dataset", str(database_input), "--output-dir", str(output), "--count-tolerance", str(DATABASE_COUNT_TOLERANCE),
                     *([] if smoke else ["--repeat", str(repeat)]),
+                    *(["--only", database_only] if database_only else []),
                     # Recorded in the database manifest, not applied: see
                     # benchmark/databases/README.md "Host isolation".
                     *([] if isolation["memory_max"] is None else ["--memory-max", str(isolation["memory_max"])]))
@@ -819,6 +820,7 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--datasets", default="", help="comma-separated manifest ids in place of the profile's selection (`3dbag` = the slice, `3dbag-national` = the national dataset)")
     result.add_argument("--national", action="store_true", help="add the national dataset (the whole of 3DBAG, about 10.8 million buildings) to the selection; the sizes and formats families measure it in CityJSONSeq, FlatCityBuf and CityParquet only, and bench-prep always builds it here from the published tiles (benchmark/README.md, \"The national dataset\")")
     result.add_argument("--database-datasets", default="", help="datasets the database family measures: `all` (every dataset but the national one), or comma-separated manifest ids (`3dbag` = the slice); default: the profile's own (the slice under full/quick, Vienna under short/smoke)")
+    result.add_argument("--database-only", default="", help="run only: measure only these read cells of the database family again, as comma-separated <configuration>:<scenario> (for example single:parts-per-building,parallel:geometry-scan); they go to a `retake` directory beside the results, and `citybench.cli merge-retake` puts them in (benchmark/databases/README.md)")
     result.add_argument("--profile", choices=PROFILES, default="full", help="full: the corpus and the 3DBAG slice, 25 read repetitions, the families' own result directories (the paper's evidence); quick: the same datasets at 7 repetitions, under <family>/quick/, a faster complete run that is not the paper's evidence; short: the corpus without the slice, the same repetitions, under <family>/short/, for iterating on the harness; smoke: Vienna alone, 1 repetition, under <family>/smoke/. Under full and quick the database family measures the 3DBAG slice, under short and smoke Vienna")
     result.add_argument("--smoke", action="store_true", help="the same as --profile smoke")
     result.add_argument("--read-formats", default="", help="comma-separated subset of the format tags whose read rows are measured (forwarded to the bench recipe's FORMATS; default: all). The coordinator truncates the CSV per run, so a subset run replaces every read row; use it to re-measure one format into a separate results copy and merge deliberately")
@@ -865,7 +867,7 @@ def main() -> None:
     if args.command == "prep":
         prepare(data, locations, families, datasets, profile, prep_mode(local=args.local, no_cache=args.no_cache, rebuild_sources=args.rebuild_sources, profile=profile), args.force_upload)
     elif args.command == "run":
-        run_suite(data, locations, families, datasets, profile, args.read_formats, args.cell_budget_s, args.min_repeat, {"numa_node": args.numa_node, "memory_max": memory_ceiling(args.memory_max, profile), "max_load": args.max_load, "max_load_wait_s": args.max_load_wait_s}, args.database_datasets, [c for c in args.bloom_attributes.split(",") if c] if args.bloom_attributes else None, network={"profiles": args.network_profile, "bandwidth_mbps": args.network_bandwidth_mbps, "latency_ms": args.network_latency_ms, "target": args.network_target, "repeat": args.network_repeat, "whole_file_scenarios": args.network_whole_file_scenarios, "base_url": args.base_url, "key_layout": args.key_layout}, formats_whole_file_scenarios=args.formats_whole_file_scenarios)
+        run_suite(data, locations, families, datasets, profile, args.read_formats, args.cell_budget_s, args.min_repeat, {"numa_node": args.numa_node, "memory_max": memory_ceiling(args.memory_max, profile), "max_load": args.max_load, "max_load_wait_s": args.max_load_wait_s}, args.database_datasets, [c for c in args.bloom_attributes.split(",") if c] if args.bloom_attributes else None, network={"profiles": args.network_profile, "bandwidth_mbps": args.network_bandwidth_mbps, "latency_ms": args.network_latency_ms, "target": args.network_target, "repeat": args.network_repeat, "whole_file_scenarios": args.network_whole_file_scenarios, "base_url": args.base_url, "key_layout": args.key_layout}, formats_whole_file_scenarios=args.formats_whole_file_scenarios, database_only=args.database_only)
     else:
         output = (args.out or locations["summary"] / profile).expanduser().resolve()
         figures = args.figures.expanduser().resolve() if args.figures else None

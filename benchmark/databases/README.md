@@ -1471,6 +1471,30 @@ manifest's `small_database_dataset`, Vienna, through its prepared
 Only the `full` and `quick` profiles measure the slice. Figures come from
 `just bench-summary`, which only reads results.
 
+### Measuring some cells again
+
+A cell can fail, or run while the node is busy (`busy` in `notes`), in a run
+that is otherwise complete. `--database-only` measures chosen read cells
+again, on a new import of the same data, without repeating the run:
+
+```bash
+just bench-run --profile full --families databases --database-only single:parts-per-building,single:parts-per-building-join,parallel:geometry-scan
+```
+
+Each cell is `<configuration>:<scenario>`, and a scenario with several
+variants (`bbox-query`, `id-lookup`) is measured in all of them. The write
+tier cannot be chosen. The retake writes its own CSV, manifest and parameters
+to `retake/` beside the results and leaves the results untouched. To put its
+cells in:
+
+```bash
+uv run --project benchmark/databases python -m citybench.cli merge-retake --dataset 3dbag_n1000000 --output-dir benchmark/runs/databases/results
+```
+
+The replaced rows carry `retake` in `notes`, and `retake/` keeps the manifest
+of the second run. `merge-retake` refuses a retake with a cell that failed or
+ran busy, unless `--force` is given.
+
 ### A single run with the CLI
 
 From `benchmark/databases/`:

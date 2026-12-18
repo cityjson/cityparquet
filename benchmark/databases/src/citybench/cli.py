@@ -16,7 +16,7 @@ from pathlib import Path
 
 from citybench import manifest, params as params_mod
 from citybench.config import Dataset
-from citybench.report import PartialResults, write_csv
+from citybench.report import PartialResults, merge_retake, write_csv
 from citybench.runner import run_matrix
 from citybench.scenarios import sql_citydb, sql_cjdb
 from citybench.runner import DEFAULT_COUNT_TOLERANCE
@@ -113,14 +113,45 @@ def _session_settings(systems: list) -> dict[str, dict[str, str]]:
     return settings
 
 
+#: Where a retake (`run --only`) writes, under the results it repairs.
+RETAKE_DIR = "retake"
+
+
+def parse_only(value: str) -> dict[str, tuple[str, ...]]:
+    """``--only``: the read cells to measure, by thread configuration.
+
+    ``single:parts-per-building,parallel:geometry-scan`` gives
+    ``{"single": ("parts-per-building",), "parallel": ("geometry-scan",)}``.
+    The write tier cannot be chosen: its rows depend on each other and on
+    the state the reads left.
+    """
+    names = [name for name, _, _ in THREAD_CONFIGURATIONS]
+    chosen: dict[str, list[str]] = {}
+    for item in filter(None, (part.strip() for part in value.split(","))):
+        name, _, scenario = item.partition(":")
+        if name not in names or scenario not in READ_SCENARIOS:
+            raise SystemExit(
+                f"--only {item!r}: write <configuration>:<scenario>, with a configuration "
+                f"from {', '.join(names)} and a read scenario from {', '.join(READ_SCENARIOS)}")
+        chosen.setdefault(name, []).append(scenario)
+    if not chosen:
+        raise SystemExit("--only names no cell")
+    return {name: tuple(s for s in READ_SCENARIOS if s in scenarios)
+            for name, scenarios in chosen.items()}
+
+
 def _run_all_scenarios(systems: list, params, dataset_name: str, repeat: int,
                         sizes: dict[str, tuple[int, int]],
                         tolerance: float,
                         resolved: dict[str, dict] | None = None,
                         gate=None,
                         on_rows=None,
+                        only: dict[str, tuple[str, ...]] | None = None,
                         ) -> list[dict[str, str]]:
     """Every read scenario under BOTH thread configurations, then the writes.
+
+    With ``only`` (`parse_only`), just the read scenarios it names, under the
+    configurations it names them for, and no write tier.
 
     Order is load-bearing, not incidental:
 
@@ -140,6 +171,8 @@ def _run_all_scenarios(systems: list, params, dataset_name: str, repeat: int,
     """
     rows: list[dict[str, str]] = []
     for name, threads, workers in THREAD_CONFIGURATIONS:
+        if only is not None and name not in only:
+            continue
         _apply_threads(systems, threads, workers)
         # Read back while the configuration is LIVE: recording it once at
         # the end of the run would describe only whichever configuration
@@ -150,9 +183,12 @@ def _run_all_scenarios(systems: list, params, dataset_name: str, repeat: int,
             resolved[name] = _session_settings(systems)
         rows += run_matrix(
             systems, params, dataset_name, repeat=repeat,
-            scenarios=READ_SCENARIOS, sizes=sizes, tolerance=tolerance,
+            scenarios=READ_SCENARIOS if only is None else only[name],
+            sizes=sizes, tolerance=tolerance,
             run_note=f"threads={name}", gate=gate, on_rows=on_rows,
         )
+    if only is not None:
+        return rows
 
     primary = THREAD_CONFIGURATIONS[0]
     _apply_threads(systems, primary[1], primary[2])
@@ -373,6 +409,11 @@ def cmd_bench(args) -> int:
     # after it, because `append-object`'s derived one-feature CityJSONSeq
     # file is written into it and every system is handed that path.
     results_dir = Path(args.output_dir) if args.output_dir else BENCHMARK_DIR / "runs" / "databases" / "results"
+    only = parse_only(args.only) if getattr(args, "only", None) else None
+    if only is not None:
+        # A retake keeps every file of its own, and leaves those of the run
+        # it repairs alone until `merge-retake`.
+        results_dir = results_dir / RETAKE_DIR
     results_dir.mkdir(parents=True, exist_ok=True)
     p = params_mod.derive(
         dataset.source, dataset.cityparquet_dir,
@@ -418,7 +459,7 @@ def cmd_bench(args) -> int:
     print(f"finished queries are saved to {partial.path}", file=sys.stderr, flush=True)
     rows = _run_all_scenarios(
         systems, p, dataset.name, args.repeat, sizes, tolerance, resolved, gate,
-        partial.append,
+        partial.append, only,
     )
     if not record["containers"].get("started_by_run"):
         record["containers"]["cpuset"] = (
@@ -530,6 +571,25 @@ def cmd_bench(args) -> int:
     print(f"wrote {results_dir / f'{dataset.name}.csv'} ({len(rows)} rows)")
     if any(row["status"] in {"error", "mismatch", "id-mismatch"} for row in rows):
         return 1
+    return 0
+
+
+def cmd_merge_retake(args) -> int:
+    """Put the cells of a retake (`run --only`) into the results it repairs."""
+    results_dir = Path(args.output_dir) if args.output_dir else BENCHMARK_DIR / "runs" / "databases" / "results"
+    name = Dataset.name_from_path(args.dataset)
+    target = results_dir / f"{name}.csv"
+    with target.open(newline="") as handle:
+        base = list(csv.DictReader(handle))
+    with (results_dir / RETAKE_DIR / f"{name}.csv").open(newline="") as handle:
+        retake = list(csv.DictReader(handle))
+    unusable = [r for r in retake if r["status"] == "error" or " busy" in f" {r['notes']}"]
+    if unusable and not args.force:
+        for row in unusable:
+            print(f"not merged: {row['format']} {row['scenario']} ({row['notes']})", file=sys.stderr)
+        raise SystemExit("the retake has cells that failed or ran busy; take them again, or pass --force")
+    write_csv(target, merge_retake(base, retake))
+    print(f"merged {len(retake)} row(s) of {results_dir / RETAKE_DIR} into {target}")
     return 0
 
 
@@ -854,7 +914,20 @@ def main(argv: list[str] | None = None) -> int:
     p_bench.add_argument("--memory-max", default=None,
                          help="memory cap in bytes; recorded in the manifest's `isolation` "
                               "object but not applied to the database family")
+    p_bench.add_argument("--only", default=None,
+                         help="measure only these read cells again, as comma-separated "
+                              "<configuration>:<scenario> (for example "
+                              "single:parts-per-building,parallel:geometry-scan), on a new "
+                              f"import, into <output-dir>/{RETAKE_DIR}; `merge-retake` then "
+                              "puts them into the results")
     p_bench.set_defaults(func=cmd_bench)
+
+    p_merge = sub.add_parser("merge-retake")
+    p_merge.add_argument("--dataset", required=True, help="the dataset's source path or name")
+    p_merge.add_argument("--output-dir", default=None)
+    p_merge.add_argument("--force", action="store_true",
+                         help="merge also cells that failed or ran busy in the retake")
+    p_merge.set_defaults(func=cmd_merge_retake)
 
     p_smoke = sub.add_parser("smoke")
     p_smoke.add_argument("--dataset", default=None,

@@ -29,6 +29,7 @@ from citybench.cli import (
     _run_all_scenarios,
     _srids,
     _versions,
+    parse_only,
 )
 from citybench.cli import THREAD_CONFIGURATIONS
 from citybench.config import Measurement, Params
@@ -878,3 +879,26 @@ def test_cmd_bench_removes_the_partial_files_once_the_run_is_complete(monkeypatc
     results = tmp_path / "results"
     assert (results / "slice.csv").exists() and (results / "slice.manifest.json").exists()
     assert list((results / "partial").iterdir()) == []
+
+
+# --- --only: measuring chosen cells again -----------------------------------
+
+
+def test_only_measures_the_chosen_queries_under_the_chosen_configuration():
+    rows = _run_all_scenarios([TierAwareFakeSystem("cjdb")], PARAMS, "delft", repeat=1, sizes={},
+                              tolerance=DEFAULT_COUNT_TOLERANCE,
+                              only=parse_only("single:parts-per-building,parallel:geometry-scan"))
+    assert [(r["scenario"], "threads=single" in r["notes"]) for r in rows] == [
+        ("parts-per-building", True), ("geometry-scan", False)]
+
+
+def test_only_leaves_the_write_tier_out():
+    rows = _run_all_scenarios([TierAwareFakeSystem("cjdb")], PARAMS, "delft", repeat=1, sizes={},
+                              tolerance=DEFAULT_COUNT_TOLERANCE, only=parse_only("single:attr-stats"))
+    assert not [r for r in rows if r["scenario"] in TIER3]
+
+
+@pytest.mark.parametrize("value", ["attr-stats", "fast:attr-stats", "single:nothing", "single:attr-add", ""])
+def test_only_refuses_what_it_cannot_measure(value):
+    with pytest.raises(SystemExit):
+        parse_only(value)

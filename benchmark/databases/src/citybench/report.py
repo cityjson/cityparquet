@@ -15,6 +15,7 @@ from __future__ import annotations
 import csv
 import json
 import os
+import re
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -128,6 +129,36 @@ def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
         writer = csv.DictWriter(fh, fieldnames=list(COLUMNS))
         writer.writeheader()
         writer.writerows(rows)
+
+
+_VARIANT = re.compile(r"\b(bbox-\d+pct(?:-approx)?|id-miss|id-lookup)\b")
+_THREADS = re.compile(r"\bthreads=(\w+)")
+
+
+def _cell(row: dict[str, str]) -> tuple[str, str, str, str]:
+    """What a row measured: system, scenario, thread configuration, variant."""
+    threads = _THREADS.search(row["notes"])
+    variant = _VARIANT.search(row["notes"])
+    return (row["format"], row["scenario"], threads.group(1) if threads else "",
+            variant.group(1) if variant else "")
+
+
+def merge_retake(base: list[dict[str, str]], retake: list[dict[str, str]]) -> list[dict[str, str]]:
+    """``base`` with each cell of ``retake`` in place of its own, marked ``retake``.
+
+    A retake (``run --only``) measures chosen cells of a finished run again,
+    on a new import of the same data, because the first measurement failed
+    or ran on a busy node. The replaced rows carry ``retake`` in ``notes``,
+    so the CSV says which rows come from the second run.
+    """
+    cells = [_cell(row) for row in base]
+    merged = list(base)
+    for row in retake:
+        cell = _cell(row)
+        if cell not in cells:
+            raise ValueError(f"the run has no cell {' '.join(c for c in cell if c)}")
+        merged[cells.index(cell)] = {**row, "notes": f"{row['notes']} retake".strip()}
+    return merged
 
 
 class PartialResults:
