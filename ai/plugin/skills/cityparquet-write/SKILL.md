@@ -20,7 +20,7 @@ cityparquet_init('d');` sent to the CLI as one batch fails.
    unknown on one side is refused. But a package loaded with `read_parquet`
    has no footer at all, so there is nothing to check against, and every
    insert and merge is accepted, whatever its CRS. Load with
-   `cityparquet_read` before inserting or merging. Pass `crs =>` to
+   `cityparquet_load` before inserting or merging. Pass `crs =>` to
    `cityparquet_write` only to state the CRS of data you know is in it:
    without `crs =>` the footer records `null`, and with it the footer records
    whatever you pass, correct or not.
@@ -29,7 +29,7 @@ cityparquet_init('d');` sent to the CLI as one batch fails.
 
 ```sql
 CREATE SCHEMA delft;
-PRAGMA cityparquet_read('/data/delft', 'delft');        -- local directory; keeps the footers
+PRAGMA cityparquet_load('/data/delft', 'delft');        -- tables, with the footers; cityparquet_read gives read-only views
 PRAGMA cityparquet_delete('delft', 'object_type = ''BuildingPart''');
 SELECT * FROM cityparquet_write('delft', '/data/delft-edited/');
 ```

@@ -14,7 +14,7 @@ use crate::core::interface::types::{
 };
 
 impl DuckLakeService {
-    /// Load an existing package directory. `cityparquet_read` creates the
+    /// Load an existing package directory. `cityparquet_load` creates the
     /// schema inside the attached catalog and recovers each file's Parquet
     /// footer — the one thing a hand-rolled `read_parquet` load throws away,
     /// and with it the CRS. Nothing needs minting here.
@@ -36,7 +36,7 @@ impl DuckLakeService {
                 // catalog rather than the default one. It carries the catalog
                 // alone: there is no schema to name yet.
                 self.with_search_path(conn, &catalog, |conn| {
-                    conn.execute_batch(&sql::read_package_pragma(directory, name))?;
+                    conn.execute_batch(&sql::load_package_pragma(directory, name))?;
                     Ok(())
                 })
             })?;

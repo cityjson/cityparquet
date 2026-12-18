@@ -216,11 +216,13 @@ pub fn merge_pragma(dst: &str, src: &str) -> String {
     )
 }
 
-/// Load a package directory into a schema, recovering each file's Parquet
-/// footer — the one thing a hand-rolled `read_parquet` load throws away.
-pub fn read_package_pragma(dir: &str, dataset: &str) -> String {
+/// Load a package directory into a schema as tables, recovering each file's
+/// Parquet footer — the one thing a hand-rolled `read_parquet` load throws
+/// away. `cityparquet_load`, not `cityparquet_read`: a dataset is edited, and
+/// the views `cityparquet_read` leaves cannot be.
+pub fn load_package_pragma(dir: &str, dataset: &str) -> String {
     format!(
-        "PRAGMA cityparquet_read({}, {})",
+        "PRAGMA cityparquet_load({}, {})",
         literal(dir),
         literal(dataset)
     )

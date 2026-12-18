@@ -53,11 +53,12 @@ fn duckdb_is_the_pinned_version() {
 fn the_cityparquet_pragmas_are_registered() {
     let conn = connect();
     // The package API this rebuild is built on. If any of these is missing the
-    // extension is older than v0.4.0 and nothing downstream will work.
+    // extension predates `cityparquet_load` and nothing downstream will work.
     // `cityparquet_orphans` belongs here too: `vacuum_impl` (src/core/db/inspect.rs)
     // calls it directly, alongside `cityparquet_vacuum`.
     for name in [
         "cityparquet_read",
+        "cityparquet_load",
         "cityparquet_init",
         "cityparquet_write",
         "cityparquet_merge",

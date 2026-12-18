@@ -31,7 +31,7 @@ from citybench.stats import peak_resident_bytes
 
 
 
-#: The name the package schema is loaded under by `PRAGMA cityparquet_read`
+#: The name the package schema is loaded under by `PRAGMA cityparquet_load`
 #: for the write tier.
 PACKAGE_SCHEMA = "pkg"
 
@@ -245,11 +245,13 @@ class DuckDBCityParquet:
     def _ensure_package(self) -> str:
         """Load the package as a DuckDB schema, once, UNTIMED.
 
-        `PRAGMA cityparquet_read` rather than `read_parquet`: only the
+        `PRAGMA cityparquet_load` rather than `read_parquet`: only the
         former recovers each file's Parquet footer, and without it
         `cityparquet_write` has no CRS to state and writes an explicit null
-        (`lib/duckdb-cityjson/docs/FUNCTIONS.md`, "Two ways to load a
-        package"). The write-back rows would then measure a package write
+        (`lib/duckdb-cityjson/docs/FUNCTIONS.md`, "Loading a package").
+        And rather than `PRAGMA cityparquet_read`, whose views over the
+        Parquet files cannot be mutated: the operation measured is on
+        DuckDB tables. The write-back rows would then measure a package write
         that declared less than the input did.
         """
         assert self._conn is not None and self._package is not None
@@ -260,7 +262,7 @@ class DuckDBCityParquet:
             extension.load(self._conn, extension.resolve())
             package = str(self._package).replace("'", "''")
             self._conn.execute(
-                f"PRAGMA cityparquet_read('{package}', '{PACKAGE_SCHEMA}')"
+                f"PRAGMA cityparquet_load('{package}', '{PACKAGE_SCHEMA}')"
             )
             self._schema_loaded = True
         return PACKAGE_SCHEMA
