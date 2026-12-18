@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import shutil
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import duckdb
@@ -421,8 +422,18 @@ def _fresh_child(config: dict, scenario: str, params: Params, repeat: int,
     return m
 
 
+def in_fresh_process(function, *args):
+    """``function(*args)`` in a process of its own, spawned for this call.
+
+    A process that dies without raising, such as one that aborts because the
+    host refuses it memory, raises ``BrokenProcessPool`` here.
+    ``multiprocessing.Pool`` would wait for its result forever.
+    """
+    context = multiprocessing.get_context("spawn")
+    with ProcessPoolExecutor(max_workers=1, mp_context=context) as executor:
+        return executor.submit(function, *args).result()
+
+
 def run_in_fresh_process(config: dict, scenario: str, params: Params, repeat: int,
                          window, probe) -> Measurement:
-    ctx = multiprocessing.get_context("spawn")
-    with ctx.Pool(1) as pool:
-        return pool.apply(_fresh_child, (config, scenario, params, repeat, window, probe))
+    return in_fresh_process(_fresh_child, config, scenario, params, repeat, window, probe)

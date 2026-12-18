@@ -39,13 +39,13 @@ reasoning goes to `04-design-decisions/` in the same pull request. A
 specification change with no recorded rationale is the one thing that reliably
 becomes unmaintainable: six months later nobody can tell a decision from an
 accident. If the question is genuinely still open, put it in
-`05-open-questions/` instead of deciding it by writing it down.
+[`documents/open-questions.md`](documents/open-questions.md) instead of deciding it by writing it down.
 
 **A change to the encoding in code** goes to `lib/cityparquet-rs`, which owns
 the encoding. If it makes the implementation disagree with the specification,
 either the specification changes in the same PR or the divergence is recorded
-in the implementation-status table in
-`documents/docs/06-resources/02-software.mdx`. Silent divergence is not an
+in the "Specification support" table in
+[`lib/cityparquet-rs/README.md`](lib/cityparquet-rs/README.md#specification-support). Silent divergence is not an
 option.
 
 **A change to the DuckDB extensions** goes to their own repositories

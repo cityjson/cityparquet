@@ -167,3 +167,25 @@ def test_status_falls_back_to_the_note_when_the_runner_supplies_none():
         selectivity=None,
     )
     assert row["status"] == "mismatch"
+
+
+def test_partial_results_survive_a_run_that_never_finishes(tmp_path):
+    import csv
+    import json
+    from citybench.report import COLUMNS, PartialResults
+    partial = PartialResults(tmp_path, "slice", {"ingest_s": {"cjdb": 2460.0}})
+    for scenario in ("geometry-scan", "attr-stats"):
+        partial.append([{**dict.fromkeys(COLUMNS, ""), "scenario": scenario}])
+        with partial.path.open(newline="") as fh:
+            assert list(csv.DictReader(fh))[-1]["scenario"] == scenario
+    assert partial.path.parent == tmp_path / "partial"
+    assert json.loads(partial.context_path.read_text())["ingest_s"] == {"cjdb": 2460.0}
+
+
+def test_partial_results_never_overwrite_an_earlier_run_and_go_once_complete(tmp_path):
+    from citybench.report import PartialResults
+    first, second = PartialResults(tmp_path, "slice", {}), PartialResults(tmp_path, "slice", {})
+    assert first.path != second.path
+    second.discard()
+    assert not second.path.exists() and not second.context_path.exists()
+    assert first.path.exists() and first.context_path.exists()

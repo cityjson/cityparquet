@@ -1,9 +1,9 @@
 # Measurement host
 
-Captured by benchmark/scripts/machine_record.sh at 2026-10-27T15:09:02Z.
+Captured by benchmark/scripts/machine_record.sh at 2026-12-14T23:21:23Z.
 
 ```
-Linux 6.8.0-142-generic x86_64
+Linux 6.8.0-147-generic x86_64
 Architecture:                            x86_64
 CPU op-mode(s):                          32-bit, 64-bit
 Address sizes:                           48 bits physical, 48 bits virtual
@@ -20,10 +20,10 @@ Socket(s):                               2
 Stepping:                                0
 Frequency boost:                         enabled
                total        used        free      shared  buff/cache   available
-Mem:     540725084160 19692003328 257002700800   959737856 270570115072 521033080832
+Mem:     540725055488 43989135360 118884491264  1988419584 383746367488 496735920128
 rustc 1.93.1 (01f6ddf75 2026-02-11)
 cargo 1.93.1 (083ac5135 2025-12-15)
-git e695262f0e1cc550fffcdcdea23ca44ce074b64d
+git aee8379ff92660f2aa064a14e9b371c81f9b68b7
 ```
 
 ## Isolation
@@ -43,19 +43,19 @@ that run under `isolation`.
 | cgroup delegation | user@1020.service delegates: memory                                                                        |
 | CPU governor      | schedutil                                                                                                  |
 | SMT               | 1 (/sys/devices/system/cpu/smt/active: 1 = on)                                                             |
-| Kernel            | Linux 6.8.0-142-generic                                                                                    |
-| Other users' CPU  | 881.8% (summed ps pcpu)                                                                                    |
-| MemTotal          | 540725084160 bytes                                                                                         |
-| MemAvailable      | 521040080896 bytes (at start)                                                                              |
+| Kernel            | Linux 6.8.0-147-generic                                                                                    |
+| Other users' CPU  | 2436.2% (summed ps pcpu)                                                                                   |
+| MemTotal          | 540725055488 bytes                                                                                         |
+| MemAvailable      | 496682156032 bytes (at start)                                                                              |
 
 ## Tool versions
 
 | Tool               | Version                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------ |
-| cityparquet-rs     | 68c158cbc96bbf1f2f485970e71902a54405f261 (last commit touching lib/cityparquet-rs)   |
+| cityparquet-rs     | a4afad7c6029d7758019b20d73ceeea92a1026bb (last commit touching lib/cityparquet-rs)   |
 | cjseq              | cjseq 0.3.1                                                                          |
-| fcb CLI            | fcb 0.7.8                                                                            |
-| fcb_core           | 0.7.6 (readbench Cargo.lock pin)                                                     |
+| fcb CLI            | fcb 0.9.0                                                                            |
+| fcb_core           | 0.10.0 (readbench Cargo.lock pin)                                                    |
 | citygml-tools      | not found                                                                            |
 | DuckDB             | v1.3.2 (Ossivalis) 0b83e5d2f6                                                        |
 | PostgreSQL/PostGIS | image postgis/postgis; host psql: psql (PostgreSQL) 18.6 (Ubuntu 18.6-1.pgdg24.04+2) |

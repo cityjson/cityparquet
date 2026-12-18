@@ -73,8 +73,16 @@ def make_params(**overrides) -> Params:
     return Params(**defaults)
 
 
+def spaced_attr_filter() -> AttrFilter:
+    """3DBAG's hand-picked predicate, whose value contains a space."""
+    return AttrFilter(
+        column="b3_dak_type", op="eq", eq_value="multiple horizontal",
+        ge_bound=None, matched=1, share=0.01, hand_picked=True,
+    )
+
+
 def ge_attr_filter(column: str = "TerrainHeight", bound: float = 2.45) -> AttrFilter:
-    """The numeric-bound form of the `attr-filter` predicate (Rotterdam's)."""
+    """The numeric-bound form of the `attr-filter` predicate."""
     return AttrFilter(
         column=column, op="ge", eq_value=None, ge_bound=bound,
         matched=25, share=0.25, hand_picked=True,

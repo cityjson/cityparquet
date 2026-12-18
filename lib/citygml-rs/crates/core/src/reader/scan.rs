@@ -1,12 +1,10 @@
 //! Byte searches over a whole document, which let the up-front pass be
 //! skipped for a document that certainly has nothing it reads.
 
-use std::fs::File;
 use std::io::Read;
-use std::path::Path;
 
 use crate::xml::is_ade;
-use crate::{Error, Result};
+use crate::{Error, Result, Source};
 
 /// Whether a file starts like a document in an encoding that is not
 /// ASCII-compatible (UTF-16: a byte-order mark or a zero byte), whose bytes
@@ -16,18 +14,21 @@ fn not_ascii_compatible(head: &[u8]) -> bool {
     head.starts_with(&[0xFE, 0xFF]) || head.starts_with(&[0xFF, 0xFE]) || head.contains(&0)
 }
 
-/// For each needle, whether the bytes of `path` may contain it: `false` only
+/// For each needle, whether the bytes of `source` may contain it: `false` only
 /// when a document in an ASCII-compatible encoding certainly does not. A
 /// document that may be UTF-16 is assumed to contain every needle. One read
 /// of the file.
-pub fn may_contain<const N: usize>(path: &Path, needles: [&[u8]; N]) -> Result<[bool; N]> {
-    may_contain_in_chunks(path, needles, 8 << 20)
+pub fn may_contain<S: Source + ?Sized, const N: usize>(
+    source: &S,
+    needles: [&[u8]; N],
+) -> Result<[bool; N]> {
+    may_contain_in_chunks(&source, needles, 8 << 20)
 }
 
-/// Whether the file at `path` may contain any of `needles`.
-fn may_contain_any(path: &Path, needles: &[&[u8]]) -> Result<bool> {
-    let io = |e| Error::io(format!("cannot read {}", path.display()), e);
-    let mut file = File::open(path).map_err(io)?;
+/// Whether `source` may contain any of `needles`.
+fn may_contain_any(source: &dyn Source, needles: &[&[u8]]) -> Result<bool> {
+    let io = |e| Error::io(format!("cannot read {}", source.name()), e);
+    let mut file = source.open().map_err(io)?;
     let finders: Vec<_> = needles.iter().map(memchr::memmem::Finder::new).collect();
     let keep = needles.iter().map(|n| n.len()).max().unwrap_or(1).max(1) - 1;
     let mut buf = vec![0u8; (8 << 20).max(keep + 1)];
@@ -48,12 +49,12 @@ fn may_contain_any(path: &Path, needles: &[&[u8]]) -> Result<bool> {
 }
 
 fn may_contain_in_chunks<const N: usize>(
-    path: &Path,
+    source: &dyn Source,
     needles: [&[u8]; N],
     chunk: usize,
 ) -> Result<[bool; N]> {
-    let io = |e| Error::io(format!("cannot read {}", path.display()), e);
-    let mut file = File::open(path).map_err(io)?;
+    let io = |e| Error::io(format!("cannot read {}", source.name()), e);
+    let mut file = source.open().map_err(io)?;
     let finders = needles.map(memchr::memmem::Finder::new);
     let keep = needles.iter().map(|n| n.len()).max().unwrap_or(1).max(1) - 1;
     let mut found = [false; N];
@@ -79,16 +80,17 @@ fn may_contain_in_chunks<const N: usize>(
     }
 }
 
-/// Whether the document at `path` binds an ADE's namespace on any element
+/// Whether the document `source` opens binds an ADE's namespace on any element
 /// and spells an element in it, judged from its bytes: every `xmlns`
 /// declaration whose URI is an ADE's ([`is_ade`]), then an element of a
 /// prefix one binds (`<uro:`), or any element at all for an ADE bound as the
 /// default namespace.
-pub fn uses_ade(path: &Path) -> Result<bool> {
+pub fn uses_ade<S: Source + ?Sized>(source: &S) -> Result<bool> {
+    let source: &dyn Source = &source;
     // Enough to see a whole namespace declaration after `xmlns`.
     const LOOKAHEAD: usize = 4096;
-    let io = |e| Error::io(format!("cannot read {}", path.display()), e);
-    let mut file = File::open(path).map_err(io)?;
+    let io = |e| Error::io(format!("cannot read {}", source.name()), e);
+    let mut file = source.open().map_err(io)?;
     let finder = memchr::memmem::Finder::new(b"xmlns");
     let mut prefixes: Vec<Vec<u8>> = Vec::new();
     let mut buf = vec![0u8; 8 << 20];
@@ -135,7 +137,7 @@ pub fn uses_ade(path: &Path) -> Result<bool> {
         .map(|p| [b"<".as_slice(), p, b":"].concat())
         .collect();
     let needles: Vec<&[u8]> = needles.iter().map(Vec::as_slice).collect();
-    may_contain_any(path, &needles)
+    may_contain_any(source, &needles)
 }
 
 /// The prefix (empty for a default namespace) and URI of the namespace

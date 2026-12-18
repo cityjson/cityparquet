@@ -189,3 +189,26 @@ def test_run_features_validate_report(fixture_path, tmp_path):
     report = json.loads(report_path.read_text())
     assert report["volume"]["median_rel_err_pct"] < 1.0
     assert report["ground"]["median_rel_err_pct"] < 5.0
+
+
+@requires_extensions
+def test_run_features_summary_counts_buildings_without_measures(tmp_path, capsys):
+    """Buildings whose volume or envelope is null must show in the summary:
+    a closed but non-manifold solid is not counted as an open solid."""
+    from energy.cli import main
+    from energy.run import run_features
+    from .conftest import FIXTURES
+
+    src = str(FIXTURES / "open_solid.parquet")
+    summary = run_features(src, "2.2", str(tmp_path / "f.parquet"),
+                           faces_out=None, validate_out=None, flat_tilt_deg=5.0)
+    assert summary.n_buildings == 4
+    assert summary.n_open_solids == 1
+    assert summary.n_buildings_without_volume == 2
+    assert summary.n_buildings_without_envelope == 1
+
+    assert main(["features", "--input", src,
+                 "--output", str(tmp_path / "g.parquet")]) == 0
+    out = capsys.readouterr().out
+    assert "2 buildings without a volume" in out
+    assert "1 without an envelope" in out

@@ -80,6 +80,7 @@ src/
 │       ├── compaction.rs       # ducklake_merge_adjacent_files
 │       └── repository_impl.rs  # the trait impl, off the async executor
 └── app/
+    ├── output_path.rs       # confines write paths to CITYLAKE_OUTPUT_ROOT
     ├── server.rs            # the axum router, 19 routes
     └── handlers/
         ├── dataset.rs
@@ -194,12 +195,12 @@ back from that resolver is a written-and-read-back footer.
 
 ## Version lockstep
 
-`duckdb = "=1.10504.0"` pins DuckDB v1.5.4 — an exact version, not a caret
-range, because `duckdb-rs` versions as `1.105XX.0` for DuckDB `1.5.XX` and the
-cityjson extension's distribution pipeline builds for exactly one DuckDB
-version at a time. A mismatch does not degrade gracefully; it fails `LOAD
-cityjson`. Bump this in lockstep with the extension's release matrix, never
-ahead of it.
+`duckdb = "=1.20000.2"` pins DuckDB v2.0.0 — an exact version, not a caret
+range, because `duckdb-rs` versions as `1.MMmmpp.r` for DuckDB `MM.mm.pp`
+(`r` is a `duckdb-rs` revision) and the cityjson extension's distribution
+pipeline builds for exactly one DuckDB version at a time. A mismatch does not
+degrade gracefully; it fails `LOAD cityjson`. Bump this in lockstep with the
+extension's release matrix, never ahead of it.
 
 ## Testing
 

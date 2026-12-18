@@ -1,0 +1,56 @@
+dataset,format,scenario,notes,network_profile,target,bandwidth_mbps,latency_ms,bytes_read,http_requests,time_median_s,model_s
+3dbag_n1000000.city.jsonl,citygml,full-read,,typical,simulated,100.0,20.0,10799751428,1,1046.967821,864.000114
+3dbag_n1000000.city.jsonl,citygml,id-lookup,id-10pct,typical,simulated,100.0,20.0,7770128384,1,622.150062,621.630271
+3dbag_n1000000.city.jsonl,citygml,id-lookup,id-50pct,typical,simulated,100.0,20.0,2002976768,1,160.395694,160.258141
+3dbag_n1000000.city.jsonl,citygml,id-lookup,id-90pct,typical,simulated,100.0,20.0,9453420544,1,756.916502,756.293644
+3dbag_n1000000.city.jsonl,citygml,id-lookup,id-miss,typical,simulated,100.0,20.0,10799751428,1,864.694188,864.000114
+3dbag_n1000000.city.jsonl,cityjson,full-read,,typical,simulated,100.0,20.0,2725471271,1,260.096699,218.057702
+3dbag_n1000000.city.jsonl,cityjson,id-lookup,id-10pct,typical,simulated,100.0,20.0,2725471271,1,260.260362,218.057702
+3dbag_n1000000.city.jsonl,cityjson,id-lookup,id-50pct,typical,simulated,100.0,20.0,2725471271,1,261.404937,218.057702
+3dbag_n1000000.city.jsonl,cityjson,id-lookup,id-90pct,typical,simulated,100.0,20.0,2725471271,1,255.461363,218.057702
+3dbag_n1000000.city.jsonl,cityjson,id-lookup,id-miss,typical,simulated,100.0,20.0,2725471271,1,262.062934,218.057702
+3dbag_n1000000.city.jsonl,cityjsonseq,full-read,,typical,simulated,100.0,20.0,2374117501,1,219.648259,189.949400
+3dbag_n1000000.city.jsonl,cityjsonseq,id-lookup,id-10pct,typical,simulated,100.0,20.0,236421120,1,18.964107,18.933690
+3dbag_n1000000.city.jsonl,cityjsonseq,id-lookup,id-50pct,typical,simulated,100.0,20.0,1172799488,1,93.938606,93.843959
+3dbag_n1000000.city.jsonl,cityjsonseq,id-lookup,id-90pct,typical,simulated,100.0,20.0,2128035840,1,170.411463,170.262867
+3dbag_n1000000.city.jsonl,cityjsonseq,id-lookup,id-miss,typical,simulated,100.0,20.0,2374117501,1,190.111227,189.949400
+3dbag_n1000000.city.jsonl,flatcitybuf,full-read,,typical,simulated,100.0,20.0,1506318080,1438,155.499066,149.265446
+3dbag_n1000000.city.jsonl,flatcitybuf,count,,typical,simulated,100.0,20.0,12944,1,0.036128,0.021036
+3dbag_n1000000.city.jsonl,flatcitybuf,bbox-query,bbox-1pct,typical,simulated,100.0,20.0,18399392,29,2.159166,2.051951
+3dbag_n1000000.city.jsonl,flatcitybuf,bbox-query,bbox-5pct,typical,simulated,100.0,20.0,80224784,92,8.658832,8.257983
+3dbag_n1000000.city.jsonl,flatcitybuf,bbox-query,bbox-25pct,typical,simulated,100.0,20.0,377601848,386,39.727839,37.928148
+3dbag_n1000000.city.jsonl,flatcitybuf,attr-filter,attr=b3_dak_type=multiple horizontal,typical,simulated,100.0,20.0,667474588,1918,94.057547,91.757967
+3dbag_n1000000.city.jsonl,flatcitybuf,attr-stats,attr=b3_bag_bag_overlap,typical,simulated,100.0,20.0,1506318080,1438,155.302618,149.265446
+3dbag_n1000000.city.jsonl,flatcitybuf,id-lookup,id-10pct,typical,simulated,100.0,20.0,2139428,5,0.308341,0.271154
+3dbag_n1000000.city.jsonl,flatcitybuf,id-lookup,id-50pct,typical,simulated,100.0,20.0,2139428,5,0.308001,0.271154
+3dbag_n1000000.city.jsonl,flatcitybuf,id-lookup,id-90pct,typical,simulated,100.0,20.0,2139428,5,0.305620,0.271154
+3dbag_n1000000.city.jsonl,flatcitybuf,id-lookup,id-miss,typical,simulated,100.0,20.0,2123040,4,0.284973,0.249843
+3dbag_n1000000.city.jsonl,cityparquet,full-read,,typical,simulated,100.0,20.0,596849522,19,65.222880,48.127962
+3dbag_n1000000.city.jsonl,cityparquet,count,,typical,simulated,100.0,20.0,284415,3,0.105752,0.082753
+3dbag_n1000000.city.jsonl,cityparquet,bbox-query,bbox-1pct,typical,simulated,100.0,20.0,61944681,9,5.458907,5.135574
+3dbag_n1000000.city.jsonl,cityparquet,bbox-query,bbox-5pct,typical,simulated,100.0,20.0,61944681,9,5.825760,5.135574
+3dbag_n1000000.city.jsonl,cityparquet,bbox-query,bbox-25pct,typical,simulated,100.0,20.0,229715457,28,21.336209,18.937237
+3dbag_n1000000.city.jsonl,cityparquet,attr-filter,attr=b3_dak_type=multiple horizontal,typical,simulated,100.0,20.0,2271408,35,1.092964,0.881713
+3dbag_n1000000.city.jsonl,cityparquet,attr-stats,attr=b3_bag_bag_overlap,typical,simulated,100.0,20.0,368342,19,0.476034,0.409467
+3dbag_n1000000.city.jsonl,cityparquet,id-lookup,id-10pct,typical,simulated,100.0,20.0,39361622,6,3.405763,3.268930
+3dbag_n1000000.city.jsonl,cityparquet,id-lookup,id-50pct,typical,simulated,100.0,20.0,42611488,6,3.683178,3.528919
+3dbag_n1000000.city.jsonl,cityparquet,id-lookup,id-90pct,typical,simulated,100.0,20.0,45015221,6,3.858076,3.721218
+3dbag_n1000000.city.jsonl,cityparquet,id-lookup,id-miss,typical,simulated,100.0,20.0,4250125,4,0.447563,0.420010
+3dbag_n1000000.city.jsonl,citygml,count,derived-from=full-read;status=derived,typical,simulated,100.0,20.0,10799751428,1,,864.000114
+3dbag_n1000000.city.jsonl,citygml,bbox-query,bbox-1pct;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,10799751428,1,,864.000114
+3dbag_n1000000.city.jsonl,citygml,bbox-query,bbox-5pct;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,10799751428,1,,864.000114
+3dbag_n1000000.city.jsonl,citygml,bbox-query,bbox-25pct;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,10799751428,1,,864.000114
+3dbag_n1000000.city.jsonl,citygml,attr-filter,attr=b3_dak_type=multiple horizontal;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,10799751428,1,,864.000114
+3dbag_n1000000.city.jsonl,citygml,attr-stats,attr=b3_bag_bag_overlap;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,10799751428,1,,864.000114
+3dbag_n1000000.city.jsonl,cityjson,count,derived-from=full-read;status=derived,typical,simulated,100.0,20.0,2725471271,1,,218.057702
+3dbag_n1000000.city.jsonl,cityjson,bbox-query,bbox-1pct;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,2725471271,1,,218.057702
+3dbag_n1000000.city.jsonl,cityjson,bbox-query,bbox-5pct;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,2725471271,1,,218.057702
+3dbag_n1000000.city.jsonl,cityjson,bbox-query,bbox-25pct;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,2725471271,1,,218.057702
+3dbag_n1000000.city.jsonl,cityjson,attr-filter,attr=b3_dak_type=multiple horizontal;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,2725471271,1,,218.057702
+3dbag_n1000000.city.jsonl,cityjson,attr-stats,attr=b3_bag_bag_overlap;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,2725471271,1,,218.057702
+3dbag_n1000000.city.jsonl,cityjsonseq,count,derived-from=full-read;status=derived,typical,simulated,100.0,20.0,2374117501,1,,189.949400
+3dbag_n1000000.city.jsonl,cityjsonseq,bbox-query,bbox-1pct;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,2374117501,1,,189.949400
+3dbag_n1000000.city.jsonl,cityjsonseq,bbox-query,bbox-5pct;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,2374117501,1,,189.949400
+3dbag_n1000000.city.jsonl,cityjsonseq,bbox-query,bbox-25pct;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,2374117501,1,,189.949400
+3dbag_n1000000.city.jsonl,cityjsonseq,attr-filter,attr=b3_dak_type=multiple horizontal;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,2374117501,1,,189.949400
+3dbag_n1000000.city.jsonl,cityjsonseq,attr-stats,attr=b3_bag_bag_overlap;derived-from=full-read;status=derived,typical,simulated,100.0,20.0,2374117501,1,,189.949400

@@ -2,8 +2,8 @@
 //! the document wrote it, and what a reader learns about the document's ADEs
 //! before it reads an object.
 
+use crate::Source;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-use std::path::Path;
 
 use super::{Module, Namespace, QName};
 use crate::Result;
@@ -214,16 +214,15 @@ impl AdeIndex {
 
     /// Read the schema of each ADE that `xsi:schemaLocation` names by a path
     /// relative to `document` (PLATEAU's `../../schemas/iur/uro/3.2/…`),
-    /// when that file exists, and record the CityGML class each ADE class
+    /// when `document` reaches that file ([`Source::relative`]), and record the CityGML class each ADE class
     /// specialises. `module` tells a CityGML module's namespace URI from
     /// another. A schema named by URL is not fetched, so an ADE whose schema
     /// is not at hand is read by position alone.
     pub fn read_schemas(
         &mut self,
-        document: &Path,
+        document: &dyn Source,
         module: impl Fn(&str) -> Option<Module>,
     ) -> Result<()> {
-        let dir = document.parent().unwrap_or(Path::new(""));
         for ade in &self.ades {
             if self.schemas.has_namespace(&ade.namespace) {
                 continue;
@@ -235,9 +234,8 @@ impl AdeIndex {
             else {
                 continue;
             };
-            let path = dir.join(location);
-            if path.is_file() {
-                self.schemas.read(&path)?;
+            if let Some(schema) = document.relative(location) {
+                self.schemas.read(schema)?;
             }
         }
         for ade in &mut self.ades {

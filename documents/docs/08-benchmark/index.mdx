@@ -1,6 +1,6 @@
 ---
 title: Benchmark
-description: File size, format read performance, and database comparisons — measured results and their limits.
+description: File size, format reads from disk and over HTTP, Bloom filters and a database comparison — measured results and their limits.
 sidebar:
   icon: gauge
 ---
@@ -13,32 +13,36 @@ export const asset = (path) =>
   `${import.meta.env.BASE_URL}/${path}`.replace(/\/{2,}/g, "/");
 
 The benchmark measures how much space a 3D city model takes in each format and
-what it costs to read it back with each format's own reader. This page shows
-the results that exist today and names the parts that have not been measured
-yet.
+what it costs to read it back with each format's own reader: from local disk,
+over HTTP, and through a database. This page shows the results that exist
+today and names the parts that are being measured again.
 
-:::warning[Preliminary results]
-The read timings on this page come from a run on the author's laptop (Apple
-silicon, macOS) without host isolation: no NUMA pinning, no memory ceiling and
-no load gate. They show the pattern, not citable values, and the run on the
-benchmark host replaces them. The file sizes are exact byte counts and do not
-depend on the machine.
+:::caution[FlatCityBuf is being measured again]
+Every FlatCityBuf cell on this page was read with `fcb_core` 0.7.6, and six of
+the eight files carry no identifier index (Helsinki and the national 3DBAG file
+do). A newer reader (`fcb_core` 0.10.0) and files that all index their
+identifiers are being measured on the same host. That run replaces
+FlatCityBuf's sizes and its identifier-lookup and attribute-filter cells, and
+all of its cells over HTTP, where 0.7.6 fetches far more than a query needs.
+The other formats' results do not depend on it.
 :::
 
 ## What is measured
 
 **Five formats.** CityGML 2.0, CityJSON, CityJSONSeq, FlatCityBuf and
 CityParquet (rows in Hilbert-curve order). CityGML is the baseline: every factor
-on this page is CityGML's value divided by the format's, so a larger factor is
-better (smaller, faster or leaner than CityGML).
+in the format comparison is CityGML's value divided by the format's, so a larger
+factor is better (smaller, faster or leaner than CityGML).
 
-**Corpus.** Six city datasets: Zurich (198,699 CityObjects), Tokyo (Chiyoda,
-49,915), Montréal (31,415), New York (23,777), Vienna (1,322) and Rotterdam
-(853). Each dataset's five artefacts derive from one normalised CityJSON source,
-which keeps one geometry per LoD and object and no semantic surfaces below LoD 2,
-so the corpus holds only content CityGML 2.0 can express. A 3DBAG slice of 1,000,001
-CityObjects belongs to the corpus but has not been measured with the current
-harness.
+**Corpus.** Six city datasets: Zurich (198,699 CityObjects), Helsinki (77,267),
+Tokyo (Chiyoda, 49,915), Montréal (31,415), New York (23,777) and Vienna
+(1,322), and a 3DBAG slice of 1,000,001 CityObjects. Each dataset's five
+artefacts derive from one normalised CityJSON source, which keeps one geometry
+per LoD and object and no semantic surfaces below LoD 2, so the corpus holds
+only content CityGML 2.0 can express. The whole of 3DBAG (21,555,522
+CityObjects) is measured as well, in CityJSONSeq, FlatCityBuf and CityParquet
+only: it is too large to produce as one CityGML or CityJSON document, so it has
+no factor against CityGML.
 
 **Queries.** Every format answers each query through its own mechanism and
 returns the same thing:
@@ -57,35 +61,57 @@ Appearance (textures and materials) is excluded for every format.
 **Protocol.** Reads are warm-cache and single-threaded. Each cell runs one
 discarded warm-up and 25 timed samples, each in a fresh process; the figures
 report the median with the interquartile range, and peak resident memory.
-Sizes are on-disk bytes, in decimal units (1 MB = 10⁶ bytes).
+CityGML, CityJSON and CityJSONSeq carry no index, so their reader parses the
+whole file whatever the query. They are timed on read all and the identifier
+lookups only; on every other query a cell takes one sample, which checks its
+answer against the other formats, and shows the time of read all, marked `=`
+in the figures. Sizes are on-disk bytes, in decimal units (1 MB = 10⁶ bytes).
+
+**Host.** The run was made on the benchmark host (two AMD EPYC 7542, Linux).
+The measured processes were pinned to the cores of one NUMA node, held under a
+64 GB memory ceiling and started only when the node's load was below a gate.
 
 ## File size
 
-<img src={asset("benchmarks/sizes.png")} alt="File size on disk for six city datasets in five formats, with the factor against CityGML above each bar." />
+<img src={asset("benchmarks/sizes.png")} alt="File size on disk for eight datasets in five formats, with the factor against CityGML above each bar." />
 
 A file's size is its length; a CityParquet package's size is the sum of every
 file in its directory. The factor is CityGML bytes divided by CityParquet bytes.
 
-| Dataset         | CityObjects |  CityGML | CityJSON | CityJSONSeq | FlatCityBuf | CityParquet | Factor |
-| --------------- | ----------: | -------: | -------: | ----------: | ----------: | ----------: | -----: |
-| Zurich          |     198,699 |  1.42 GB | 292.5 MB |    259.1 MB |    206.3 MB |     71.9 MB |  19.7× |
-| Tokyo (Chiyoda) |      49,915 |  1.48 GB | 316.0 MB |    303.9 MB |    265.4 MB |     80.2 MB |  18.5× |
-| Montréal        |      31,415 |  3.26 GB | 498.4 MB |    372.3 MB |    366.2 MB |    159.0 MB |  20.5× |
-| New York        |      23,777 | 568.3 MB | 110.1 MB |    100.1 MB |     85.0 MB |     17.2 MB |  33.0× |
-| Vienna          |       1,322 |  21.1 MB |   4.7 MB |      4.4 MB |      3.6 MB |      1.4 MB |  15.1× |
-| Rotterdam       |         853 |  14.0 MB |   2.7 MB |      2.8 MB |      3.0 MB |      0.7 MB |  19.7× |
+| Dataset           | CityObjects |  CityGML | CityJSON | CityJSONSeq | FlatCityBuf | CityParquet | Factor |
+| ----------------- | ----------: | -------: | -------: | ----------: | ----------: | ----------: | -----: |
+| 3DBAG (national)  |  21,555,522 |        — |        — |    58.09 GB |    66.47 GB |    14.38 GB |      — |
+| 3DBAG (slice)     |   1,000,001 | 10.80 GB |  2.73 GB |     2.37 GB |     1.84 GB |    601.3 MB |  18.0× |
+| Zurich            |     198,699 |  1.42 GB | 292.5 MB |    259.1 MB |    206.3 MB |     71.9 MB |  19.7× |
+| Helsinki          |      77,267 |  2.03 GB | 599.9 MB |    432.5 MB |    420.0 MB |    107.2 MB |  19.0× |
+| Tokyo (Chiyoda)   |      49,915 |  1.48 GB | 316.0 MB |    303.9 MB |    265.4 MB |     80.2 MB |  18.5× |
+| Montréal          |      31,415 |  3.26 GB | 498.4 MB |    372.3 MB |    366.2 MB |    159.0 MB |  20.5× |
+| New York          |      23,777 | 568.3 MB | 110.1 MB |    100.1 MB |     85.0 MB |     17.2 MB |  33.0× |
+| Vienna            |       1,322 |  21.1 MB |   4.7 MB |      4.4 MB |      3.6 MB |      1.4 MB |  15.1× |
 
-**CityParquet is the smallest of the five formats on all six datasets**, from
-15.1× smaller than CityGML (Vienna) to 33.0× (New York). The ranking applies to
-these encodings and the writers' default settings; it is not a claim about
-every format or compression configuration.
+**CityParquet is the smallest of the five formats on every dataset**, from
+15.1× smaller than CityGML (Vienna) to 33.0× (New York). The national package
+is 4.0× smaller than the CityJSONSeq stream it was converted from. The ranking
+applies to these encodings and the writers' default settings; it is not a claim
+about every format or compression configuration.
+
+The <a href={asset("benchmarks/compression.csv")}>compression breakdown</a> lists
+every column of every package with its compressed and uncompressed bytes.
+Geometry is the largest group everywhere except Montréal, where the texture
+coordinates take 55 % of the package.
 
 ## Format read timings
 
 One figure per dataset: read time per query and format, each cell giving the
 median and its factor against CityGML.
 
+<img src={asset("benchmarks/formats/3dbag_national/time.png")} alt="3DBAG, national: read time per query and format." />
+
+<img src={asset("benchmarks/formats/3dbag_n1000000/time.png")} alt="3DBAG slice: read time per query and format." />
+
 <img src={asset("benchmarks/formats/zurich_building_lod2/time.png")} alt="Zurich: read time per query and format." />
+
+<img src={asset("benchmarks/formats/helsinki/time.png")} alt="Helsinki: read time per query and format." />
 
 <img src={asset("benchmarks/formats/tokyo/time.png")} alt="Tokyo (Chiyoda): read time per query and format." />
 
@@ -95,92 +121,153 @@ median and its factor against CityGML.
 
 <img src={asset("benchmarks/formats/vienna_102081/time.png")} alt="Vienna: read time per query and format." />
 
-<img src={asset("benchmarks/formats/rotterdam_delfshaven/time.png")} alt="Rotterdam: read time per query and format." />
-
-Peak memory, in the same layout: <a href={asset("benchmarks/formats/zurich_building_lod2/rss.png")}>Zurich</a>,
+Peak memory, in the same layout: <a href={asset("benchmarks/formats/3dbag_national/rss.png")}>3DBAG (national)</a>,
+<a href={asset("benchmarks/formats/3dbag_n1000000/rss.png")}>3DBAG (slice)</a>,
+<a href={asset("benchmarks/formats/zurich_building_lod2/rss.png")}>Zurich</a>,
+<a href={asset("benchmarks/formats/helsinki/rss.png")}>Helsinki</a>,
 <a href={asset("benchmarks/formats/tokyo/rss.png")}>Tokyo</a>,
 <a href={asset("benchmarks/formats/montreal/rss.png")}>Montréal</a>,
 <a href={asset("benchmarks/formats/nyc_da13_buildings/rss.png")}>New York</a>,
-<a href={asset("benchmarks/formats/vienna_102081/rss.png")}>Vienna</a>,
-<a href={asset("benchmarks/formats/rotterdam_delfshaven/rss.png")}>Rotterdam</a>.
-
-:::caution[A laptop run]
-These timings are preliminary. The run had no host isolation and will be
-replaced by the run on the benchmark host. The numbers below are this run's
-medians and describe a pattern only.
-:::
+<a href={asset("benchmarks/formats/vienna_102081/rss.png")}>Vienna</a>.
 
 **CityParquet is fastest where a query needs few columns.** It answers the
-attribute statistics and the identifier miss fastest on every dataset measured,
-and the attribute filter on five of six. On Montréal in this run, the attribute
-filter took 1.5 ms with CityParquet, 26.5 ms with FlatCityBuf and 15.6 s with
-CityGML. On New York, FlatCityBuf's attribute index answers the filter faster
-(0.39 ms against 1.45 ms); there the predicate is an identifier equality that
-matches 0.7 % of the objects. New York has no numeric attribute, so it has no
-attribute-statistics result.
+attribute statistics fastest on every dataset that has a numeric attribute (New
+York has none), and the attribute filter on every dataset but New York. On
+Montréal the attribute filter took 8.3 ms with CityParquet and 97 ms with
+FlatCityBuf, against a CityGML read of 39.2 s. On New York, FlatCityBuf's
+attribute index answers the filter faster (1.7 ms against 9.7 ms); there the
+predicate is an identifier equality that matches 0.7 % of the objects.
 
-**FlatCityBuf is fastest on read all, count and every spatial window**, on all
-six datasets. On Montréal in this run, read all took 0.076 s with FlatCityBuf
-and 0.57 s with CityParquet, and the 1 % window 1.5 ms and 48 ms. Both formats
-count in well under a millisecond, from a header or a footer. The identifier
-hits are mixed between the two and depend on where the object sits in the file.
+**FlatCityBuf is fastest on read all and count on every dataset, and on every
+spatial window of the seven smaller ones.** On Montréal, read all took 0.34 s
+with FlatCityBuf and 2.76 s with CityParquet, and the 1 % window 11 ms and
+373 ms. Both formats count from a header or a footer. On the national dataset
+the two are level on the 1 % window (2.4 s each) and CityParquet is faster on
+the 5 % and 25 % windows (7.3 s against 8.5 s, and 28.5 s against 39.1 s).
 
-**CityParquet's spatial window prunes nothing on five of the six datasets.**
-At the writer's default of 65,536 rows per row group, only Zurich spans more
-than one group, so the bounding-box statistics cannot skip any part of the
-other five packages. The window reads the identifier, bounding-box and
-geometry columns of every row in the groups it touches, so the whole geometry
-column is decompressed, and walks the WKB of the matches only. That is why the
-1 % window costs CityParquet tens of milliseconds where FlatCityBuf's R-tree
-answers in one or two.
+**CityParquet's spatial window has nothing to prune in a small package.** At
+the writer's default of 65,536 rows per row group, Tokyo, Montréal, New York
+and Vienna each fit in one group, so the bounding-box statistics cannot skip
+any part of them. The window reads the identifier, bounding-box and geometry
+columns of every row in the groups it touches, so the whole geometry column of
+those groups is decompressed, and walks the WKB of the matches only. That is
+why a 1 % window costs CityParquet tens to hundreds of milliseconds on a city
+dataset where FlatCityBuf's R-tree answers in about ten or fewer.
 
-**The text formats scale with file size.** CityGML, CityJSON and CityJSONSeq
-carry no index, so every query parses the whole file, except an identifier hit
-in CityGML and CityJSONSeq, which stops at the object. CityGML's read all took
-16.1 s on Montréal (3.26 GB) and 0.098 s on Rotterdam (14.0 MB) in this run.
+**An identifier lookup depends on an index.** CityParquet finds one object in
+0.02 to 0.6 s on the city datasets and rules out an absent identifier in 1 to
+8 ms, from its Bloom filters. FlatCityBuf answers in under a millisecond where
+its file indexes the identifier (Helsinki and the national dataset) and scans
+the file where it does not; those cells are the ones being measured again.
+
+**The text formats scale with file size.** Every query parses the whole file,
+except an identifier hit in CityGML and CityJSONSeq, which stops at the object.
+CityGML's read all took 156 s on the 3DBAG slice (10.80 GB) and 0.66 s on
+Vienna (21.1 MB).
+
+## Bloom filters
+
+<img src={asset("benchmarks/bloom.png")} alt="The 3DBAG slice with and without Bloom filters: package size, lookup time, peak memory and row groups ruled out." />
+
+Two CityParquet packages of the 3DBAG slice, one with Bloom filters and one
+without, on identifier, feature and
+attribute-equality lookups, each as a hit and a miss. The filters add 4.0 MB to
+a 597.3 MB package (0.7 %). With them a lookup that hits skips 15 of the 16 row
+groups and takes 115 ms against 218 ms; a miss skips all 16 and takes 6.9 ms
+against 64 ms. Without them the row-group statistics rule out one group of 16
+on an identifier lookup.
+
+## Database comparison
+
+<img src={asset("benchmarks/databases.png")} alt="DuckDB on CityParquet, cjdb and 3DCityDB on the 3DBAG slice: storage, query time and peak working memory." />
+
+DuckDB reading the CityParquet package, compared with cjdb and 3DCityDB (both
+on PostgreSQL) on the 3DBAG slice. It compares whole systems, so its timings
+are not comparable with the format reads above. The ratios are against
+3DCityDB, and the single-threaded configuration is the primary one.
+
+- **Storage.** The package is 601.3 MB. cjdb stores the slice in 3.73 GB and
+  3DCityDB in 25.32 GB, of which 1.56 GB and 12.76 GB are indexes.
+- **Scans and aggregates.** DuckDB on CityParquet reads every geometry in 4.9 s
+  (cjdb 42.6 s, 3DCityDB 123.0 s), answers the 1 % window in 0.30 s (0.46 s,
+  1.83 s) and the attribute statistics in 39 ms (7.15 s, 2.36 s).
+- **Point lookups.** cjdb's index finds one object in 1.0 ms. DuckDB takes
+  246 ms on the package and 3DCityDB 157 ms.
+- **Memory.** DuckDB holds more than a PostgreSQL backend: 2.55 GB at its peak
+  to read every geometry, against 36.9 MB (cjdb) and 82.2 MB (3DCityDB).
+- **Writes.** A package is rewritten, not updated in place. Adding an attribute
+  takes 96 ms inside DuckDB and 160 s once the package is written back, against
+  109 s in cjdb and 46 s in 3DCityDB.
+
+This family's results predate the move of the tooling to DuckDB 2.0: they were
+measured with DuckDB 1.5.5.
+
+## Network
+
+The format reads over HTTP, against a simulated network of 100 Mbit/s and 20 ms
+per request: per query, the time, the bytes read and the number of HTTP
+requests. One figure per dataset:
+<a href={asset("benchmarks/network/typical/3dbag_n1000000/network.png")}>3DBAG (slice)</a>,
+<a href={asset("benchmarks/network/typical/zurich_building_lod2/network.png")}>Zurich</a>,
+<a href={asset("benchmarks/network/typical/helsinki/network.png")}>Helsinki</a>,
+<a href={asset("benchmarks/network/typical/tokyo/network.png")}>Tokyo</a>,
+<a href={asset("benchmarks/network/typical/montreal/network.png")}>Montréal</a>,
+<a href={asset("benchmarks/network/typical/nyc_da13_buildings/network.png")}>New York</a>,
+<a href={asset("benchmarks/network/typical/vienna_102081/network.png")}>Vienna</a>.
+
+:::caution[Read the FlatCityBuf column with the reader's version in mind]
+Over HTTP, `fcb_core` 0.7.6 fetches the whole file or more to answer an
+attribute filter: on Montréal 8.13 GB from a 364 MB file, in 7,775 requests.
+Version 0.10.0 reads the attribute index differently over HTTP. Every
+FlatCityBuf cell of this family is replaced by the new run.
+:::
+
+**The text formats transfer the whole file.** Their client issues one request
+for the whole object, so only read all and the identifier lookups are measured;
+the other cells repeat read all's bytes and are marked as derived. CityGML's
+Montréal file is 3.26 GB and takes 303 s.
+
+**CityParquet reads the columns a query names.** On Montréal's 159 MB package,
+the attribute filter reads 202 kB in 5 requests (0.15 s), the attribute
+statistics 118 kB and an identifier miss 92 kB. On the 3DBAG slice (601 MB)
+the attribute filter reads 2.3 MB in 1.2 s.
+
+**A spatial window costs CityParquet the geometry of the row groups it
+touches.** Montréal is one row group, so the 1 %, 5 % and 25 % windows each
+read 69.9 MB in about 6 s. FlatCityBuf's R-tree reads 8.1 MB for the 1 % window
+(1.1 s) and 101 MB for the 25 % one (10.5 s). On the 3DBAG slice CityParquet
+reads 61.9 MB for the 1 % window against FlatCityBuf's 18.4 MB, and 230 MB for
+the 25 % window against 378 MB.
+
+**An identifier hit reads a whole row group.** CityParquet reads 159 MB to
+return one Montréal object, the whole package, and 39 to 45 MB on the 3DBAG
+slice, one group of sixteen.
 
 ## Not yet measured
 
-The following families exist in the harness. None has been measured with the
-current harness, so this page reports no numbers for them.
-
-### Bloom filters
-
-A comparison of two CityParquet packages of the 3DBAG slice, one with Bloom
-filters and one without, on identifier, feature and attribute-equality lookups,
-each as a hit and a miss. It records size, lookup time, memory and how many row
-groups the filters and the min/max statistics rule out. Not yet measured with
-the current harness.
-
-### Database comparison
-
-DuckDB reading CityParquet, compared with cjdb and 3DCityDB on the 3DBAG slice:
-stored size with and without indexes, query time and peak working memory, under
-a single-threaded and a parallel configuration. It compares whole systems, so
-its timings are not comparable with the format reads above. Not yet measured
-with the current harness.
-
-### Network
-
-The format reads over HTTP: per query, the time, the bytes read and the number
-of HTTP requests, against a simulated network with fixed bandwidth and latency
-and against real object storage. Not yet measured with the current harness.
+- **Real object storage.** The network family can read from an object store in
+  place of the simulated network. No such run has been made.
+- **Other network profiles.** The harness defines a fast (1 Gbit/s, 5 ms) and a
+  slow (20 Mbit/s, 50 ms) profile beside the typical one shown here.
 
 ## How to interpret the results
 
-- **Warm and single-threaded.** Every sample is a fresh process reading from a
-  warm page cache, on one thread; no format uses parallel decoding. These are
-  local native reads, not HTTP or browser timings.
-- **Median of 25.** Each cell reports the median of 25 timed samples after one
+- **Warm and single-threaded.** Every format-read sample is a fresh process
+  reading from a warm page cache, on one thread; no format uses parallel
+  decoding. The format read timings are local native reads; the network
+  family is reported separately, and nothing here is a browser timing.
+- **Median of 25.** Each format-read cell reports the median of 25 timed
+  samples after one
   discarded warm-up, with the interquartile range as its spread. Differences
-  smaller than that spread are not findings.
+  smaller than that spread are not findings. The simulated network is
+  deterministic, so a network cell takes 3 samples.
 - **Memory is the reader's peak RSS**, not total system memory or the
   filesystem cache.
 - **Decimal units** throughout: 1 MB = 10⁶ bytes, 1 GB = 10⁹ bytes.
 - **Isolation belongs to the host run.** On the benchmark host the measured
   processes are pinned to one NUMA node, memory-capped and gated on host load,
-  and each measure is recorded as applied or not. None was applied to the run
-  on this page.
+  and each measure is recorded as applied or not. All three were applied to
+  the format reads on this page.
 - **Every format must return the same answer.** After a run, the harness
   compares each query's result count, the digest of the returned identifiers
   and the extent of the visited geometry across the five formats. A
@@ -209,12 +296,13 @@ just bench-summary
 `bench-summary` renders existing results without measuring anything.
 
 The figures on this page are copied unmodified from the rendered summary into
-`documents/public/benchmarks/`, together with the
+`documents/public/benchmarks/` by `benchmark/scripts/docs_export.py`, together with the
 <a href={asset("benchmarks/bench_data.json")}>underlying data</a>, the
-<a href={asset("benchmarks/completeness.json")}>completeness record</a>, the three factor tables
+<a href={asset("benchmarks/completeness.json")}>completeness record</a>, the factor tables
 (<a href={asset("benchmarks/size_factors.csv")}>sizes</a>,
 <a href={asset("benchmarks/size_extremes.csv")}>size extremes</a>,
-<a href={asset("benchmarks/query_factors.csv")}>queries</a>) and a
+<a href={asset("benchmarks/query_factors.csv")}>queries</a>,
+<a href={asset("benchmarks/network/network_factors.csv")}>network</a>) and a
 <a href={asset("benchmarks/provenance.json")}>provenance record</a> naming the source run and every
 file's sha256. An update exports all of them together, keeps incomplete or
 failed results visible, and rewrites the provenance record.

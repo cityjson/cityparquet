@@ -56,6 +56,14 @@ until the full run on the benchmark host; the directory is re-included in
 | `<dataset>.indexes.sql`       | the DDL this harness added, plus a live `pg_indexes` dump for both PostgreSQL schemas                                                                              |
 | `<dataset>.append.city.jsonl` | the one-feature CityJSONSeq file the `append-object` scenario imports                                                                                              |
 
+These files are written once, when the run is complete. Until then the rows
+of every finished query are saved to `partial/<dataset>-<start>-<id>.csv` in
+the same directory, with the ingest times, sizes and parameters in the
+`.json` of the same name. Both are removed at the end of the run, so a file
+left in `partial/` belongs to a run that stopped early. Such a run cannot be
+resumed: its rows can be read, but the results of the family come from one
+complete run, and the figures do not read `partial/`.
+
 ## Systems
 
 | tag                            | what it is                                                                                                                                                                                                                                     | runs                                                              | index support                                                                                                                                                                  |
@@ -206,11 +214,12 @@ own. `append-object` is then recorded as `skipped:`.
 
 `attr-filter` filters a real **CityJSON attribute**, picked per dataset by
 the same rule the format family uses (`citybench.params.HAND_PICKED`, a
-port of `params.rs`): 3DBAG `b3_dak_type = 'slanted'`, Zurich
-`class = 'BB01'`, Vienna `roofType = 'FLACHDACH'`, NYC `BIN = '1000000'`, Rotterdam
-`TerrainHeight >= q0.75`. A dataset with no hand-picked entry falls back to
-the string attribute whose most frequent value's share lands closest to
-25 %, then to the alphabetically first numeric attribute at its 0.75
+port of `params.rs`): 3DBAG `b3_dak_type = 'multiple horizontal'`, Zurich
+`class = 'BB07'`, Vienna `roofType = 'WALMDACH'`, NYC `BIN = '1000000'`.
+Each value is the one of its column whose share of rows lies closest to
+5 %, so the filter is selective. A dataset with no hand-picked entry falls
+back to the string attribute whose most frequent value's share lands closest
+to 5 %, then to the alphabetically first numeric attribute at its 0.95
 quantile, then to `skipped:`.
 
 The predicate is a CityJSON attribute rather than a structural column
@@ -416,7 +425,7 @@ import` pays a container start and a JVM start, which for a one-feature
   area, where cjdb's Q6 sets the whole `attributes` document NULL for a
   NULL `ground_geometry` (bullet below) and 3DCityDB uses the importer's
   `envelope`. A dataset with no LoD 0 at all, such as
-  Rotterdam under `short` and `smoke`, has no `geometry_lod0_0` and takes
+  Vienna under `short` and `smoke`, has no `geometry_lod0_0` and takes
   the `bbox`-rectangle branch. All three systems still touch every
   Building row.
 - **cjdb's Q6 is strict.** `jsonb_set` returns NULL for a NULL argument, so
@@ -612,6 +621,19 @@ PostgreSQL entrypoint applies to its data directory, so on that engine
 `PGDATA` is set to `/var/lib/postgresql/pgdata` inside the container's own
 filesystem and is removed with the container, rather than bound to a host
 directory (`bind_mount_ownership` among the recorded capabilities).
+
+A host with `vm.overcommit_memory=2` refuses memory reservations beyond
+`CommitLimit`, even while memory is unused, so a large job of another user
+can make PostgreSQL fail to start or fail a query with "out of memory". On
+such a host a run starts only if 68.7 GB can still be reserved, the memory
+limits of both containers together; `CITYBENCH_MIN_COMMIT_BYTES` replaces
+that requirement (`0` disables it). The check is made once, before the
+containers start, so a job that starts later can still end a run.
+
+The log of each database is copied to `<data-root>/databases/<run-id>/` as
+`cjdb.log` and `3dcitydb.log` while its container runs, because a container
+that fails is removed with its own log. When a database does not become
+ready, the error message ends with the last lines of that file.
 
 Both PostgreSQL images (`postgis/postgis:16-3.4` and
 `3dcitydb/3dcitydb-pg:16-3.4-5.1.2-alpine`) publish `linux/amd64` only, so
@@ -1443,8 +1465,8 @@ slice under `full` and `quick`). `--profile quick` measures the same
 datasets with `--repeat 7` into `benchmark/runs/databases/quick/`; the
 CSV's `repeat` column and the manifest carry the 7. Under `--profile short` and
 `--profile smoke` (or `--smoke`), the database family measures the
-manifest's `small_database_dataset`, Rotterdam, through its prepared
-`rotterdam_delfshaven.city.jsonl`, and writes to
+manifest's `small_database_dataset`, Vienna, through its prepared
+`vienna_102081.city.jsonl`, and writes to
 `benchmark/runs/databases/short/` or `benchmark/runs/databases/smoke/`.
 Only the `full` and `quick` profiles measure the slice. Figures come from
 `just bench-summary`, which only reads results.

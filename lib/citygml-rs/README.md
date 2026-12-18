@@ -37,6 +37,11 @@ for object in reader {
 }
 ```
 
+Every function that takes a path takes any `citygml::Source`: a document
+that can be opened from its first byte more than once, and the files it names
+beside it (an ADE's schema). A path is one; a caller whose bytes are not a
+file on this machine implements another.
+
 With the default `cjseq` feature, `FeatureReader::features(transform)` yields
 `cjseq::CityJSONFeature`s quantised against `transform` instead.
 

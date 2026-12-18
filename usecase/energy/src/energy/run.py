@@ -18,6 +18,8 @@ class RunSummary:
     n_null_geometry: int
     n_open_solids: int
     n_buildings_missing_geometry: int
+    n_buildings_without_volume: int = 0
+    n_buildings_without_envelope: int = 0
     outputs: list[str] = field(default_factory=list)
 
 
@@ -81,9 +83,14 @@ def run_features(input_glob: str, lod: str, output: str,
         """,
         params={"input": input_glob},
     ).fetchall()[0]
-    n_open = con.sql(
-        "SELECT count(*) FROM features_t WHERE NOT is_closed"
-    ).fetchall()[0][0]
+    n_open, n_no_volume, n_no_envelope = con.sql(
+        """
+        SELECT count(*) FILTER (NOT is_closed),
+               count(*) FILTER (volume_m3 IS NULL),
+               count(*) FILTER (envelope_m2 IS NULL)
+        FROM features_t
+        """
+    ).fetchall()[0]
     n_buildings_total = con.sql(
         """
         SELECT count(DISTINCT id) FROM read_parquet($input)
@@ -96,5 +103,7 @@ def run_features(input_glob: str, lod: str, output: str,
         n_buildings=features.num_rows, n_parts=n_parts,
         n_null_geometry=n_null, n_open_solids=n_open,
         n_buildings_missing_geometry=n_buildings_missing_geometry,
+        n_buildings_without_volume=n_no_volume,
+        n_buildings_without_envelope=n_no_envelope,
         outputs=outputs,
     )

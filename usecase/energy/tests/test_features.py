@@ -59,3 +59,38 @@ def test_build_features_volumes_match_3dbag(fixture_path):
     assert median < 0.01, f"median volume error {median:.4f}"
     assert all(r["height_m"] > 0 for r in rows)
     assert all(r["sv_ratio"] and r["sv_ratio"] > 0 for r in rows)
+
+
+@requires_extensions
+def test_build_features_unmeasurable_solids_are_null():
+    """A solid that is not closed or not manifold has no volume. The building
+    keeps its row, and the measure the extension refuses is null rather than
+    an error that stops the run or a sum over the remaining parts."""
+    from energy.db import connect
+    from .conftest import FIXTURES
+
+    table = build_features(connect(), str(FIXTURES / "open_solid.parquet"), "2.2")
+    rows = {r["building_id"]: r for r in table.to_pylist()}
+    assert len(rows) == 4
+
+    # Not closed: no volume, but the area of its faces is still defined.
+    opened = rows.pop("NL.IMBAG.Pand.0503100000034790")
+    assert opened["is_closed"] is False
+    assert opened["volume_m3"] is None
+    assert opened["sv_ratio"] is None
+    assert opened["envelope_m2"] > 0
+    assert opened["height_m"] > 0
+    assert opened["footprint_m2"] > 0
+
+    # Closed but not manifold, with degenerate faces: neither measure.
+    broken = rows.pop("NL.IMBAG.Pand.0503100000019968")
+    assert broken["is_closed"] is True
+    assert broken["volume_m3"] is None
+    assert broken["envelope_m2"] is None
+    assert broken["sv_ratio"] is None
+    assert broken["height_m"] > 0
+
+    for r in rows.values():
+        assert r["is_closed"] is True
+        assert r["volume_m3"] > 0
+        assert r["envelope_m2"] > 0

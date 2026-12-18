@@ -16,7 +16,7 @@ from pathlib import Path
 
 from citybench import manifest, params as params_mod
 from citybench.config import Dataset
-from citybench.report import write_csv
+from citybench.report import PartialResults, write_csv
 from citybench.runner import run_matrix
 from citybench.scenarios import sql_citydb, sql_cjdb
 from citybench.runner import DEFAULT_COUNT_TOLERANCE
@@ -118,6 +118,7 @@ def _run_all_scenarios(systems: list, params, dataset_name: str, repeat: int,
                         tolerance: float,
                         resolved: dict[str, dict] | None = None,
                         gate=None,
+                        on_rows=None,
                         ) -> list[dict[str, str]]:
     """Every read scenario under BOTH thread configurations, then the writes.
 
@@ -150,7 +151,7 @@ def _run_all_scenarios(systems: list, params, dataset_name: str, repeat: int,
         rows += run_matrix(
             systems, params, dataset_name, repeat=repeat,
             scenarios=READ_SCENARIOS, sizes=sizes, tolerance=tolerance,
-            run_note=f"threads={name}", gate=gate,
+            run_note=f"threads={name}", gate=gate, on_rows=on_rows,
         )
 
     primary = THREAD_CONFIGURATIONS[0]
@@ -158,7 +159,7 @@ def _run_all_scenarios(systems: list, params, dataset_name: str, repeat: int,
     rows += run_matrix(
         systems, params, dataset_name, repeat=repeat, scenarios=TIER3,
         sizes=sizes, tolerance=tolerance, run_note=f"threads={primary[0]}",
-        gate=gate,
+        gate=gate, on_rows=on_rows,
     )
     return rows
 
@@ -408,8 +409,16 @@ def cmd_bench(args) -> int:
 
     tolerance = getattr(args, "count_tolerance", DEFAULT_COUNT_TOLERANCE)
     resolved: dict[str, dict] = {}
+    partial = PartialResults(results_dir, dataset.name, {
+        "ingest_s": ingest_times, "index_build_s": index_build,
+        "sizes": sizes, "size_detail": size_detail,
+        "repeat": args.repeat, "params": json.loads(params_mod.to_json(p)),
+        "isolation": record,
+    })
+    print(f"finished queries are saved to {partial.path}", file=sys.stderr, flush=True)
     rows = _run_all_scenarios(
-        systems, p, dataset.name, args.repeat, sizes, tolerance, resolved, gate
+        systems, p, dataset.name, args.repeat, sizes, tolerance, resolved, gate,
+        partial.append,
     )
     if not record["containers"].get("started_by_run"):
         record["containers"]["cpuset"] = (
@@ -492,6 +501,7 @@ def cmd_bench(args) -> int:
     (results_dir / f"{dataset.name}.indexes.sql").write_text(
         _indexes_sql(systems, p)
     )
+    partial.discard()
 
     for system in systems:
         system.teardown()

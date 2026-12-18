@@ -26,6 +26,9 @@ repository of its own later, so nothing here may depend on `cityparquet-rs`.
   and content models belong to the per-version crates.
 - **No XSD code generation, no per-class structs.** What a version's schema
   says is data: tables of class names and modules, read by one walker.
+- **A reader opens no file itself.** It reads a `Source` (`core/src/source.rs`),
+  which a path is, so that a caller without a file system (a database's, a
+  browser's) reads the same way.
 - **One object subtree in memory at a time.** The readers stream; a document's
   size must not bound what can be read.
 - **The conversion is deterministic.** Vertices, materials and textures are

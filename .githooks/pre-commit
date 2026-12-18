@@ -5,9 +5,9 @@
 #
 # Paths here are MONOREPO-relative — a hook runs with the working directory at
 # the enclosing repository's root. The Rust half therefore has to pick a
-# workspace before it can format anything: the tree holds two independent ones
-# (`lib/cityparquet-rs` and `lib/citylake`, see the migration note's D6), so a
-# bare `cargo fmt --all` at the root has no manifest to work from at all.
+# workspace before it can format anything: the tree holds several independent
+# ones (`WORKSPACES` below), so a bare `cargo fmt --all` at the root has no
+# manifest to work from at all.
 #
 # Prettier is pinned exactly — a floating minor changes Markdown output and
 # would churn files nobody edited.
@@ -17,7 +17,7 @@ PRETTIER_VERSION=3.9.6
 
 # Every Cargo workspace in the tree, as `<path prefix>` — a staged `.rs` under
 # one of these is formatted with that workspace's manifest.
-WORKSPACES=(lib/cityparquet-rs lib/citylake benchmark/readbench)
+WORKSPACES=(lib/cityparquet-rs lib/citygml-rs lib/cityparquet-py lib/citylake benchmark/readbench)
 
 staged_rust=()
 staged_md=()

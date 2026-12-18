@@ -1,0 +1,623 @@
+{
+  "dataset": "montreal.city.json",
+  "windows": [
+    {
+      "tag": "bbox-1pct",
+      "target": 0.01,
+      "achieved": 0.00999522521088652,
+      "window": [
+        294918.732,
+        5038845.091,
+        0.17383399999999938,
+        295898.00100000005,
+        5039640.7195,
+        319.672294
+      ],
+      "approx": false,
+      "objects": 314,
+      "features": 314
+    },
+    {
+      "tag": "bbox-5pct",
+      "target": 0.05,
+      "achieved": 0.050007957981855804,
+      "window": [
+        294519.637,
+        5038520.964,
+        0.17383399999999938,
+        296296.856,
+        5039965.2115,
+        319.672294
+      ],
+      "approx": false,
+      "objects": 1571,
+      "features": 1571
+    },
+    {
+      "tag": "bbox-25pct",
+      "target": 0.25,
+      "achieved": 0.2500079579818558,
+      "window": [
+        293308.83499999996,
+        5037536.267999999,
+        0.17383399999999938,
+        297507.39625,
+        5040949.080999999,
+        319.672294
+      ],
+      "approx": false,
+      "objects": 7854,
+      "features": 7854
+    }
+  ],
+  "id_probes": [
+    {
+      "tag": "id-10pct",
+      "id": "CNNDG05_2020.3320452",
+      "present": true,
+      "substituted": false
+    },
+    {
+      "tag": "id-50pct",
+      "id": "CNNDG010_2020.2088307",
+      "present": true,
+      "substituted": false
+    },
+    {
+      "tag": "id-90pct",
+      "id": "VM05_2020.VW05_00197",
+      "present": true,
+      "substituted": false
+    },
+    {
+      "tag": "id-miss",
+      "id": "CNNDG15_2020.2173460-readbench-absent",
+      "present": false,
+      "substituted": false
+    }
+  ],
+  "attr_filter": {
+    "column": "measuredHeight",
+    "pred": {
+      "ge": 24.988899999999997
+    },
+    "matched": 1571,
+    "share": 0.050007957981855804,
+    "hand_picked": true
+  },
+  "feature_probes": [
+    {
+      "tag": "feature-50pct",
+      "id": "CNNDG010_2020.2088307",
+      "present": true,
+      "substituted": false
+    },
+    {
+      "tag": "feature-miss",
+      "id": "CNNDG15_2020.2173460-readbench-absent",
+      "present": false,
+      "substituted": false
+    }
+  ],
+  "numeric_attr": "measuredHeight",
+  "cp_object_total": 31415,
+  "cp_feature_total": 31415,
+  "swap_xy": false,
+  "quantum": [
+    0.00001,
+    0.001,
+    1e-6
+  ],
+  "sampling": {
+    "repeat": 3,
+    "cell_budget_s": null,
+    "min_repeat": 3
+  },
+  "isolation": {
+    "command_prefix": [
+      "systemd-run",
+      "--user",
+      "--scope",
+      "--quiet",
+      "-p",
+      "MemoryMax=64000000000",
+      "--",
+      "numactl",
+      "--all",
+      "--physcpubind=1-31,64-95",
+      "--membind=0"
+    ],
+    "pinning": {
+      "requested": "auto",
+      "node": 0,
+      "tool": "numactl",
+      "child_cores": "1-31,64-95",
+      "coordinator_core": 0,
+      "status": "applied",
+      "memory_binding": "applied",
+      "coordinator_note": null,
+      "allowed_cpus": "0-127",
+      "cores_note": null
+    },
+    "coordinator_pinning": "applied",
+    "memory_max": {
+      "requested_bytes": 64000000000,
+      "status": "applied"
+    },
+    "memory": {
+      "mem_total_bytes": 540725055488,
+      "mem_available_bytes_at_start": 494390255616,
+      "status": "recorded"
+    },
+    "max_load": {
+      "requested": "auto",
+      "threshold": 32.0,
+      "node_cores": 64,
+      "total_cores": 128,
+      "wait_s": 600,
+      "status": "applied"
+    },
+    "load": {
+      "status": "recorded per sample",
+      "waits": [],
+      "cells": [
+        {
+          "dataset": "montreal.city.json",
+          "format": "citygml",
+          "scenario": "full-read",
+          "query_tag": "",
+          "load1_max": 31.4,
+          "runnable_max": 40,
+          "mem_available_min_bytes": 494390255616,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "citygml",
+          "scenario": "id-lookup",
+          "query_tag": "id-10pct",
+          "load1_max": 28.86,
+          "runnable_max": 43,
+          "mem_available_min_bytes": 494516355072,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "citygml",
+          "scenario": "id-lookup",
+          "query_tag": "id-50pct",
+          "load1_max": 27.55,
+          "runnable_max": 28,
+          "mem_available_min_bytes": 494743588864,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "citygml",
+          "scenario": "id-lookup",
+          "query_tag": "id-90pct",
+          "load1_max": 28.02,
+          "runnable_max": 31,
+          "mem_available_min_bytes": 494702981120,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "citygml",
+          "scenario": "id-lookup",
+          "query_tag": "id-miss",
+          "load1_max": 28.47,
+          "runnable_max": 28,
+          "mem_available_min_bytes": 494594404352,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityjson",
+          "scenario": "full-read",
+          "query_tag": "",
+          "load1_max": 25.03,
+          "runnable_max": 41,
+          "mem_available_min_bytes": 494186491904,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityjson",
+          "scenario": "id-lookup",
+          "query_tag": "id-10pct",
+          "load1_max": 27.96,
+          "runnable_max": 33,
+          "mem_available_min_bytes": 494754959360,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityjson",
+          "scenario": "id-lookup",
+          "query_tag": "id-50pct",
+          "load1_max": 28.21,
+          "runnable_max": 36,
+          "mem_available_min_bytes": 494299426816,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityjson",
+          "scenario": "id-lookup",
+          "query_tag": "id-90pct",
+          "load1_max": 25.66,
+          "runnable_max": 37,
+          "mem_available_min_bytes": 494250487808,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityjson",
+          "scenario": "id-lookup",
+          "query_tag": "id-miss",
+          "load1_max": 26.29,
+          "runnable_max": 30,
+          "mem_available_min_bytes": 494255386624,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityjsonseq",
+          "scenario": "full-read",
+          "query_tag": "",
+          "load1_max": 28.06,
+          "runnable_max": 40,
+          "mem_available_min_bytes": 493973344256,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityjsonseq",
+          "scenario": "id-lookup",
+          "query_tag": "id-10pct",
+          "load1_max": 25.96,
+          "runnable_max": 37,
+          "mem_available_min_bytes": 494400884736,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityjsonseq",
+          "scenario": "id-lookup",
+          "query_tag": "id-50pct",
+          "load1_max": 25.85,
+          "runnable_max": 33,
+          "mem_available_min_bytes": 494363770880,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityjsonseq",
+          "scenario": "id-lookup",
+          "query_tag": "id-90pct",
+          "load1_max": 24.6,
+          "runnable_max": 39,
+          "mem_available_min_bytes": 494767759360,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityjsonseq",
+          "scenario": "id-lookup",
+          "query_tag": "id-miss",
+          "load1_max": 24.25,
+          "runnable_max": 42,
+          "mem_available_min_bytes": 494326779904,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "flatcitybuf",
+          "scenario": "full-read",
+          "query_tag": "",
+          "load1_max": 28.91,
+          "runnable_max": 29,
+          "mem_available_min_bytes": 494759796736,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "flatcitybuf",
+          "scenario": "count",
+          "query_tag": "",
+          "load1_max": 27.75,
+          "runnable_max": 8,
+          "mem_available_min_bytes": 494879649792,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "flatcitybuf",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-1pct",
+          "load1_max": 27.75,
+          "runnable_max": 41,
+          "mem_available_min_bytes": 494365900800,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "flatcitybuf",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-5pct",
+          "load1_max": 26.33,
+          "runnable_max": 32,
+          "mem_available_min_bytes": 494137270272,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "flatcitybuf",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-25pct",
+          "load1_max": 27.55,
+          "runnable_max": 31,
+          "mem_available_min_bytes": 494300229632,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "flatcitybuf",
+          "scenario": "attr-filter",
+          "query_tag": "attr=measuredHeight>=24.988899999999997",
+          "load1_max": 23.87,
+          "runnable_max": 31,
+          "mem_available_min_bytes": 494423433216,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "flatcitybuf",
+          "scenario": "attr-stats",
+          "query_tag": "attr=measuredHeight",
+          "load1_max": 27.19,
+          "runnable_max": 29,
+          "mem_available_min_bytes": 494820913152,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-10pct",
+          "load1_max": 26.81,
+          "runnable_max": 28,
+          "mem_available_min_bytes": 494730178560,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-50pct",
+          "load1_max": 26.81,
+          "runnable_max": 42,
+          "mem_available_min_bytes": 494692020224,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-90pct",
+          "load1_max": 26.81,
+          "runnable_max": 39,
+          "mem_available_min_bytes": 494385401856,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-miss",
+          "load1_max": 25.71,
+          "runnable_max": 29,
+          "mem_available_min_bytes": 494790729728,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityparquet",
+          "scenario": "full-read",
+          "query_tag": "",
+          "load1_max": 27.13,
+          "runnable_max": 38,
+          "mem_available_min_bytes": 494433656832,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityparquet",
+          "scenario": "count",
+          "query_tag": "",
+          "load1_max": 26.29,
+          "runnable_max": 10,
+          "mem_available_min_bytes": 494485204992,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityparquet",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-1pct",
+          "load1_max": 26.29,
+          "runnable_max": 13,
+          "mem_available_min_bytes": 494266089472,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityparquet",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-5pct",
+          "load1_max": 21.2,
+          "runnable_max": 32,
+          "mem_available_min_bytes": 493234511872,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityparquet",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-25pct",
+          "load1_max": 19.82,
+          "runnable_max": 31,
+          "mem_available_min_bytes": 494217388032,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityparquet",
+          "scenario": "attr-filter",
+          "query_tag": "attr=measuredHeight>=24.988899999999997",
+          "load1_max": 19.48,
+          "runnable_max": 35,
+          "mem_available_min_bytes": 495021015040,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityparquet",
+          "scenario": "attr-stats",
+          "query_tag": "attr=measuredHeight",
+          "load1_max": 19.48,
+          "runnable_max": 43,
+          "mem_available_min_bytes": 494821687296,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityparquet",
+          "scenario": "id-lookup",
+          "query_tag": "id-10pct",
+          "load1_max": 22.84,
+          "runnable_max": 42,
+          "mem_available_min_bytes": 494315077632,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityparquet",
+          "scenario": "id-lookup",
+          "query_tag": "id-50pct",
+          "load1_max": 24.67,
+          "runnable_max": 40,
+          "mem_available_min_bytes": 494411706368,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityparquet",
+          "scenario": "id-lookup",
+          "query_tag": "id-90pct",
+          "load1_max": 26.02,
+          "runnable_max": 41,
+          "mem_available_min_bytes": 494498148352,
+          "busy": false
+        },
+        {
+          "dataset": "montreal.city.json",
+          "format": "cityparquet",
+          "scenario": "id-lookup",
+          "query_tag": "id-miss",
+          "load1_max": 26.18,
+          "runnable_max": 43,
+          "mem_available_min_bytes": 494875181056,
+          "busy": false
+        }
+      ]
+    }
+  },
+  "whole_file_derivation": {
+    "scenarios_measured": "full-read,id-lookup",
+    "formats": {
+      "citygml": {
+        "status": "derived",
+        "artefact_size": 3258190086,
+        "requests": 1,
+        "samples_checked": 8,
+        "cells": [
+          "citygml/count",
+          "citygml/bbox-query/bbox-1pct",
+          "citygml/bbox-query/bbox-5pct",
+          "citygml/bbox-query/bbox-25pct",
+          "citygml/attr-filter/attr=measuredHeight>=24.988899999999997",
+          "citygml/attr-stats/attr=measuredHeight"
+        ]
+      },
+      "cityjson": {
+        "status": "derived",
+        "artefact_size": 498371022,
+        "requests": 1,
+        "samples_checked": 8,
+        "cells": [
+          "cityjson/count",
+          "cityjson/bbox-query/bbox-1pct",
+          "cityjson/bbox-query/bbox-5pct",
+          "cityjson/bbox-query/bbox-25pct",
+          "cityjson/attr-filter/attr=measuredHeight>=24.988899999999997",
+          "cityjson/attr-stats/attr=measuredHeight"
+        ]
+      },
+      "cityjsonseq": {
+        "status": "derived",
+        "artefact_size": 372320945,
+        "requests": 1,
+        "samples_checked": 8,
+        "cells": [
+          "cityjsonseq/count",
+          "cityjsonseq/bbox-query/bbox-1pct",
+          "cityjsonseq/bbox-query/bbox-5pct",
+          "cityjsonseq/bbox-query/bbox-25pct",
+          "cityjsonseq/attr-filter/attr=measuredHeight>=24.988899999999997",
+          "cityjsonseq/attr-stats/attr=measuredHeight"
+        ]
+      }
+    },
+    "consistency_skipped": [
+      "citygml/count",
+      "citygml/bbox-query/bbox-1pct",
+      "citygml/bbox-query/bbox-5pct",
+      "citygml/bbox-query/bbox-25pct",
+      "citygml/attr-filter/attr=measuredHeight>=24.988899999999997",
+      "citygml/attr-stats/attr=measuredHeight",
+      "cityjson/count",
+      "cityjson/bbox-query/bbox-1pct",
+      "cityjson/bbox-query/bbox-5pct",
+      "cityjson/bbox-query/bbox-25pct",
+      "cityjson/attr-filter/attr=measuredHeight>=24.988899999999997",
+      "cityjson/attr-stats/attr=measuredHeight",
+      "cityjsonseq/count",
+      "cityjsonseq/bbox-query/bbox-1pct",
+      "cityjsonseq/bbox-query/bbox-5pct",
+      "cityjsonseq/bbox-query/bbox-25pct",
+      "cityjsonseq/attr-filter/attr=measuredHeight>=24.988899999999997",
+      "cityjsonseq/attr-stats/attr=measuredHeight"
+    ]
+  },
+  "network": {
+    "profile": "typical",
+    "user_agent": "cityparquet-bench-prep/1",
+    "whole_file_scenarios": "full-read,id-lookup",
+    "target": "simulated",
+    "bandwidth_mbps": 100.0,
+    "latency_ms": 20.0,
+    "burst_ms": 2.0,
+    "clients": {
+      "requests": 5220,
+      "bytes_read": 66422947920
+    },
+    "server": {
+      "requests": 5220,
+      "body_bytes": 66423652432,
+      "connections": 181,
+      "unreceived_bytes": 704512
+    }
+  }
+}

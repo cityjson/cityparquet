@@ -45,24 +45,20 @@ from citybench.scenarios.registry import LOD_QUERY_TARGET
 HAND_PICKED: tuple[tuple[str, str, str, tuple[str, Any]], ...] = (
     # The natural roof-type query; 3DBAG carries it on the Building, one
     # per feature.
-    ("family", "3dbag_", "b3_dak_type", ("eq", "slanted")),
-    ("dataset", "zurich_building_lod2", "class", ("eq", "BB01")),
-    ("dataset", "vienna_102081", "roofType", ("eq", "FLACHDACH")),
+    ("family", "3dbag_", "b3_dak_type", ("eq", "multiple horizontal")),
+    ("dataset", "zurich_building_lod2", "class", ("eq", "BB07")),
+    ("dataset", "vienna_102081", "roofType", ("eq", "WALMDACH")),
     # NYC's only categorical attributes are identifiers; `1000000` is the
     # placeholder BIN, a legitimate low-selectivity equality.
     ("dataset", "nyc_da13_buildings", "BIN", ("eq", "1000000")),
-    # Rotterdam's string attributes are constant, so a numeric range is the
-    # only selective predicate it has.
-    ("dataset", "rotterdam_delfshaven", "TerrainHeight", ("quantile", 0.75)),
 )
 
 #: The share of rows the fallback rule's string branch aims a predicate at —
 #: selective enough that an index can help, common enough that the result is
 #: not a rounding error. `params.rs::FALLBACK_TARGET_SHARE`.
-FALLBACK_TARGET_SHARE = 0.25
-#: The quantile the fallback's numeric branch (and Rotterdam's hand-picked
-#: entry) thresholds at. `params.rs::FALLBACK_QUANTILE`.
-FALLBACK_QUANTILE = 0.75
+FALLBACK_TARGET_SHARE = 0.05
+#: The quantile the fallback's numeric branch thresholds at. `params.rs::FALLBACK_QUANTILE`.
+FALLBACK_QUANTILE = 0.95
 #: A string attribute needs at least this many distinct values to be a
 #: candidate, and at most this many before it is an identifier rather than a
 #: category. `params.rs::FALLBACK_MIN_DISTINCT` / `_MAX_DISTINCT`.

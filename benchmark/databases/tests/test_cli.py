@@ -8,6 +8,7 @@ only what the CLI itself decides, independent of any backend.
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import os
@@ -195,6 +196,13 @@ def test_run_all_scenarios_runs_the_readbench_subset_against_every_system():
     # …and only the SQL system answers a scenario the child cannot.
     formats = {r["format"] for r in rows if r["scenario"] == "geometry-scan"}
     assert formats == {"cjdb"}
+
+
+def test_every_tier_hands_its_finished_queries_over():
+    saved = []
+    rows = _run_all_scenarios([TierAwareFakeSystem("cjdb")], PARAMS, "delft", repeat=1, sizes={},
+                              tolerance=DEFAULT_COUNT_TOLERANCE, on_rows=saved.extend)
+    assert saved == rows
 
 
 def test_every_read_scenario_is_measured_under_both_thread_configurations():
@@ -777,8 +785,9 @@ def test_versions_reuse_the_preflight_probe_instead_of_loading_again(monkeypatch
 
 def test_datasets_selects_every_corpus_dataset_or_a_named_subset(tmp_path):
     from citybench import cli
-    stems = ["rotterdam_delfshaven", "vienna_102081", "nyc_da13_buildings",
-             "zurich_building_lod2", "tokyo", "montreal", "3dbag_n1000000"]
+    stems = ["vienna_102081", "nyc_da13_buildings", "zurich_building_lod2",
+             "tokyo", "montreal", "helsinki", "3dbag_n1000000",
+             "3dbag_national"]
     for stem in stems:
         (tmp_path / f"{stem}.city.jsonl").write_text("{}\n")
     assert [p.name.split(".")[0] for p in cli.resolve_datasets("all", tmp_path)] == stems
@@ -798,3 +807,74 @@ def test_the_srid_comes_from_the_dataset_and_a_crs_less_one_is_assumed():
     from citybench import cli
     assert cli.srid_for({"id": {"authority": "EPSG", "code": 6697}}) == (6697, False)
     assert cli.srid_for(None) == (cli.CRSLESS_SRID, True)
+
+
+def _drive_cmd_bench(monkeypatch, tmp_path, system):
+    """cmd_bench from the ingest onwards, with the databases, the package and
+    the manifest's probes replaced."""
+    import types
+    from citybench import cli
+    (tmp_path / "source").write_text("{}")
+    dataset = types.SimpleNamespace(name="slice", source=tmp_path / "source", cityparquet_dir=tmp_path / "pkg" / "slice.parquet")
+    sidecar = tmp_path / "format-params.json"
+    sidecar.write_text("{}")
+    record = {"containers": {"args": [], "cpuset": "applied"}, "client": {"cpu": "applied"}, "load": {}}
+    gate = types.SimpleNamespace(before_cell=lambda label: False, after_cell=lambda: None, summary=lambda: {}, cells=[])
+    monkeypatch.setattr(cli, "_isolation", lambda args: (record, gate))
+    monkeypatch.setattr(cli, "_dataset", lambda *a: dataset)
+    monkeypatch.setattr(cli, "_build_systems", lambda *a, **kw: [system])
+    monkeypatch.setattr(cli.params_mod, "derive", lambda *a, **kw: PARAMS)
+    monkeypatch.setattr(cli.params_mod, "adopt_format_params", lambda p, extra: p)
+    monkeypatch.setattr(cli.readbench_mod, "format_params", lambda *a: sidecar)
+    monkeypatch.setattr(cli.manifest, "collect", lambda **kw: {})
+    for probe in ("_pg_settings", "_versions", "_patches", "_srids", "_servers", "_execution"):
+        monkeypatch.setattr(cli, probe, lambda *a, **kw: {})
+    monkeypatch.setattr(cli, "_indexes_sql", lambda *a: "")
+    args = argparse.Namespace(dataset=str(dataset.source), datasets=None, systems="cjdb", repeat=1,
+                              output_dir=str(tmp_path / "results"), prepared_dir=None,
+                              ports={"cjdb": 1}, data_root=None, extension_probe={})
+    return lambda: cli.cmd_bench(args)
+
+
+class _IngestingFake(TierAwareFakeSystem):
+    dies_at = None
+
+    def prepare(self): ...
+    def teardown(self): ...
+
+    def ingest(self, dataset):
+        return argparse.Namespace(wall_clock_s=2460.0)
+
+    def build_indexes(self, params):
+        return 12.0
+
+    def size(self):
+        return argparse.Namespace(size_bytes=900, size_bytes_no_index=700, detail={})
+
+    def run(self, scenario, *args, **kwargs):
+        if scenario == self.dies_at:
+            raise KeyboardInterrupt
+        return super().run(scenario, *args, **kwargs)
+
+
+def test_cmd_bench_keeps_the_finished_queries_of_a_run_that_dies(monkeypatch, tmp_path):
+    import csv
+    import json
+    system = _IngestingFake("cjdb")
+    system.dies_at = TIER3[0]
+    with pytest.raises(KeyboardInterrupt):
+        _drive_cmd_bench(monkeypatch, tmp_path, system)()
+    results = tmp_path / "results"
+    assert not (results / "slice.csv").exists()
+    [saved] = (results / "partial").glob("*.csv")
+    with saved.open(newline="") as fh:
+        scenarios = {row["scenario"] for row in csv.DictReader(fh)}
+    assert scenarios and scenarios <= set(READ_SCENARIOS)
+    assert json.loads(saved.with_suffix(".json").read_text())["ingest_s"] == {"cjdb": 2460.0}
+
+
+def test_cmd_bench_removes_the_partial_files_once_the_run_is_complete(monkeypatch, tmp_path):
+    assert _drive_cmd_bench(monkeypatch, tmp_path, _IngestingFake("cjdb"))() == 0
+    results = tmp_path / "results"
+    assert (results / "slice.csv").exists() and (results / "slice.manifest.json").exists()
+    assert list((results / "partial").iterdir()) == []
