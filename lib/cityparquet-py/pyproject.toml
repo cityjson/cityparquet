@@ -23,7 +23,7 @@ Repository = "https://github.com/cityjson/cityparquet"
 Issues = "https://github.com/cityjson/cityparquet/issues"
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["mypy>=1.19", "pytest>=8.0"]
 
 [tool.maturin]
 module-name = "cityparquet"
