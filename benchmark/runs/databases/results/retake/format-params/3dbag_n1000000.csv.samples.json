@@ -1,0 +1,42 @@
+[
+  {
+    "dataset": "3dbag_n1000000.city.json",
+    "format": "cityparquet",
+    "scenario": "count",
+    "query_tag": "",
+    "sample_index": 0,
+    "warmup": true,
+    "check": false,
+    "time_s": 0.005482,
+    "peak_rss_bytes": 11247616,
+    "peak_heap_bytes": 1174743,
+    "result_count": 1000001,
+    "cell_budget_s": null,
+    "min_repeat": 1,
+    "load1": 21.58,
+    "runnable": 16,
+    "mem_available_bytes": 497007960064,
+    "bytes_read": null,
+    "http_requests": null
+  },
+  {
+    "dataset": "3dbag_n1000000.city.json",
+    "format": "cityparquet",
+    "scenario": "count",
+    "query_tag": "",
+    "sample_index": 1,
+    "warmup": false,
+    "check": false,
+    "time_s": 0.004576,
+    "peak_rss_bytes": 11104256,
+    "peak_heap_bytes": 1174743,
+    "result_count": 1000001,
+    "cell_budget_s": null,
+    "min_repeat": 1,
+    "load1": 21.58,
+    "runnable": 18,
+    "mem_available_bytes": 497008447488,
+    "bytes_read": null,
+    "http_requests": null
+  }
+]
