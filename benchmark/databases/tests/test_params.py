@@ -318,12 +318,12 @@ def test_window_reports_approx_when_the_target_is_unreachable():
 
 
 def test_attr_filter_uses_the_hand_picked_column_for_a_known_dataset(tmp_path):
-    """`3dbag_*` is hand-picked as `b3_dak_type = 'slanted'` in both
+    """`3dbag_*` is hand-picked as `b3_dak_type = 'multiple horizontal'` in both
     families (`params.rs::HAND_PICKED`), so the two ask the same question."""
     rows = [
         {"id": f"o{i}", "object_type": "BuildingPart",
          "bbox": (float(i), 0.0, 0.0, float(i) + 1, 1.0, 1.0),
-         "b3_dak_type": "slanted" if i < 30 else "horizontal",
+         "b3_dak_type": "multiple horizontal" if i < 30 else "horizontal",
          "b3_h_dak_max": float(i)}
         for i in range(100)
     ]
@@ -339,9 +339,9 @@ def test_attr_filter_uses_the_hand_picked_column_for_a_known_dataset(tmp_path):
     assert spec is not None
     assert spec.hand_picked
     assert spec.column == "b3_dak_type"
-    assert spec.op == "eq" and spec.eq_value == "slanted"
+    assert spec.op == "eq" and spec.eq_value == "multiple horizontal"
     assert spec.matched == 30
-    assert spec.notes_tag() == "attr=b3_dak_type=slanted"
+    assert spec.notes_tag() == "attr=b3_dak_type=multiple horizontal"
 
 
 def test_hand_picked_dataset_entries_match_the_exact_name_only():

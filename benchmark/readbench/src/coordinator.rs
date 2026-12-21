@@ -2658,7 +2658,7 @@ mod tests {
     fn several_notes_tags_stay_inside_one_csv_field() {
         let rendered = row(
             Scenario::AttrFilter,
-            &["attr=b3_dak_type=slanted", "no-attr-index"],
+            &["attr=b3_dak_type=multiple horizontal", "no-attr-index"],
         )
         .render();
         assert_eq!(
@@ -2668,7 +2668,7 @@ mod tests {
             CSV_HEADER.split(',').count()
         );
         assert!(
-            rendered.contains("attr=b3_dak_type=slanted;no-attr-index"),
+            rendered.contains("attr=b3_dak_type=multiple horizontal;no-attr-index"),
             "tags must be joined with ';': {rendered}"
         );
     }

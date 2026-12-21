@@ -115,3 +115,126 @@ fn text_before_the_root_is_not_a_citygml_document() {
     let path = data("citygml3", "ingolstadt_python_bytes_head.gml");
     assert_eq!(sniff(&path), None);
 }
+
+/// Counts the bytes a reader hands out.
+struct Counted<R> {
+    inner: R,
+    read: std::rc::Rc<std::cell::Cell<usize>>,
+}
+
+impl<R: std::io::Read> std::io::Read for Counted<R> {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        let n = self.inner.read(buf)?;
+        self.read.set(self.read.get() + n);
+        Ok(n)
+    }
+}
+
+#[test]
+fn a_file_that_does_not_start_with_a_tag_is_refused_without_reading_it() {
+    // A CityJSONSeq file holds no `<`, so an XML parser asked for its first
+    // event would buffer the whole file as one text node before refusing it.
+    let path = data("citygml2", "3dbag/delft_100.city.jsonl");
+    let size = std::fs::metadata(&path).unwrap().len() as usize;
+    let read = std::rc::Rc::new(std::cell::Cell::new(0));
+    let input = std::io::BufReader::new(Counted {
+        inner: std::fs::File::open(&path).unwrap(),
+        read: read.clone(),
+    });
+    assert_eq!(sniff_from(input), None);
+    assert!(
+        read.get() <= 64 * 1024 && read.get() < size,
+        "read {} of {size} bytes",
+        read.get()
+    );
+}
+
+/// A document held in memory, as a caller without a file system holds it,
+/// that reaches the files beside it by name. It counts how often it is
+/// opened.
+struct InMemory {
+    path: PathBuf,
+    bytes: std::sync::Arc<Vec<u8>>,
+    opened: std::sync::Arc<std::sync::atomic::AtomicUsize>,
+}
+
+impl InMemory {
+    fn read(path: PathBuf) -> Self {
+        let bytes = std::sync::Arc::new(std::fs::read(&path).unwrap());
+        Self {
+            path,
+            bytes,
+            opened: Default::default(),
+        }
+    }
+}
+
+impl citygml::Source for InMemory {
+    fn name(&self) -> String {
+        format!("memory:{}", self.path.display())
+    }
+
+    fn open(&self) -> std::io::Result<Box<dyn std::io::BufRead + Send>> {
+        self.opened
+            .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        Ok(Box::new(std::io::Cursor::new(self.bytes.to_vec())))
+    }
+
+    fn relative(&self, location: &str) -> Option<Box<dyn citygml::Source>> {
+        let path = self.path.parent()?.join(location).canonicalize().ok()?;
+        path.is_file()
+            .then(|| Box::new(InMemory::read(path)) as Box<dyn citygml::Source>)
+    }
+}
+
+#[test]
+fn a_source_that_is_not_a_path_reads_what_the_path_reads() {
+    // Between them: a CityModel-level appearance, an ADE whose schema the
+    // document names by a relative path, groups and both versions.
+    for (krate, name) in [
+        ("citygml2", "b1_lod2_cs_w_sem.gml"),
+        ("citygml2", "building_citymodel_appearance.gml"),
+        ("citygml2", "plateau/udx/bldg/53394519_bldg_6697_op.gml"),
+        ("citygml2", "railway_trees_fragment.gml"),
+        ("citygml3", "b1_lod2_cs_w_sem.gml"),
+        ("citygml3", "plateau/53394519_bldg_6697_op.gml"),
+        ("citygml3", "railway_trees_fragment.gml"),
+    ] {
+        let path = data(krate, name);
+        let memory = InMemory::read(path.clone());
+        assert_eq!(sniff(&memory), sniff(&path), "{krate}/{name}");
+
+        let (header_of_path, features_of_path) = open(&path).unwrap();
+        let (header_of_memory, features_of_memory) = open(&memory).unwrap();
+        assert_eq!(
+            serde_json::to_string(&header_of_memory).unwrap(),
+            serde_json::to_string(&header_of_path).unwrap(),
+            "{krate}/{name}"
+        );
+        let expected = features(features_of_path);
+        assert!(!expected.is_empty());
+        assert_eq!(features(features_of_memory), expected, "{krate}/{name}");
+    }
+}
+
+#[test]
+fn an_ade_schema_is_read_through_the_source() {
+    // The same document with and without the files beside it: the schema
+    // decides how the ADE's values are typed, so the features differ.
+    struct Alone(InMemory);
+    impl citygml::Source for Alone {
+        fn name(&self) -> String {
+            self.0.name()
+        }
+        fn open(&self) -> std::io::Result<Box<dyn std::io::BufRead + Send>> {
+            self.0.open()
+        }
+        fn relative(&self, _: &str) -> Option<Box<dyn citygml::Source>> {
+            None
+        }
+    }
+    let path = data("citygml2", "plateau/udx/bldg/53394519_bldg_6697_op.gml");
+    let (_, with_schema) = open(&InMemory::read(path.clone())).unwrap();
+    let (_, alone) = open(&Alone(InMemory::read(path))).unwrap();
+    assert_ne!(features(with_schema), features(alone));
+}

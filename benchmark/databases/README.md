@@ -56,6 +56,14 @@ until the full run on the benchmark host; the directory is re-included in
 | `<dataset>.indexes.sql`       | the DDL this harness added, plus a live `pg_indexes` dump for both PostgreSQL schemas                                                                              |
 | `<dataset>.append.city.jsonl` | the one-feature CityJSONSeq file the `append-object` scenario imports                                                                                              |
 
+These files are written once, when the run is complete. Until then the rows
+of every finished query are saved to `partial/<dataset>-<start>-<id>.csv` in
+the same directory, with the ingest times, sizes and parameters in the
+`.json` of the same name. Both are removed at the end of the run, so a file
+left in `partial/` belongs to a run that stopped early. Such a run cannot be
+resumed: its rows can be read, but the results of the family come from one
+complete run, and the figures do not read `partial/`.
+
 ## Systems
 
 | tag                            | what it is                                                                                                                                                                                                                                     | runs                                                              | index support                                                                                                                                                                  |
@@ -206,10 +214,12 @@ own. `append-object` is then recorded as `skipped:`.
 
 `attr-filter` filters a real **CityJSON attribute**, picked per dataset by
 the same rule the format family uses (`citybench.params.HAND_PICKED`, a
-port of `params.rs`): 3DBAG `b3_dak_type = 'slanted'`, Zurich
-`class = 'BB01'`, Vienna `roofType = 'FLACHDACH'`, NYC `BIN = '1000000'`. A dataset with no hand-picked entry falls back to
-the string attribute whose most frequent value's share lands closest to
-25 %, then to the alphabetically first numeric attribute at its 0.75
+port of `params.rs`): 3DBAG `b3_dak_type = 'multiple horizontal'`, Zurich
+`class = 'BB07'`, Vienna `roofType = 'WALMDACH'`, NYC `BIN = '1000000'`.
+Each value is the one of its column whose share of rows lies closest to
+5 %, so the filter is selective. A dataset with no hand-picked entry falls
+back to the string attribute whose most frequent value's share lands closest
+to 5 %, then to the alphabetically first numeric attribute at its 0.95
 quantile, then to `skipped:`.
 
 The predicate is a CityJSON attribute rather than a structural column
@@ -611,6 +621,19 @@ PostgreSQL entrypoint applies to its data directory, so on that engine
 `PGDATA` is set to `/var/lib/postgresql/pgdata` inside the container's own
 filesystem and is removed with the container, rather than bound to a host
 directory (`bind_mount_ownership` among the recorded capabilities).
+
+A host with `vm.overcommit_memory=2` refuses memory reservations beyond
+`CommitLimit`, even while memory is unused, so a large job of another user
+can make PostgreSQL fail to start or fail a query with "out of memory". On
+such a host a run starts only if 68.7 GB can still be reserved, the memory
+limits of both containers together; `CITYBENCH_MIN_COMMIT_BYTES` replaces
+that requirement (`0` disables it). The check is made once, before the
+containers start, so a job that starts later can still end a run.
+
+The log of each database is copied to `<data-root>/databases/<run-id>/` as
+`cjdb.log` and `3dcitydb.log` while its container runs, because a container
+that fails is removed with its own log. When a database does not become
+ready, the error message ends with the last lines of that file.
 
 Both PostgreSQL images (`postgis/postgis:16-3.4` and
 `3dcitydb/3dcitydb-pg:16-3.4-5.1.2-alpine`) publish `linux/amd64` only, so
@@ -1447,6 +1470,30 @@ manifest's `small_database_dataset`, Vienna, through its prepared
 `benchmark/runs/databases/short/` or `benchmark/runs/databases/smoke/`.
 Only the `full` and `quick` profiles measure the slice. Figures come from
 `just bench-summary`, which only reads results.
+
+### Measuring some cells again
+
+A cell can fail, or run while the node is busy (`busy` in `notes`), in a run
+that is otherwise complete. `--database-only` measures chosen read cells
+again, on a new import of the same data, without repeating the run:
+
+```bash
+just bench-run --profile full --families databases --database-only single:parts-per-building,single:parts-per-building-join,parallel:geometry-scan
+```
+
+Each cell is `<configuration>:<scenario>`, and a scenario with several
+variants (`bbox-query`, `id-lookup`) is measured in all of them. The write
+tier cannot be chosen. The retake writes its own CSV, manifest and parameters
+to `retake/` beside the results and leaves the results untouched. To put its
+cells in:
+
+```bash
+uv run --project benchmark/databases python -m citybench.cli merge-retake --dataset 3dbag_n1000000 --output-dir benchmark/runs/databases/results
+```
+
+The replaced rows carry `retake` in `notes`, and `retake/` keeps the manifest
+of the second run. `merge-retake` refuses a retake with a cell that failed or
+ran busy, unless `--force` is given.
 
 ### A single run with the CLI
 

@@ -48,8 +48,8 @@ quick-xml = "0.39"
 # The CityGML readers and writers and the 3DCityDB reader, from this monorepo's
 # `lib/citygml-rs` workspace. They
 # pin the same cjseq as above, so both resolve to one copy.
-citygml = { package = "citygml-rs", path = "../citygml-rs/crates/citygml", version = "0.1.0" }
-citygml-citydb = { path = "../citygml-rs/crates/citydb", version = "0.1.0" }
+citygml = { package = "citygml-rs", path = "../citygml-rs/crates/citygml", version = "0.2.0" }
+citygml-citydb = { path = "../citygml-rs/crates/citydb", version = "0.2.0" }
 chrono = "0.4"
 flate2 = "1"
 object_store = { version = "0.13", features = ["http"] }
@@ -83,6 +83,6 @@ jsonschema = "0.26"
 cardinality-estimator = "1.0.3"
 # Parses CityJSONSeq feature lines a batch at a time across cores.
 rayon = "1.12"
-# FlatCityBuf input (the `fcb` feature). The exact pin the read benchmark
-# (`benchmark/readbench`) carries, so the two resolve to one version.
+# FlatCityBuf input (the `fcb` feature). Pinned independently of the read
+# benchmark (`benchmark/readbench`), which pins the version it measures.
 fcb_core = "=0.7.6"

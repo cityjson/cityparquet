@@ -35,7 +35,7 @@ from citybench.scenarios.sql_citydb import (
     write_reset_sql,
     write_sql,
 )
-from conftest import ge_attr_filter, make_params, make_probes
+from conftest import ge_attr_filter, make_params, make_probes, spaced_attr_filter
 
 PARAMS = make_params(
     numeric_column="b3_h_dak_50p",
@@ -133,6 +133,15 @@ def test_attr_filter_joins_property_on_name_and_val_string():
     # `attr-filter` used to filter on `object_type`. It now filters on a
     # real CityJSON attribute, like the other two systems.
     assert "classname" not in sql
+
+
+def test_attr_filter_binds_a_value_with_a_space_whole():
+    """3DBAG's `multiple horizontal`: one bound parameter, never SQL text."""
+    sql, args = sql_for("attr-filter", _params(attr_filter=spaced_attr_filter()),
+                        cityobject_class_ids=IDS)
+    assert 'pr.val_string = %s' in sql
+    assert args == ("b3_dak_type", "multiple horizontal")
+    assert "multiple" not in sql and "horizontal" not in sql
 
 
 def test_attr_filter_numeric_bound_form_coalesces_the_typed_value_columns():

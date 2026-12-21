@@ -13,14 +13,13 @@
 //! names in no namespace rather than taking the includer's.
 
 use std::collections::{HashMap, HashSet};
-use std::path::{Path, PathBuf};
 
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::name::{QName, ResolveResult};
 use quick_xml::reader::NsReader;
 
 use crate::xml::{NS_GML, get_attr, xml_err};
-use crate::{Error, Result};
+use crate::{Error, Result, Source};
 
 /// XML Schema's own namespace.
 pub const NS_XSD: &str = "http://www.w3.org/2001/XMLSchema";
@@ -56,7 +55,7 @@ pub struct SchemaSet {
     /// The target namespaces of the documents read.
     namespaces: HashSet<String>,
     /// The documents read, so an import cycle reads each once.
-    read: HashSet<PathBuf>,
+    read: HashSet<String>,
     /// Names given to anonymous types.
     anonymous: usize,
 }
@@ -89,26 +88,30 @@ impl SchemaSet {
         self.namespaces.contains(namespace)
     }
 
-    /// Read the schema document at `path`, and every document it includes or
-    /// imports by a path relative to it. One already read, or not there, is
-    /// not read; one that is there but cannot be parsed is an error.
-    pub fn read(&mut self, path: &Path) -> Result<()> {
-        let mut queue = vec![path.to_path_buf()];
-        while let Some(path) = queue.pop() {
-            if !path.is_file() {
+    /// Read the schema document `schema` opens, and every document it
+    /// includes or imports by a path relative to it. One already read, or
+    /// not there, is not read; one that is there but cannot be parsed is an
+    /// error.
+    pub fn read(&mut self, schema: Box<dyn Source>) -> Result<()> {
+        let mut queue = vec![schema];
+        while let Some(schema) = queue.pop() {
+            let name = schema.name();
+            if !self.read.insert(name.clone()) {
                 continue;
             }
-            let key = path.canonicalize().unwrap_or_else(|_| path.clone());
-            if !self.read.insert(key) {
-                continue;
-            }
-            let bytes = std::fs::read(&path)
-                .map_err(|e| Error::io(format!("cannot read {}", path.display()), e))?;
-            let found = self.read_document(&bytes).map_err(|e| {
-                Error::invalid(format!("cannot read the schema {}: {e}", path.display()))
-            })?;
-            let dir = path.parent().unwrap_or(Path::new(""));
-            queue.extend(found.into_iter().map(|location| dir.join(location)));
+            let mut bytes = Vec::new();
+            schema
+                .open()
+                .and_then(|mut input| std::io::Read::read_to_end(&mut input, &mut bytes))
+                .map_err(|e| Error::io(format!("cannot read {name}"), e))?;
+            let found = self
+                .read_document(&bytes)
+                .map_err(|e| Error::invalid(format!("cannot read the schema {name}: {e}")))?;
+            queue.extend(
+                found
+                    .iter()
+                    .filter_map(|location| schema.relative(location)),
+            );
         }
         Ok(())
     }

@@ -8,12 +8,12 @@
   },
   "attr_filter": {
     "column": "b3_dak_type",
-    "eq_value": "slanted",
+    "eq_value": "multiple horizontal",
     "ge_bound": null,
     "hand_picked": true,
-    "matched": 338875,
+    "matched": 24406,
     "op": "eq",
-    "share": 0.33887466112533887
+    "share": 0.024405975594024406
   },
   "attr_range": {
     "column": "b3_h_dak_max",

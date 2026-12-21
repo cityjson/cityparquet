@@ -67,7 +67,7 @@ root checks them out).
 (cd lib/cityparquet-rs && just fixtures)
 ls lib/cityparquet-rs/tests/fixtures/
 # b1_lod2_cs_w_sem.gml  b1_lod2_s.gml  berlin_citygml1.gml  delft.city.jsonl  delft.fcb
-# empty.city.jsonl  freiburg_no_preamble_srs.gml  lod3_railway.city.json  lod4_building_v2.gml
+# empty.city.jsonl  lod3_railway.city.json  lod4_building_v2.gml
 ```
 
 - `delft.city.jsonl` — a 3DBAG tile of Delft, 2231 objects (the workhorse).
@@ -75,8 +75,6 @@ ls lib/cityparquet-rs/tests/fixtures/
   modules, materials, textures and implicit geometries.
 - `delft.fcb` — the published FlatCityBuf encoding of Delft (1.12).
 - `lod4_building_v2.gml` — the SIG3D LoD4 building, as citygml4j ships it (1.13).
-- `freiburg_no_preamble_srs.gml` is a **400 kB HTTP range request** against a
-  1.5 GiB source; a full download is neither needed nor attempted.
 
 ### 0.3 vcpkg must contain the pinned baseline
 
@@ -1588,18 +1586,19 @@ a `SOLID_3D` (`lib/duckdb-3d/docs/FUNCTIONS.md`).
 
 4.3 to 4.6 follow one dataset through one chain by hand. `test/toolchain/`
 does the same for every dataset in a pinned corpus (`corpus.toml`: CityJSON,
-CityJSONSeq, CityGML 2.0 and FlatCityBuf, real data first, with small
+CityJSONSeq, CityGML 2.0 and 3.0, and FlatCityBuf, real data first, with small
 fixtures only for what no published dataset carries) and every chain:
 
-| Chain                                                                 | Checked against                    |
-| --------------------------------------------------------------------- | ---------------------------------- |
-| cityparquet-rs: `convert`, `validate`, `export`                       | the source                         |
-| duckdb-cityjson: `insert_*`, `cityparquet_validate`, `COPY … TO`      | the source                         |
-| each writer's package, exported by the other tool                     | the source                         |
-| each writer's package, exported by cityparquet-rs                     | each other (`packages agree`)      |
-| the rs package, read and rewritten by duckdb-cityjson                 | the source                         |
-| duckdb-3d over both packages and over the source                      | each other, per object and LoD     |
-| CityGML: the source and the rs GML export, both read by citygml-tools | each other, plus an element census |
+| Chain                                                                                      | Checked against                                                   |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| cityparquet-rs: `convert`, `validate`, `export`                                            | the source                                                        |
+| duckdb-cityjson: `insert_*`, `cityparquet_validate`, `COPY … TO`                           | the source                                                        |
+| each writer's package, exported by the other tool                                          | the source                                                        |
+| each writer's package, exported by cityparquet-rs                                          | each other (`packages agree`)                                     |
+| the rs package, read and rewritten by duckdb-cityjson                                      | the source                                                        |
+| duckdb-3d over both packages and over the source                                           | each other, per object and LoD                                    |
+| CityGML: the source and the rs GML export, both read by citygml-tools                      | each other, plus an element census                                |
+| CityGML through duckdb-cityjson: `read_citygml`, `insert_citygml`, `COPY (FORMAT citygml)` | the source the same way, and what cityparquet-rs reads and writes |
 
 Every comparison with a source goes through `test/toolchain/cjcompare.py`,
 which reads CityJSON, CityJSONSeq and FlatCityBuf itself and shares no code

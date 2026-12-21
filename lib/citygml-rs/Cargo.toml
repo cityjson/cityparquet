@@ -5,7 +5,7 @@ resolver = "3"
 members = ["crates/core", "crates/citygml2", "crates/citygml3", "crates/citygml", "crates/citydb"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/cityjson/cityparquet"
@@ -14,9 +14,9 @@ keywords = ["citygml", "cityjson", "gml", "3d-city-model", "geospatial"]
 categories = ["science::geo", "parser-implementations", "encoding"]
 
 [workspace.dependencies]
-citygml-core = { path = "crates/core", version = "0.1.0", default-features = false }
-citygml2 = { path = "crates/citygml2", version = "0.1.0" }
-citygml3 = { path = "crates/citygml3", version = "0.1.0" }
+citygml-core = { path = "crates/core", version = "0.2.0", default-features = false }
+citygml2 = { path = "crates/citygml2", version = "0.2.0" }
+citygml3 = { path = "crates/citygml3", version = "0.2.0" }
 # The exact pin `lib/cityparquet-rs` carries too. Every tool that links these
 # crates must resolve the same cjseq, or it builds two incompatible copies of
 # cjseq's types.

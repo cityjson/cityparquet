@@ -196,6 +196,7 @@ def run_matrix(systems, params: Params, dataset_name: str, repeat: int,
                *, tolerance: float = DEFAULT_COUNT_TOLERANCE,
                run_note: str = "",
                gate=None,
+               on_rows=None,
                ) -> list[dict[str, str]]:
     """Run every scenario on every system, cross-checking counts.
 
@@ -230,6 +231,10 @@ def run_matrix(systems, params: Params, dataset_name: str, repeat: int,
     load around the cell; a cell that proceeded above ``--max-load`` after
     the wait carries the ``busy`` token in ``notes``. Samples of one cell
     still run back to back, and cells are never interleaved.
+
+    ``on_rows`` receives the rows of each query (one scenario and variant on
+    every system) as soon as it is finished, between two queries, so a run
+    that dies later keeps them (``report.PartialResults``).
     """
     sizes = sizes or {}
     rows: list[dict[str, str]] = []
@@ -291,6 +296,7 @@ def run_matrix(systems, params: Params, dataset_name: str, repeat: int,
                 status = "ok-deviation"
                 deviation = f"{deviation} {explained}".strip()
 
+            finished = len(rows)
             for tag, m in measurements.items():
                 note = " ".join(
                     n for n in (run_note, variant_note, deviation, id_note or "",
@@ -317,5 +323,7 @@ def run_matrix(systems, params: Params, dataset_name: str, repeat: int,
                         status=status,
                     )
                 )
+            if on_rows is not None:
+                on_rows(rows[finished:])
 
     return rows

@@ -114,3 +114,82 @@ fn tokyo_returns_the_same_ids_totals_and_geometry_in_every_format() {
         "tokyo_chiyoda_40",
     );
 }
+
+/// 3DBAG's hand-picked predicate is `b3_dak_type == "multiple horizontal"`,
+/// a value with a space in it. `delft.city.jsonl` IS 3DBAG data, so under a
+/// 3DBAG slice's name the coordinator resolves that predicate against it,
+/// and the value travels the whole way: as one `--attr-eq` argument to each
+/// child, into the `notes` tag of every row, and into the sidecar. All four
+/// formats must return the same 202 CityObjects (counted independently with
+/// DuckDB over the converted package), FlatCityBuf from its attribute index.
+#[test]
+fn a_hand_picked_value_with_a_space_reaches_every_format_whole() {
+    let dir = tempfile::tempdir().unwrap();
+    let input = dir.path().join("3dbag_n1000.city.jsonl");
+    std::fs::copy(lib_fixture("delft.city.jsonl"), &input).unwrap();
+    let prepared = dir.path().join("prepared");
+    std::fs::create_dir(&prepared).unwrap();
+    prepare(&input, "3dbag_n1000", &prepared);
+
+    let out_csv = dir.path().join("out.csv");
+    let output = Command::new(env!("CARGO_BIN_EXE_cityparquet-readbench"))
+        .arg("run")
+        .args([
+            "--input",
+            input.to_str().unwrap(),
+            "--prepared-dir",
+            prepared.to_str().unwrap(),
+            "--out",
+            out_csv.to_str().unwrap(),
+            "--repeat",
+            "1",
+            "--scenarios",
+            "attr-filter",
+            "--formats",
+            "cityjson,cityjsonseq,flatcitybuf,cityparquet",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "the coordinator failed:\n{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+
+    let csv = std::fs::read_to_string(&out_csv).unwrap();
+    let mut lines = csv.lines();
+    let header: Vec<&str> = lines.next().unwrap().split(',').collect();
+    let column = |name: &str| header.iter().position(|c| *c == name).unwrap();
+    let rows: Vec<Vec<&str>> = lines.map(|line| line.split(',').collect()).collect();
+    assert_eq!(rows.len(), 4, "one attr-filter row per format:\n{csv}");
+    for row in &rows {
+        let format = row[column("format")];
+        assert_eq!(
+            row.len(),
+            header.len(),
+            "{format}: the row must keep the header's field count:\n{csv}"
+        );
+        assert_eq!(
+            row[column("result_count")],
+            "202",
+            "{format}: `b3_dak_type == \"multiple horizontal\"` matches 202 objects"
+        );
+        // The tag is the row's first `;`-separated slot, exactly, and
+        // FlatCityBuf answered from its index rather than by a full walk.
+        assert_eq!(
+            row[column("notes")],
+            "attr=b3_dak_type=multiple horizontal",
+            "{format}: the notes tag must carry the value whole and nothing else"
+        );
+    }
+
+    let sidecar: serde_json::Value = serde_json::from_str(
+        &std::fs::read_to_string(dir.path().join("out.csv.params.json")).unwrap(),
+    )
+    .unwrap();
+    let attr_filter = &sidecar["attr_filter"];
+    assert_eq!(attr_filter["column"], "b3_dak_type");
+    assert_eq!(attr_filter["pred"]["eq"], "multiple horizontal");
+    assert_eq!(attr_filter["matched"], 202);
+    assert_eq!(attr_filter["hand_picked"], true);
+}

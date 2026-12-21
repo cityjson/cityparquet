@@ -394,9 +394,53 @@ profile = "quick"
 kind = "derived"
 exercises = "Building/BuildingPart in FlatCityBuf (fcb_core writer, benchmark corpus)"
 
+[[dataset]]
+id = "railway-trees-gml"
+format = "citygml2"
+file = "railway_trees_fragment_v2.gml"
+url = "https://raw.githubusercontent.com/cityjson/cityparquet/0124cdf59a3c2847a2e33a5f1436a244c774f325/lib/citygml-rs/crates/citygml2/tests/data/railway_trees_fragment.gml"
+bytes = 301264
+sha256 = "48d7d46ec036b8d5c68ffd70185be5aa88107782c2482c610683667309d51deb"
+profile = "quick"
+kind = "derived"
+exercises = "a CityObjectGroup and fifteen trees placed by ImplicitGeometry, with CityModel-level appearance: small enough to run where the whole railway is out of reach (the citygml2 crate's test file)"
+
 # --------------------------------------------------------------------------
 # CityGML 3.0
 # --------------------------------------------------------------------------
+
+[[dataset]]
+id = "b1-gml3"
+format = "citygml3"
+file = "b1_lod2_cs_w_sem_v3.gml"
+url = "https://raw.githubusercontent.com/cityjson/cityparquet/0124cdf59a3c2847a2e33a5f1436a244c774f325/lib/citygml-rs/crates/citygml3/tests/data/b1_lod2_cs_w_sem.gml"
+bytes = 12350
+sha256 = "6317027f354b45a2087e5298519ae5f922f475766e11c547fe3c723be8d22b96"
+profile = "quick"
+kind = "derived"
+exercises = "b1-gml upgraded to CityGML 3.0 by citygml-tools (the citygml3 crate's test file)"
+
+[[dataset]]
+id = "railway-trees-gml3"
+format = "citygml3"
+file = "railway_trees_fragment_v3.gml"
+url = "https://raw.githubusercontent.com/cityjson/cityparquet/0124cdf59a3c2847a2e33a5f1436a244c774f325/lib/citygml-rs/crates/citygml3/tests/data/railway_trees_fragment.gml"
+bytes = 382392
+sha256 = "df1d574a9c1af5cba898d4dc7e1e30af49c0f6f6bbf663caec5b9befe9c714de"
+profile = "quick"
+kind = "derived"
+exercises = "railway-trees-gml upgraded to CityGML 3.0 by citygml-tools: implicit geometry and appearance in 3.0"
+
+[[dataset]]
+id = "lod4-gml3"
+format = "citygml3"
+file = "lod4_building_v3.gml"
+url = "https://raw.githubusercontent.com/cityjson/cityparquet/0124cdf59a3c2847a2e33a5f1436a244c774f325/lib/citygml-rs/crates/citygml3/tests/data/lod4_building_v2.gml"
+bytes = 739430
+sha256 = "0b8f930c47bdae2695bb8074f866e62d7445cb4e3d43926fff76d1ee2bb49da0"
+profile = "quick"
+kind = "derived"
+exercises = "lod4-gml upgraded to CityGML 3.0 by citygml-tools: openings and an interior room in 3.0"
 
 [[dataset]]
 id = "ingolstadt-gml3"

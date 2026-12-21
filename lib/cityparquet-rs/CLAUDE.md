@@ -17,7 +17,8 @@ and round-trips back to CityJSON / CityJSONSeq with **semantic** losslessness.
   library it measures.
 - **The catalogue driver is not here either**: `../../scripts/catalog2cityparquet`.
 - **`just check` here gates the library alone**, and is self-contained: no `uv`,
-  no `jq`, no corpus. Recipes that reach both the library and the benchmark —
+  no `jq`, no corpus. It needs `cargo-nextest`, `npx` (Prettier) and
+  `just fixtures` run once. Recipes that reach both the library and the benchmark —
   `bench`, `convert-all`, `variant-bench`, the fetchers, the renderers,
   `plot-test`, `scripts-test`, `catalog-*` — are in the **root**
   `justfile` and run from the repository root.
@@ -29,10 +30,10 @@ and round-trips back to CityJSON / CityJSONSeq with **semantic** losslessness.
 
 The **normative CityParquet specification** lives in the monorepo at
 `../../documents/docs/03-specification/` (reasoning in `04-design-decisions/`,
-undecided items in `05-open-questions/`). This crate _implements_ that spec. Its own
+undecided items in `../../documents/open-questions.md`). This crate _implements_ that spec. Its own
 `docs/design.md` is the local design doc; where it and the spec disagree, the **spec is
-authoritative on the format**. Track any divergence in the spec's
-implementation-status table (`../../documents/docs/06-resources/02-software.mdx`).
+authoritative on the format**. Track any divergence in the
+"Specification support" table in `README.md`.
 
 ## Components
 
@@ -75,6 +76,7 @@ cargo run -p cityparquet-cli -- convert INPUT --output OUTPUT_DIR --overwrite  #
 cargo run -p cityparquet-cli -- export  PACKAGE_DIR  OUT.city.jsonl    # package → CityJSON/Seq, or CityGML for OUT.gml
 cargo run -p cityparquet-cli -- compare A.city.jsonl B.city.jsonl      # semantic equality (round-trip proof)
 cargo run -p cityparquet-cli -- validate PACKAGE_DIR                   # conformance against the spec (exit 2 on an error)
+cargo run -p cityparquet-cli --features collection -- collection --help  # build a STAC Collection
 cargo run --release -p cityparquet-cli -- bench --input INPUT --out results.csv
 ```
 
@@ -118,5 +120,5 @@ round-trip is proven by `convert` → `export` → `compare` against the source.
 - `docs/design.md` — data model & format (package layout, columns, geometry/appearance encoding, round-trip semantics).
 - `docs/architecture.md` — the code: crates, the two-pass conversion pipeline, reader/export/compare, the benchmark harness.
 - `../../benchmark/README.md` — what the three benchmark families measure, where their results land, and the caveats that are load-bearing.
-- `../../benchmark/formats/README.md` — the write/compression benchmark's methodology and comparability caveats (no CSVs committed).
-- `../../benchmark/formats/READ_BENCHMARK.md` — the cross-format read benchmark: methodology, the six-dataset cityjson.org corpus, the two benchmark sets, and 35 fairness caveats. A full run writes its results to `benchmark/runs/formats/results/` (`just bench-run --families formats` from the repository root); none is committed until the run on the benchmark host.
+- `../../benchmark/formats/README.md` — the write/compression benchmark's methodology and comparability caveats.
+- `../../benchmark/formats/READ_BENCHMARK.md` — the cross-format read benchmark: methodology, the corpus, and the numbered fairness caveats. A full run writes its results to `benchmark/runs/formats/results/` (`just bench-run --families formats` from the repository root), where the full-profile results are committed.

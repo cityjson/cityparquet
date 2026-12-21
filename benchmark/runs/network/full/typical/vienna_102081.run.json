@@ -1,0 +1,509 @@
+{
+  "code": {
+    "git_head": "aee8379ff92660f2aa064a14e9b371c81f9b68b7",
+    "tracked_diff_sha256": "fecce7c98b8a829e360f4d7ed7adb16b0d509297d547e889fd5f9070b8307f92",
+    "untracked_sources_sha256": {
+      "benchmark/runs/network/smoke/typical/vienna_102081.csv": "35b2a0da6455f9cc5d9529521054a235474c1681c8684063384434a15230d6da",
+      "benchmark/runs/network/smoke/typical/vienna_102081.csv.params.json": "cff6fc91f1f0debb7aa5038c385be5a135f7fd9ca4b42e3a526654e0323664dd",
+      "benchmark/runs/network/smoke/typical/vienna_102081.csv.samples.json": "77f20f8e67f5e07b6b20a9d1f3b0415be492ce4c5034088482d676318216f5b9",
+      "benchmark/runs/network/smoke/typical/vienna_102081.model.csv": "e5e938e91d3920e1e59e04d1c507e3b9e1e4c70a24cee1c99abda2ee161f7de9",
+      "benchmark/runs/network/smoke/typical/vienna_102081.run.json": "9cea25a30c8a5bcf82496a792d18622ac5a259e2f2406c5bb15704a68f62d5cd"
+    }
+  },
+  "corpus": {
+    "chain_version": 10,
+    "config": {
+      "base_url": "https://other-data.open3d.city",
+      "bucket": "other-data",
+      "prefix": "cityparquet-paper/benchmark",
+      "remote": "r2"
+    },
+    "manifest_sha256": "5d9a314282390d78c9f2620d6332571ad7361871f5641d65aefbf2d443013fbc",
+    "manifest_url": "https://other-data.open3d.city/cityparquet-paper/benchmark/v10/manifest.json",
+    "origin": "bucket"
+  },
+  "family": "network",
+  "machine": {
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.11.5",
+    "release": "6.8.0-147-generic",
+    "system": "Linux"
+  },
+  "measurement": {
+    "cell_budget_s": null,
+    "fixed_configuration": "network=typical; target=simulated; bandwidth_mbps=100.0; latency_ms=20.0; whole_file_scenarios=full-read,id-lookup",
+    "isolation": {
+      "applied": {
+        "command_prefix": [
+          "systemd-run",
+          "--user",
+          "--scope",
+          "--quiet",
+          "-p",
+          "MemoryMax=64000000000",
+          "--",
+          "numactl",
+          "--all",
+          "--physcpubind=1-31,64-95",
+          "--membind=0"
+        ],
+        "coordinator_pinning": "applied",
+        "load": {
+          "cells": [
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "citygml",
+              "load1_max": 28.7,
+              "mem_available_min_bytes": 494051577856,
+              "query_tag": "",
+              "runnable_max": 41,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "citygml",
+              "load1_max": 29.13,
+              "mem_available_min_bytes": 494186754048,
+              "query_tag": "id-10pct",
+              "runnable_max": 44,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "citygml",
+              "load1_max": 29.13,
+              "mem_available_min_bytes": 494284165120,
+              "query_tag": "id-50pct",
+              "runnable_max": 35,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "citygml",
+              "load1_max": 28.88,
+              "mem_available_min_bytes": 494094241792,
+              "query_tag": "id-90pct",
+              "runnable_max": 41,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "citygml",
+              "load1_max": 29.33,
+              "mem_available_min_bytes": 494078820352,
+              "query_tag": "id-miss",
+              "runnable_max": 41,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityjson",
+              "load1_max": 29.22,
+              "mem_available_min_bytes": 494533341184,
+              "query_tag": "",
+              "runnable_max": 37,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityjson",
+              "load1_max": 29.22,
+              "mem_available_min_bytes": 494367039488,
+              "query_tag": "id-10pct",
+              "runnable_max": 42,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityjson",
+              "load1_max": 27.68,
+              "mem_available_min_bytes": 494509834240,
+              "query_tag": "id-50pct",
+              "runnable_max": 36,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityjson",
+              "load1_max": 27.79,
+              "mem_available_min_bytes": 494177341440,
+              "query_tag": "id-90pct",
+              "runnable_max": 32,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityjson",
+              "load1_max": 27.79,
+              "mem_available_min_bytes": 494142656512,
+              "query_tag": "id-miss",
+              "runnable_max": 39,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 27.79,
+              "mem_available_min_bytes": 494349602816,
+              "query_tag": "",
+              "runnable_max": 30,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 27.64,
+              "mem_available_min_bytes": 494582829056,
+              "query_tag": "id-10pct",
+              "runnable_max": 36,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 27.64,
+              "mem_available_min_bytes": 494224519168,
+              "query_tag": "id-50pct",
+              "runnable_max": 37,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 27.64,
+              "mem_available_min_bytes": 494294835200,
+              "query_tag": "id-90pct",
+              "runnable_max": 15,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityjsonseq",
+              "load1_max": 28.23,
+              "mem_available_min_bytes": 494652526592,
+              "query_tag": "id-miss",
+              "runnable_max": 30,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 28.23,
+              "mem_available_min_bytes": 494374891520,
+              "query_tag": "",
+              "runnable_max": 51,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 28.23,
+              "mem_available_min_bytes": 494895812608,
+              "query_tag": "",
+              "runnable_max": 27,
+              "scenario": "count"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 28.23,
+              "mem_available_min_bytes": 494845755392,
+              "query_tag": "bbox-1pct",
+              "runnable_max": 26,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 28.23,
+              "mem_available_min_bytes": 494849310720,
+              "query_tag": "bbox-5pct",
+              "runnable_max": 25,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 28.23,
+              "mem_available_min_bytes": 494450663424,
+              "query_tag": "bbox-25pct",
+              "runnable_max": 46,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 29.18,
+              "mem_available_min_bytes": 494324695040,
+              "query_tag": "attr=roofType=WALMDACH",
+              "runnable_max": 40,
+              "scenario": "attr-filter"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 29.18,
+              "mem_available_min_bytes": 494639919104,
+              "query_tag": "attr=measuredHeight",
+              "runnable_max": 25,
+              "scenario": "attr-stats"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 29.18,
+              "mem_available_min_bytes": 494257479680,
+              "query_tag": "id-10pct",
+              "runnable_max": 38,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 29.56,
+              "mem_available_min_bytes": 494306926592,
+              "query_tag": "id-50pct",
+              "runnable_max": 34,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 29.56,
+              "mem_available_min_bytes": 494603788288,
+              "query_tag": "id-90pct",
+              "runnable_max": 27,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "flatcitybuf",
+              "load1_max": 29.56,
+              "mem_available_min_bytes": 494588915712,
+              "query_tag": "id-miss",
+              "runnable_max": 44,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityparquet",
+              "load1_max": 29.56,
+              "mem_available_min_bytes": 494183051264,
+              "query_tag": "",
+              "runnable_max": 36,
+              "scenario": "full-read"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityparquet",
+              "load1_max": 29.56,
+              "mem_available_min_bytes": 494328860672,
+              "query_tag": "",
+              "runnable_max": 32,
+              "scenario": "count"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityparquet",
+              "load1_max": 29.56,
+              "mem_available_min_bytes": 494513475584,
+              "query_tag": "bbox-1pct",
+              "runnable_max": 31,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityparquet",
+              "load1_max": 29.44,
+              "mem_available_min_bytes": 494476263424,
+              "query_tag": "bbox-5pct",
+              "runnable_max": 33,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityparquet",
+              "load1_max": 29.44,
+              "mem_available_min_bytes": 494372139008,
+              "query_tag": "bbox-25pct",
+              "runnable_max": 39,
+              "scenario": "bbox-query"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityparquet",
+              "load1_max": 29.44,
+              "mem_available_min_bytes": 494322454528,
+              "query_tag": "attr=roofType=WALMDACH",
+              "runnable_max": 18,
+              "scenario": "attr-filter"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityparquet",
+              "load1_max": 29.44,
+              "mem_available_min_bytes": 494535618560,
+              "query_tag": "attr=measuredHeight",
+              "runnable_max": 27,
+              "scenario": "attr-stats"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityparquet",
+              "load1_max": 29.44,
+              "mem_available_min_bytes": 494564347904,
+              "query_tag": "id-10pct",
+              "runnable_max": 27,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityparquet",
+              "load1_max": 29.56,
+              "mem_available_min_bytes": 494287200256,
+              "query_tag": "id-50pct",
+              "runnable_max": 38,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityparquet",
+              "load1_max": 29.56,
+              "mem_available_min_bytes": 494171271168,
+              "query_tag": "id-90pct",
+              "runnable_max": 36,
+              "scenario": "id-lookup"
+            },
+            {
+              "busy": false,
+              "dataset": "vienna_102081.city.json",
+              "format": "cityparquet",
+              "load1_max": 29.56,
+              "mem_available_min_bytes": 494498611200,
+              "query_tag": "id-miss",
+              "runnable_max": 27,
+              "scenario": "id-lookup"
+            }
+          ],
+          "status": "recorded per sample",
+          "waits": []
+        },
+        "max_load": {
+          "node_cores": 64,
+          "requested": "auto",
+          "status": "applied",
+          "threshold": 32.0,
+          "total_cores": 128,
+          "wait_s": 600
+        },
+        "memory": {
+          "mem_available_bytes_at_start": 494052352000,
+          "mem_total_bytes": 540725055488,
+          "status": "recorded"
+        },
+        "memory_max": {
+          "requested_bytes": 64000000000,
+          "status": "applied"
+        },
+        "pinning": {
+          "allowed_cpus": "0-127",
+          "child_cores": "1-31,64-95",
+          "coordinator_core": 0,
+          "coordinator_note": null,
+          "cores_note": null,
+          "memory_binding": "applied",
+          "node": 0,
+          "requested": "auto",
+          "status": "applied",
+          "tool": "numactl"
+        }
+      },
+      "requested": {
+        "max_load": "auto",
+        "max_load_wait_s": 600,
+        "memory_max": 64000000000,
+        "numa_node": "auto"
+      }
+    },
+    "min_repeat": 7,
+    "read_repeat": 3
+  },
+  "network": {
+    "bandwidth_mbps": 100.0,
+    "burst_ms": 2.0,
+    "clients": {
+      "bytes_read": 560877352,
+      "requests": 448
+    },
+    "latency_ms": 20.0,
+    "profile": "typical",
+    "server": {
+      "body_bytes": 565530408,
+      "connections": 168,
+      "requests": 448,
+      "unreceived_bytes": 4653056
+    },
+    "target": "simulated",
+    "user_agent": "cityparquet-bench-prep/1",
+    "whole_file_scenarios": "full-read,id-lookup"
+  },
+  "profile": "full",
+  "result": {
+    "csv": "/data2/hideba/cityparquet-paper/cityparquet/benchmark/runs/network/full/typical/vienna_102081.csv",
+    "files_sha256": {
+      "vienna_102081.csv": "9b6ba940e100426bd5236aee0bc2ac3d37f0a0546cd0718f0d5028444d0bc70b",
+      "vienna_102081.csv.params.json": "b9d39de021006ccbfc73d4ce755a24113e83c21a3e6fcdbb4f519c7c6e2b8854",
+      "vienna_102081.csv.samples.json": "2d74459c5268534cb9c2a65914b89e128475c3cb20291704df6e72e6b229ed34"
+    },
+    "params_sha256": "b9d39de021006ccbfc73d4ce755a24113e83c21a3e6fcdbb4f519c7c6e2b8854"
+  },
+  "schema": 1,
+  "smoke": false,
+  "source": {
+    "path": "/data2/hideba/cityparquet-paper/cityparquet/benchmark/runs/data/benchmark/vienna_102081.city.json",
+    "sha256": "849a148b5fb91ebfa6e3efe7bd78be47cc5cdd2fb6699e0cb042f44dd702cc62"
+  },
+  "tools": {
+    "cityparquet": "cityparquet 0.1.0",
+    "cjseq": "cjseq 0.3.1",
+    "fcb": "fcb 0.9.0",
+    "rust": "rustc 1.93.1 (01f6ddf75 2026-02-11)"
+  }
+}

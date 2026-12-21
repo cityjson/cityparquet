@@ -57,7 +57,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{summary.n_buildings} buildings, {summary.n_parts} parts "
                   f"({summary.n_null_geometry} null-geometry parts skipped, "
                   f"{summary.n_buildings_missing_geometry} buildings without "
-                  f"usable geometry, {summary.n_open_solids} open solids flagged)")
+                  f"usable geometry, {summary.n_open_solids} open solids flagged, "
+                  f"{summary.n_buildings_without_volume} buildings without a "
+                  f"volume, {summary.n_buildings_without_envelope} without an "
+                  f"envelope)")
             for path in summary.outputs:
                 print(f"wrote {path}")
         else:

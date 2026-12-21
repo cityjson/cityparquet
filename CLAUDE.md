@@ -19,26 +19,30 @@ site. It is the authoritative _what_; the implementations under
 `lib/` are catching up to it.
 
 Architectural decisions about the implementations — and the format decisions taken
-while building them — are recorded in `ai/decision-records/`. Ask the
-decision-records skill for the index before making an architectural change.
+while building them — are recorded in `ai/decision-records/`. Read
+the relevant records there before making an architectural change.
 
 ## Layout
 
-| Path                   | What                                                                                                                                                         | Authoritative instructions                  |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
-| `documents/`           | Blume docs site — the **normative CityParquet specification**, design decisions; `open-questions.md` beside it                                               | `documents/blume.config.ts`; skill: `blume` |
-| `lib/cityparquet-rs/`  | **Rust reference implementation** — the reader/writer that _owns_ the encoding; the `cityparquet` CLI                                                        | its `CLAUDE.md`                             |
-| `lib/citygml-rs/`      | CityGML readers and writers (`citygml`, `citygml-core`, `citygml2`, `citygml3`) — a Cargo workspace of their own, shared by `cityparquet-rs` and FlatCityBuf | its `CLAUDE.md`                             |
-| `lib/citylake/`        | Rust data-lake framework + web API; the lakehouse runtime. **Work in progress.** Its own Cargo workspace                                                     | its `CLAUDE.md`                             |
-| `lib/duckdb-cityjson/` | DuckDB CityJSON extension — SQL-native CityJSON I/O and an executable prototype of the encoding. **Submodule**                                               | its `CLAUDE.md`                             |
-| `lib/duckdb-3d/`       | DuckDB 3D extension — 3D solid processing (`SOLID_3D`). Strict TDD. **Submodule**                                                                            | its `CLAUDE.md`                             |
-| `benchmark/`           | Three benchmark families: `formats/` (cross-format), `databases/` (vs cjdb / 3DCityDB v5), `plot/` (renderers)                                               | `benchmark/README.md`                       |
-| `test/`                | `TESTING.md`, the cross-module manual walkthrough, `run-all.sh`, and `toolchain/`: every tool chain on real datasets, with its own comparator                | skill: `testing-cityparquet-toolchain`      |
-| `ai/mcp/`              | The **MCP server** — the specification, the function references, dataset description and sandboxed SQL, for agents                                           | its `CLAUDE.md`                             |
-| `ai/plugin/`           | The **agent skills** — four Markdown skills, shipped as a Claude Code plugin (`.claude-plugin/marketplace.json` at the root) and as an APM package           | its `README.md`                             |
-| `example/`             | Small inputs; anything worth measuring is fetch-scripted                                                                                                     | —                                           |
+| Path                   | What                                                                                                                                                         | Authoritative instructions             |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
+| `documents/`           | Blume docs site — the **normative CityParquet specification**, design decisions; `open-questions.md` beside it                                               | `documents/blume.config.ts`            |
+| `lib/cityparquet-rs/`  | **Rust reference implementation** — the reader/writer that _owns_ the encoding; the `cityparquet` CLI                                                        | its `CLAUDE.md`                        |
+| `lib/citygml-rs/`      | CityGML readers and writers (`citygml`, `citygml-core`, `citygml2`, `citygml3`) — a Cargo workspace of their own, shared by `cityparquet-rs` and FlatCityBuf | its `CLAUDE.md`                        |
+| `lib/citylake/`        | Rust data-lake framework + web API; the lakehouse runtime. **Work in progress.** Its own Cargo workspace                                                     | its `CLAUDE.md`                        |
+| `lib/duckdb-cityjson/` | DuckDB CityJSON extension — SQL-native CityJSON I/O and an executable prototype of the encoding. **Submodule**                                               | its `CLAUDE.md`                        |
+| `lib/duckdb-3d/`       | DuckDB 3D extension — 3D solid processing (`SOLID_3D`). Strict TDD. **Submodule**                                                                            | its `CLAUDE.md`                        |
+| `lib/cityparquet-py/`  | Python bindings (PyO3, maturin) over `cityparquet-rs`: convert, export, validate. A Cargo project of its own                                                 | its `README.md`                        |
+| `usecase/`             | Use-case CLIs (`energy`, `morphology`), each its own `uv` project                                                                                            | `usecase/README.md`                    |
+| `scripts/`             | Conversion drivers: `catalog2cityparquet` (the STAC catalogue) and `3dbag2cityparquet`                                                                       | each one's `README.md`                 |
+| `docs/`                | Audits, plans and design specs; not normative                                                                                                                | —                                      |
+| `benchmark/`           | Three benchmark families: `formats/` (cross-format), `databases/` (vs cjdb / 3DCityDB v5), `plot/` (renderers)                                               | `benchmark/README.md`                  |
+| `test/`                | `TESTING.md`, the cross-module manual walkthrough, `run-all.sh`, and `toolchain/`: every tool chain on real datasets, with its own comparator                | skill: `testing-cityparquet-toolchain` |
+| `ai/mcp/`              | The **MCP server** — the specification, the function references, dataset description and sandboxed SQL, for agents                                           | its `CLAUDE.md`                        |
+| `ai/plugin/`           | The **agent skills** — four Markdown skills, shipped as a Claude Code plugin (`.claude-plugin/marketplace.json` at the root) and as an APM package           | its `README.md`                        |
+| `example/`             | Small inputs; anything worth measuring is fetch-scripted                                                                                                     | —                                      |
 
-Generated benchmark inputs, evidence and summaries belong in the ignored `benchmark/runs/` directory. Do not place new benchmark outputs in a sibling checkout.
+Generated benchmark inputs, evidence and summaries belong in `benchmark/runs/`. It is ignored except for the full-profile results, `network/` and `summary/full/`, which are committed as evidence. Do not place new benchmark outputs in a sibling checkout.
 
 ## How the pieces fit together
 
@@ -62,25 +66,27 @@ Generated benchmark inputs, evidence and summaries belong in the ignored `benchm
 - Recurring design principle: **separation of geometry from appearance**
   (material/texture), following OBJ/COLLADA/glTF precedent.
 
-## Four Cargo workspaces, and why
+## The Cargo workspaces, and why
 
 `lib/cityparquet-rs` is the library. `lib/citygml-rs` holds the CityGML
 readers and writers it path-depends on, a workspace of their own because FlatCityBuf uses
 them too and they may move to a repository of their own. `benchmark/readbench`
 is the read benchmark's harness — **its own workspace**, living with the
 corpora, results, scripts and renderers it belongs to. `lib/citylake` is a
-fourth. Consequences:
+fourth. `lib/cityparquet-py` is a single-crate project outside all four.
+Consequences:
 
 - `cd lib/cityparquet-rs && just check` gates the **library alone** and is
   self-contained: no `uv`, no `jq`, no corpus, no local extension build. That
-  is the point of the split. The root `just check` runs all four workspaces
+  is the point of the split. It does need `cargo-nextest`, `npx` (Prettier) and
+  `just fixtures` run once. The root `just check` runs all four workspaces
   — the library's own gate, `lib/citygml-rs`'s, `benchmark/readbench`'s, the two harness
   suites (`plot-test` for `benchmark/plot`, `scripts-test` for
   `benchmark/scripts`) and `citylake-check` — plus the MCP server's gate.
 - `benchmark/readbench` path-depends on `../../lib/cityparquet-rs/crates/core`,
-  and through it on the same git `cjseq` the library pins; it declares no
+  and through it on the same `cjseq` release the library pins; it declares no
   `cjseq` of its own.
-- Its `fcb_core`/`cjseq2` pins are **exact** (`=0.7.6`, `=0.1.0`). They are a
+- Its `fcb_core` pin is **exact** (`=0.10.0`). It is a
   measured format's reader; a caret range would let a later release change what
   the published figures mean.
 - Recipes that reach both the library and the benchmark — `bench`,
@@ -109,10 +115,15 @@ just hooks                          # rustfmt + Prettier on staged files, one-of
 
 cd lib/cityparquet-rs && just check  # the Rust gate
 just plot-test                       # benchmark plotting suite   (needs uv)
-just scripts-test                    # benchmark shell suites     (needs jq)
+just scripts-test                    # benchmark script suites    (needs jq and uv)
 just mcp-check                       # the MCP server's gate      (needs pnpm)
-just citylake-check                  # CityLake's gate            (needs a local duckdb-cityjson build)
+just citylake-check                  # CityLake's gate            (needs the network)
 just check                           # all of the above, from the root
+
+# not part of `just check`:
+just py-test                         # the Python bindings        (needs uv)
+just usecase-energy-test             # the energy use case        (needs uv)
+just usecase-morphology-test         # the morphology use case    (needs uv)
 just docs-build                      # the specification site     (needs pnpm)
 ```
 
@@ -163,6 +174,10 @@ its API is moving; it is not vendored and not a submodule.
 
 ## Conventions
 
+- **No attribution lines.** Commit messages and pull request descriptions
+  carry no tool attribution: no `Co-Authored-By` trailer, no "Generated by"
+  or "Generated with" line, no session link. This holds for every agent and
+  for cloud sessions, whose settings do not carry the author's preference.
 - Each level keeps an `AGENTS.md` byte-identical to its `CLAUDE.md` — edit one,
   copy it to the other.
 - **British English** in prose.
@@ -172,9 +187,11 @@ its API is moving; it is not vendored and not a submodule.
   documentation; history belongs in git.
 - Benchmark caveats are part of the artefact. A change that makes a number look
   better by dropping one is a defect.
+- **Releases run from GitHub Actions**, which bump the versions: never edit a
+  published version by hand (`CONTRIBUTING.md`, "Releasing").
 - **Workflow actions are locked.** `.github/workflows/actions.lock` records the
   commit behind every action the workflows use, and the runner executes that
   commit. After adding a workflow or changing a `uses:` line, run `gh
-  actions-lock` (the `github/gh-actions-lock` extension) and commit the lockfile
+actions-lock` (the `github/gh-actions-lock` extension) and commit the lockfile
   with the workflow: a workflow whose entry is missing or stale does not start.
   Never edit the lockfile by hand.

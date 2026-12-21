@@ -162,7 +162,8 @@ The command finishes by printing a run summary:
 
 ```
 <N> buildings, <M> parts (<X> null-geometry parts skipped, <Y> buildings
-without usable geometry, <Z> open solids flagged)
+without usable geometry, <Z> open solids flagged, <V> buildings without a
+volume, <E> without an envelope)
 wrote <output>
 ```
 
@@ -170,6 +171,12 @@ wrote <output>
 requested LoD — they are silently dropped by the Building/BuildingPart
 inner join, so the summary is the only place they are visible. `<Z>` counts
 buildings flagged `is_closed = false`; this is never fatal, only reported.
+`ST_3DVolume` raises on a solid that is not closed, is not manifold or has
+self-intersecting faces, and `ST_3DSurfaceArea` raises on one with degenerate
+faces. A building with such a part keeps its row and has `NULL` in
+`volume_m3` or `envelope_m2`, and in `sv_ratio`, rather than a sum over its
+remaining parts. `<V>` and `<E>` count these buildings; `<V>` is larger than
+`<Z>` when a solid is closed but not manifold.
 
 ### `screen`
 
@@ -266,7 +273,7 @@ mismatches on this fixture (`roof_flat`'s 7 are the example above).
 
 ### Party walls
 
-In 3DBAG LoD2.2 each building is a closed solid, so a wall shared with a
+In 3DBAG LoD2.2 each building is modelled as a solid of its own, so a wall shared with a
 neighbour is counted as `WallSurface` in `a_wall_m2` like any other external
 wall — there is no geometric party-wall detection in v1. The output exposes
 3DBAG's own `buitenmuur`/`scheidingsmuur` split as reference columns (when
