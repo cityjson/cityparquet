@@ -15,10 +15,10 @@ def convert(
     row_group_size: int | None = None,
     datetime: str | None = None,
 ) -> None:
-    """Converts `inputs` (CityJSON or CityJSONSeq files, directories or globs)
-    into one package at `output`, as `cityparquet convert` does: several
-    inputs are merged first. `row_group_size` and `datetime` are its
-    `--row-group-size` and `--datetime`."""
+    """Converts `inputs` (CityJSON, CityJSONSeq or CityGML 2.0 and 3.0 files,
+    directories or globs) into one package at `output`, as `cityparquet
+    convert` does: several inputs are merged first. `row_group_size` and
+    `datetime` are its `--row-group-size` and `--datetime`."""
 
 def export(package: StrPath, output: StrPath) -> None:
     """Writes the package at `package` to `output`: CityJSONSeq for

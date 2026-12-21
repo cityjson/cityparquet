@@ -26,10 +26,10 @@ fn raise(e: cityparquet::CityParquetError) -> PyErr {
     CityParquetError::new_err(e.to_string())
 }
 
-/// Converts `inputs` (CityJSON or CityJSONSeq files, directories or globs)
-/// into one package at `output`, as `cityparquet convert` does: several
-/// inputs are merged first. `row_group_size` and `datetime` are its
-/// `--row-group-size` and `--datetime`.
+/// Converts `inputs` (CityJSON, CityJSONSeq or CityGML 2.0 and 3.0 files,
+/// directories or globs) into one package at `output`, as `cityparquet
+/// convert` does: several inputs are merged first. `row_group_size` and
+/// `datetime` are its `--row-group-size` and `--datetime`.
 #[pyfunction]
 #[pyo3(signature = (inputs, output, *, overwrite = false, row_group_size = None, datetime = None))]
 fn convert(
