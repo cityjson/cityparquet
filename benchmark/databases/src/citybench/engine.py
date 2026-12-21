@@ -149,6 +149,9 @@ class Engine:
     def stop_args(self, name: str) -> list[str]:
         return [self.binary, "stop", name]
 
+    def follow_logs_args(self, name: str) -> list[str]:
+        return [self.binary, "logs", "--follow", name]
+
     def exec_args(self, name: str, *command: str) -> list[str]:
         return [self.binary, "exec", name, *command]
 

@@ -14,6 +14,10 @@ from __future__ import annotations
 
 import csv
 import json
+import os
+import re
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 from citybench.config import Measurement
@@ -125,3 +129,64 @@ def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
         writer = csv.DictWriter(fh, fieldnames=list(COLUMNS))
         writer.writeheader()
         writer.writerows(rows)
+
+
+_VARIANT = re.compile(r"\b(bbox-\d+pct(?:-approx)?|id-miss|id-lookup)\b")
+_THREADS = re.compile(r"\bthreads=(\w+)")
+
+
+def _cell(row: dict[str, str]) -> tuple[str, str, str, str]:
+    """What a row measured: system, scenario, thread configuration, variant."""
+    threads = _THREADS.search(row["notes"])
+    variant = _VARIANT.search(row["notes"])
+    return (row["format"], row["scenario"], threads.group(1) if threads else "",
+            variant.group(1) if variant else "")
+
+
+def merge_retake(base: list[dict[str, str]], retake: list[dict[str, str]]) -> list[dict[str, str]]:
+    """``base`` with each cell of ``retake`` in place of its own, marked ``retake``.
+
+    A retake (``run --only``) measures chosen cells of a finished run again,
+    on a new import of the same data, because the first measurement failed
+    or ran on a busy node. The replaced rows carry ``retake`` in ``notes``,
+    so the CSV says which rows come from the second run.
+    """
+    cells = [_cell(row) for row in base]
+    merged = list(base)
+    for row in retake:
+        cell = _cell(row)
+        if cell not in cells:
+            raise ValueError(f"the run has no cell {' '.join(c for c in cell if c)}")
+        merged[cells.index(cell)] = {**row, "notes": f"{row['notes']} retake".strip()}
+    return merged
+
+
+class PartialResults:
+    """The rows of a run in progress, kept on disk in case it never finishes.
+
+    ``<dataset>.csv`` is written once, at the end. Until then every finished
+    query is appended to ``partial/<dataset>-<start>-<id>.csv``, and what was
+    measured before the first query (ingest times, sizes) is in the ``.json``
+    of the same name. ``discard`` removes both once the run's own files are
+    complete, so a file left in ``partial/`` is a run that stopped early. No
+    run overwrites another's, and the plotting code does not read them.
+    """
+
+    def __init__(self, results_dir: Path, dataset: str, context: dict) -> None:
+        start = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        stem = f"{dataset}-{start}-{uuid.uuid4().hex[:8]}"
+        directory = results_dir / "partial"
+        self.path = directory / f"{stem}.csv"
+        self.context_path = directory / f"{stem}.json"
+        write_csv(self.path, [])
+        self.context_path.write_text(json.dumps(context, indent=2, sort_keys=True) + "\n")
+
+    def append(self, rows: list[dict[str, str]]) -> None:
+        with self.path.open("a", newline="") as fh:
+            csv.DictWriter(fh, fieldnames=list(COLUMNS)).writerows(rows)
+            fh.flush()
+            os.fsync(fh.fileno())
+
+    def discard(self) -> None:
+        self.path.unlink(missing_ok=True)
+        self.context_path.unlink(missing_ok=True)

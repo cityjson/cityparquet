@@ -3,9 +3,10 @@ from dataclasses import replace
 import pytest
 
 from citybench.config import BBox, Dataset, Params
+from citybench import params as params_mod
 from citybench.systems import readbench
 from citybench.systems.readbench import ReadbenchSystem, build_child_args, parse_child_stdout
-from conftest import ge_attr_filter, make_params
+from conftest import ge_attr_filter, make_params, spaced_attr_filter
 
 PARAMS = make_params()
 
@@ -51,6 +52,24 @@ def test_attr_filter_passes_the_derived_attribute_not_a_structural_column():
     # can never index it — the defect that made every FCB `attr-filter` row
     # a full walk (review §0).
     assert "object_type" not in args
+
+
+def test_attr_filter_passes_a_value_with_a_space_as_one_argument():
+    """3DBAG's `multiple horizontal` must reach the child as ONE argv
+    element: split in two, `horizontal` would be an unexpected positional
+    argument, or worse, the child would filter on `multiple` alone."""
+    args = build_child_args(
+        "attr-filter", replace(PARAMS, attr_filter=spaced_attr_filter()), "/pkg"
+    )
+    assert args[args.index("--attr-eq") + 1] == "multiple horizontal"
+    assert args[-4:] == ["--attr-column", "b3_dak_type",
+                         "--attr-eq", "multiple horizontal"]
+
+
+def test_a_value_with_a_space_survives_the_sidecar_and_the_notes_tag():
+    spaced = replace(PARAMS, attr_filter=spaced_attr_filter())
+    assert params_mod.from_json(params_mod.to_json(spaced)) == spaced
+    assert spaced.attr_filter.notes_tag() == "attr=b3_dak_type=multiple horizontal"
 
 
 def test_attr_filter_passes_the_numeric_lower_bound_form():

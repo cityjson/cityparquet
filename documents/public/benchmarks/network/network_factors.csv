@@ -1,0 +1,381 @@
+dataset,network_profile,target,bandwidth_mbps,latency_ms,format,query,derived,statistic,repeat,time_s,bytes_read,http_requests,model_time_s,time_factor_vs_citygml,bytes_factor_vs_citygml,requests_factor_vs_citygml,note
+3dbag_n1000000,typical,simulated,100.0,20.0,citygml,full-read,,median,3,1056.845795,10799751428,1,864.000114,1.0,1.0,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,citygml,id-10pct,,median,3,622.04066,7770128384,1,621.630271,1.0,1.0,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,citygml,id-50pct,,median,3,160.378235,2002976768,1,160.258141,1.0,1.0,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,citygml,id-90pct,,median,3,756.78562,9453420544,1,756.293644,1.0,1.0,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,citygml,id-miss,,median,3,864.582274,10799751428,1,864.000114,1.0,1.0,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjson,full-read,,median,3,258.351094,2725471271,1,218.057702,4.0907,3.9625,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjson,id-10pct,,median,3,256.052019,2725471271,1,218.057702,2.4294,2.8509,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjson,id-50pct,,median,3,256.213989,2725471271,1,218.057702,0.626,0.7349,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjson,id-90pct,,median,3,256.538979,2725471271,1,218.057702,2.95,3.4685,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjson,id-miss,,median,3,256.16887,2725471271,1,218.057702,3.375,3.9625,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjsonseq,full-read,,median,3,216.473447,2374117501,1,189.9494,4.8821,4.549,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjsonseq,id-10pct,,median,3,18.963018,236421120,1,18.93369,32.8028,32.8656,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjsonseq,id-50pct,,median,3,93.922079,1172799488,1,93.843959,1.7076,1.7079,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjsonseq,id-90pct,,median,3,170.394063,2128035840,1,170.262867,4.4414,4.4423,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjsonseq,id-miss,,median,3,190.105707,2374117501,1,189.9494,4.5479,4.549,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,flatcitybuf,full-read,,median,3,154.793318,1506318080,1438,149.265446,6.8275,7.1696,0.0007,
+3dbag_n1000000,typical,simulated,100.0,20.0,flatcitybuf,count,,median,3,0.037027,12944,1,0.021036,,834344.208,1.0,
+3dbag_n1000000,typical,simulated,100.0,20.0,flatcitybuf,bbox-1pct,,median,3,2.158794,18399392,29,2.051951,,586.9624,0.0345,
+3dbag_n1000000,typical,simulated,100.0,20.0,flatcitybuf,bbox-5pct,,median,3,8.603024,80224784,92,8.257983,,134.6186,0.0109,
+3dbag_n1000000,typical,simulated,100.0,20.0,flatcitybuf,bbox-25pct,,median,3,39.568644,377601848,386,37.928148,,28.6009,0.0026,
+3dbag_n1000000,typical,simulated,100.0,20.0,flatcitybuf,attr-filter,,median,3,155.118332,1508457504,1443,149.5366,,7.1595,0.0007,
+3dbag_n1000000,typical,simulated,100.0,20.0,flatcitybuf,attr-stats,,median,3,154.738258,1506318080,1438,149.265446,,7.1696,0.0007,
+3dbag_n1000000,typical,simulated,100.0,20.0,flatcitybuf,id-10pct,,median,3,14.166656,138437920,134,13.755034,43.9088,56.1272,0.0075,
+3dbag_n1000000,typical,simulated,100.0,20.0,flatcitybuf,id-50pct,,median,3,135.394437,1329620256,1270,131.76962,1.1845,1.5064,0.0008,
+3dbag_n1000000,typical,simulated,100.0,20.0,flatcitybuf,id-90pct,,median,3,97.685432,959472928,917,95.097834,7.7472,9.8527,0.0011,
+3dbag_n1000000,typical,simulated,100.0,20.0,flatcitybuf,id-miss,,median,3,153.349644,1506331024,1439,149.286482,5.638,7.1696,0.0007,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityparquet,full-read,,median,3,65.27524,596849522,19,48.127962,16.1906,18.0946,0.0526,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityparquet,count,,median,3,0.106486,284415,3,0.082753,,37971.8068,0.3333,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityparquet,bbox-1pct,,median,3,5.444198,61944681,9,5.135574,,174.3451,0.1111,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityparquet,bbox-5pct,,median,3,5.783477,61944681,9,5.135574,,174.3451,0.1111,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityparquet,bbox-25pct,,median,3,21.256676,229715457,28,18.937237,,47.0136,0.0357,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityparquet,attr-filter,,median,3,1.17351,2271408,35,0.881713,,4754.6506,0.0286,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityparquet,attr-stats,,median,3,0.468225,368342,19,0.409467,,29319.9022,0.0526,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityparquet,id-10pct,,median,3,3.406612,39361622,6,3.26893,182.598,197.4037,0.1667,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityparquet,id-50pct,,median,3,3.660202,42611488,6,3.528919,43.8168,47.0056,0.1667,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityparquet,id-90pct,,median,3,3.857309,45015221,6,3.721218,196.1952,210.005,0.1667,
+3dbag_n1000000,typical,simulated,100.0,20.0,cityparquet,id-miss,,median,3,0.446888,4250125,4,0.42001,1934.6733,2541.0432,0.25,
+3dbag_n1000000,typical,simulated,100.0,20.0,citygml,count,full-read,median,,,10799751428,1,864.000114,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,citygml,bbox-1pct,full-read,median,,,10799751428,1,864.000114,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,citygml,bbox-5pct,full-read,median,,,10799751428,1,864.000114,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,citygml,bbox-25pct,full-read,median,,,10799751428,1,864.000114,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,citygml,attr-filter,full-read,median,,,10799751428,1,864.000114,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,citygml,attr-stats,full-read,median,,,10799751428,1,864.000114,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjson,count,full-read,median,,,2725471271,1,218.057702,,3.9625,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjson,bbox-1pct,full-read,median,,,2725471271,1,218.057702,,3.9625,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjson,bbox-5pct,full-read,median,,,2725471271,1,218.057702,,3.9625,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjson,bbox-25pct,full-read,median,,,2725471271,1,218.057702,,3.9625,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjson,attr-filter,full-read,median,,,2725471271,1,218.057702,,3.9625,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjson,attr-stats,full-read,median,,,2725471271,1,218.057702,,3.9625,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjsonseq,count,full-read,median,,,2374117501,1,189.9494,,4.549,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjsonseq,bbox-1pct,full-read,median,,,2374117501,1,189.9494,,4.549,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjsonseq,bbox-5pct,full-read,median,,,2374117501,1,189.9494,,4.549,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjsonseq,bbox-25pct,full-read,median,,,2374117501,1,189.9494,,4.549,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjsonseq,attr-filter,full-read,median,,,2374117501,1,189.9494,,4.549,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+3dbag_n1000000,typical,simulated,100.0,20.0,cityjsonseq,attr-stats,full-read,median,,,2374117501,1,189.9494,,4.549,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,citygml,full-read,,median,3,192.170265,2032703164,1,162.636253,1.0,1.0,1.0,
+helsinki,typical,simulated,100.0,20.0,citygml,id-10pct,,median,3,17.437794,217366528,1,17.409322,1.0,1.0,1.0,
+helsinki,typical,simulated,100.0,20.0,citygml,id-50pct,,median,3,84.883335,1059946496,1,84.81572,1.0,1.0,1.0,
+helsinki,typical,simulated,100.0,20.0,citygml,id-90pct,,median,3,144.265404,1801519104,1,144.141528,1.0,1.0,1.0,
+helsinki,typical,simulated,100.0,20.0,citygml,id-miss,,median,3,162.761705,2032703164,1,162.636253,1.0,1.0,1.0,
+helsinki,typical,simulated,100.0,20.0,cityjson,full-read,,median,3,57.391847,599944942,1,48.015595,3.3484,3.3881,1.0,
+helsinki,typical,simulated,100.0,20.0,cityjson,id-10pct,,median,3,57.062917,599944942,1,48.015595,0.3056,0.3623,1.0,
+helsinki,typical,simulated,100.0,20.0,cityjson,id-50pct,,median,3,57.14188,599944942,1,48.015595,1.4855,1.7667,1.0,
+helsinki,typical,simulated,100.0,20.0,cityjson,id-90pct,,median,3,57.093079,599944942,1,48.015595,2.5268,3.0028,1.0,
+helsinki,typical,simulated,100.0,20.0,cityjson,id-miss,,median,3,57.167175,599944942,1,48.015595,2.8471,3.3881,1.0,
+helsinki,typical,simulated,100.0,20.0,cityjsonseq,full-read,,median,3,42.141673,432470424,1,34.617634,4.5601,4.7002,1.0,
+helsinki,typical,simulated,100.0,20.0,cityjsonseq,id-10pct,,median,3,3.713188,45957120,1,3.69657,4.6962,4.7298,1.0,
+helsinki,typical,simulated,100.0,20.0,cityjsonseq,id-50pct,,median,3,17.995074,224362496,1,17.969,4.717,4.7243,1.0,
+helsinki,typical,simulated,100.0,20.0,cityjsonseq,id-90pct,,median,3,30.771225,383926272,1,30.734102,4.6883,4.6924,1.0,
+helsinki,typical,simulated,100.0,20.0,cityjsonseq,id-miss,,median,3,34.657738,432470424,1,34.617634,4.6963,4.7002,1.0,
+helsinki,typical,simulated,100.0,20.0,flatcitybuf,full-read,,median,3,39.739213,389616008,373,38.629281,4.8358,5.2172,0.0027,
+helsinki,typical,simulated,100.0,20.0,flatcitybuf,count,,median,3,0.034788,12944,1,0.021036,,157038.2543,1.0,
+helsinki,typical,simulated,100.0,20.0,flatcitybuf,bbox-1pct,,median,3,0.726595,5797576,11,0.683806,,350.6126,0.0909,
+helsinki,typical,simulated,100.0,20.0,flatcitybuf,bbox-5pct,,median,3,2.417953,21842416,29,2.327393,,93.0622,0.0345,
+helsinki,typical,simulated,100.0,20.0,flatcitybuf,bbox-25pct,,median,3,10.490649,99328800,112,10.186304,,20.4644,0.0089,
+helsinki,typical,simulated,100.0,20.0,flatcitybuf,attr-filter,,median,3,39.724271,390706856,377,38.796548,,5.2026,0.0027,
+helsinki,typical,simulated,100.0,20.0,flatcitybuf,attr-stats,,median,3,39.499623,389616008,373,38.629281,,5.2172,0.0027,
+helsinki,typical,simulated,100.0,20.0,flatcitybuf,id-10pct,,median,3,0.443187,3555840,6,0.404467,39.3464,61.1294,0.1667,
+helsinki,typical,simulated,100.0,20.0,flatcitybuf,id-50pct,,median,3,0.453284,3666144,6,0.413292,187.263,289.1175,0.1667,
+helsinki,typical,simulated,100.0,20.0,flatcitybuf,id-90pct,,median,3,0.453015,3666144,6,0.413292,318.4561,491.3934,0.1667,
+helsinki,typical,simulated,100.0,20.0,flatcitybuf,id-miss,,median,3,39.809221,392233576,378,38.938686,4.0885,5.1824,0.0026,
+helsinki,typical,simulated,100.0,20.0,cityparquet,full-read,,median,3,12.545703,106566994,5,8.62536,15.3176,19.0744,0.2,
+helsinki,typical,simulated,100.0,20.0,cityparquet,count,,median,3,0.081968,37860,3,0.063029,,53689.9938,0.3333,
+helsinki,typical,simulated,100.0,20.0,cityparquet,bbox-1pct,,median,3,4.526351,53068267,6,4.365461,,38.3036,0.1667,
+helsinki,typical,simulated,100.0,20.0,cityparquet,bbox-5pct,,median,3,4.615928,53068267,6,4.365461,,38.3036,0.1667,
+helsinki,typical,simulated,100.0,20.0,cityparquet,bbox-25pct,,median,3,4.917846,53461609,7,4.416929,,38.0217,0.1429,
+helsinki,typical,simulated,100.0,20.0,cityparquet,attr-filter,,median,3,0.319426,1566740,7,0.265339,,1297.4094,0.1429,
+helsinki,typical,simulated,100.0,20.0,cityparquet,attr-stats,,median,3,0.13648,159485,5,0.112759,,12745.4191,0.2,
+helsinki,typical,simulated,100.0,20.0,cityparquet,id-10pct,,median,3,7.717583,93132701,6,7.570616,2.2595,2.3339,0.1667,
+helsinki,typical,simulated,100.0,20.0,cityparquet,id-50pct,,median,3,7.743652,93132701,6,7.570616,10.9617,11.381,0.1667,
+helsinki,typical,simulated,100.0,20.0,cityparquet,id-90pct,,median,3,7.742218,93132701,6,7.570616,18.6336,19.3436,0.1667,
+helsinki,typical,simulated,100.0,20.0,cityparquet,id-miss,,median,3,0.14655,545866,4,0.123669,1110.6223,3723.8135,0.25,
+helsinki,typical,simulated,100.0,20.0,citygml,count,full-read,median,,,2032703164,1,162.636253,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,citygml,bbox-1pct,full-read,median,,,2032703164,1,162.636253,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,citygml,bbox-5pct,full-read,median,,,2032703164,1,162.636253,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,citygml,bbox-25pct,full-read,median,,,2032703164,1,162.636253,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,citygml,attr-filter,full-read,median,,,2032703164,1,162.636253,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,citygml,attr-stats,full-read,median,,,2032703164,1,162.636253,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,cityjson,count,full-read,median,,,599944942,1,48.015595,,3.3881,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,cityjson,bbox-1pct,full-read,median,,,599944942,1,48.015595,,3.3881,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,cityjson,bbox-5pct,full-read,median,,,599944942,1,48.015595,,3.3881,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,cityjson,bbox-25pct,full-read,median,,,599944942,1,48.015595,,3.3881,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,cityjson,attr-filter,full-read,median,,,599944942,1,48.015595,,3.3881,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,cityjson,attr-stats,full-read,median,,,599944942,1,48.015595,,3.3881,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,cityjsonseq,count,full-read,median,,,432470424,1,34.617634,,4.7002,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,cityjsonseq,bbox-1pct,full-read,median,,,432470424,1,34.617634,,4.7002,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,cityjsonseq,bbox-5pct,full-read,median,,,432470424,1,34.617634,,4.7002,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,cityjsonseq,bbox-25pct,full-read,median,,,432470424,1,34.617634,,4.7002,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,cityjsonseq,attr-filter,full-read,median,,,432470424,1,34.617634,,4.7002,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+helsinki,typical,simulated,100.0,20.0,cityjsonseq,attr-stats,full-read,median,,,432470424,1,34.617634,,4.7002,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,citygml,full-read,,median,3,303.08297,3258190086,1,260.675207,1.0,1.0,1.0,
+montreal,typical,simulated,100.0,20.0,citygml,id-10pct,,median,3,21.80847,271843328,1,21.767466,1.0,1.0,1.0,
+montreal,typical,simulated,100.0,20.0,citygml,id-50pct,,median,3,113.944122,1422540800,1,113.823264,1.0,1.0,1.0,
+montreal,typical,simulated,100.0,20.0,citygml,id-90pct,,median,3,224.848794,2807611392,1,224.628911,1.0,1.0,1.0,
+montreal,typical,simulated,100.0,20.0,citygml,id-miss,,median,3,260.957987,3258190086,1,260.675207,1.0,1.0,1.0,
+montreal,typical,simulated,100.0,20.0,cityjson,full-read,,median,3,47.760698,498371022,1,39.889682,6.3459,6.5377,1.0,
+montreal,typical,simulated,100.0,20.0,cityjson,id-10pct,,median,3,47.444168,498371022,1,39.889682,0.4597,0.5455,1.0,
+montreal,typical,simulated,100.0,20.0,cityjson,id-50pct,,median,3,47.508067,498371022,1,39.889682,2.3984,2.8544,1.0,
+montreal,typical,simulated,100.0,20.0,cityjson,id-90pct,,median,3,47.465076,498371022,1,39.889682,4.7371,5.6336,1.0,
+montreal,typical,simulated,100.0,20.0,cityjson,id-miss,,median,3,47.672771,498371022,1,39.889682,5.4739,6.5377,1.0,
+montreal,typical,simulated,100.0,20.0,cityjsonseq,full-read,,median,3,38.753163,372320945,1,29.805676,7.8209,8.751,1.0,
+montreal,typical,simulated,100.0,20.0,cityjsonseq,id-10pct,,median,3,2.55974,31506432,1,2.540515,8.5198,8.6282,1.0,
+montreal,typical,simulated,100.0,20.0,cityjsonseq,id-50pct,,median,3,13.196247,164364288,1,13.169143,8.6346,8.6548,1.0,
+montreal,typical,simulated,100.0,20.0,cityjsonseq,id-90pct,,median,3,25.845119,322355200,1,25.808416,8.6999,8.7097,1.0,
+montreal,typical,simulated,100.0,20.0,cityjsonseq,id-miss,,median,3,29.849207,372320945,1,29.805676,8.7425,8.751,1.0,
+montreal,typical,simulated,100.0,20.0,flatcitybuf,full-read,,median,3,36.869316,363989152,349,36.099132,8.2205,8.9513,0.0029,
+montreal,typical,simulated,100.0,20.0,flatcitybuf,count,,median,3,0.035327,12944,1,0.021036,,251714.3144,1.0,
+montreal,typical,simulated,100.0,20.0,flatcitybuf,bbox-1pct,,median,3,1.081474,8056864,19,1.024549,,404.3993,0.0526,
+montreal,typical,simulated,100.0,20.0,flatcitybuf,bbox-5pct,,median,3,2.764296,24948616,34,2.675889,,130.596,0.0294,
+montreal,typical,simulated,100.0,20.0,flatcitybuf,bbox-25pct,,median,3,10.485849,100884480,107,10.210758,,32.2962,0.0093,
+montreal,typical,simulated,100.0,20.0,flatcitybuf,attr-filter,,median,3,814.630718,8130367176,7775,805.929374,,0.4007,0.0001,
+montreal,typical,simulated,100.0,20.0,flatcitybuf,attr-stats,,median,3,36.711811,363989152,349,36.099132,,8.9513,0.0029,
+montreal,typical,simulated,100.0,20.0,flatcitybuf,id-10pct,,median,3,35.669404,353500264,339,35.060021,0.6114,0.769,0.0029,
+montreal,typical,simulated,100.0,20.0,flatcitybuf,id-50pct,,median,3,22.052405,218233960,210,21.658717,5.167,6.5184,0.0048,
+montreal,typical,simulated,100.0,20.0,flatcitybuf,id-90pct,,median,3,4.299796,41968928,42,4.197514,52.2929,66.8974,0.0238,
+montreal,typical,simulated,100.0,20.0,flatcitybuf,id-miss,,median,3,36.746552,364002096,350,36.120168,7.1016,8.951,0.0029,
+montreal,typical,simulated,100.0,20.0,cityparquet,full-read,,median,3,15.538347,158539165,4,12.763133,19.5055,20.5513,0.25,
+montreal,typical,simulated,100.0,20.0,cityparquet,count,,median,3,0.082718,26698,3,0.062136,,122038.7327,0.3333,
+montreal,typical,simulated,100.0,20.0,cityparquet,bbox-1pct,,median,3,6.11574,69887819,6,5.711026,,46.6203,0.1667,
+montreal,typical,simulated,100.0,20.0,cityparquet,bbox-5pct,,median,3,6.252442,69887819,6,5.711026,,46.6203,0.1667,
+montreal,typical,simulated,100.0,20.0,cityparquet,bbox-25pct,,median,3,6.749307,69887819,6,5.711026,,46.6203,0.1667,
+montreal,typical,simulated,100.0,20.0,cityparquet,attr-filter,,median,3,0.145714,202266,5,0.116181,,16108.4418,0.2,
+montreal,typical,simulated,100.0,20.0,cityparquet,attr-stats,,median,3,0.112747,118446,4,0.089476,,27507.8102,0.25,
+montreal,typical,simulated,100.0,20.0,cityparquet,id-10pct,,median,3,13.010087,158604718,6,12.808377,1.6763,1.714,0.1667,
+montreal,typical,simulated,100.0,20.0,cityparquet,id-50pct,,median,3,13.220706,158604718,6,12.808377,8.6186,8.9691,0.1667,
+montreal,typical,simulated,100.0,20.0,cityparquet,id-90pct,,median,3,13.538176,158604718,6,12.808377,16.6085,17.7019,0.1667,
+montreal,typical,simulated,100.0,20.0,cityparquet,id-miss,,median,3,0.109925,92251,4,0.08738,2373.9639,35318.7509,0.25,
+montreal,typical,simulated,100.0,20.0,citygml,count,full-read,median,,,3258190086,1,260.675207,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,citygml,bbox-1pct,full-read,median,,,3258190086,1,260.675207,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,citygml,bbox-5pct,full-read,median,,,3258190086,1,260.675207,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,citygml,bbox-25pct,full-read,median,,,3258190086,1,260.675207,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,citygml,attr-filter,full-read,median,,,3258190086,1,260.675207,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,citygml,attr-stats,full-read,median,,,3258190086,1,260.675207,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,cityjson,count,full-read,median,,,498371022,1,39.889682,,6.5377,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,cityjson,bbox-1pct,full-read,median,,,498371022,1,39.889682,,6.5377,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,cityjson,bbox-5pct,full-read,median,,,498371022,1,39.889682,,6.5377,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,cityjson,bbox-25pct,full-read,median,,,498371022,1,39.889682,,6.5377,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,cityjson,attr-filter,full-read,median,,,498371022,1,39.889682,,6.5377,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,cityjson,attr-stats,full-read,median,,,498371022,1,39.889682,,6.5377,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,cityjsonseq,count,full-read,median,,,372320945,1,29.805676,,8.751,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,cityjsonseq,bbox-1pct,full-read,median,,,372320945,1,29.805676,,8.751,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,cityjsonseq,bbox-5pct,full-read,median,,,372320945,1,29.805676,,8.751,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,cityjsonseq,bbox-25pct,full-read,median,,,372320945,1,29.805676,,8.751,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,cityjsonseq,attr-filter,full-read,median,,,372320945,1,29.805676,,8.751,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+montreal,typical,simulated,100.0,20.0,cityjsonseq,attr-stats,full-read,median,,,372320945,1,29.805676,,8.751,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,citygml,full-read,,median,3,55.574001,568258538,1,45.480683,1.0,1.0,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,citygml,id-10pct,,median,3,4.644361,57507840,1,4.620627,1.0,1.0,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,citygml,id-50pct,,median,3,22.883297,285278208,1,22.842257,1.0,1.0,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,citygml,id-90pct,,median,3,40.887585,510214144,1,40.837132,1.0,1.0,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,citygml,id-miss,,median,3,45.534815,568258538,1,45.480683,1.0,1.0,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjson,full-read,,median,3,11.304953,110083137,1,8.826651,4.9159,5.1621,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjson,id-10pct,,median,3,11.484616,110083137,1,8.826651,0.4044,0.5224,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjson,id-50pct,,median,3,11.530903,110083137,1,8.826651,1.9845,2.5915,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjson,id-90pct,,median,3,11.483946,110083137,1,8.826651,3.5604,4.6348,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjson,id-miss,,median,3,11.536332,110083137,1,8.826651,3.9471,5.1621,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjsonseq,full-read,,median,3,10.885065,100087976,1,8.027038,5.1055,5.6776,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjsonseq,id-10pct,,median,3,0.846994,10125312,1,0.830025,5.4833,5.6796,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjsonseq,id-50pct,,median,3,4.058768,50233344,1,4.038668,5.638,5.6791,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjsonseq,id-90pct,,median,3,7.230032,89866240,1,7.209299,5.6552,5.6775,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjsonseq,id-miss,,median,3,8.052925,100087976,1,8.027038,5.6544,5.6776,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,flatcitybuf,full-read,,median,3,8.287363,79910348,78,7.952828,6.7059,7.1112,0.0128,
+nyc_da13_buildings,typical,simulated,100.0,20.0,flatcitybuf,count,,median,3,0.037397,12944,1,0.021036,,43901.3086,1.0,
+nyc_da13_buildings,typical,simulated,100.0,20.0,flatcitybuf,bbox-1pct,,median,3,0.255405,1361016,6,0.228881,,417.5252,0.1667,
+nyc_da13_buildings,typical,simulated,100.0,20.0,flatcitybuf,bbox-5pct,,median,3,0.650251,4329024,13,0.606322,,131.2671,0.0769,
+nyc_da13_buildings,typical,simulated,100.0,20.0,flatcitybuf,bbox-25pct,,median,3,2.082314,18534060,25,1.982725,,30.6602,0.04,
+nyc_da13_buildings,typical,simulated,100.0,20.0,flatcitybuf,attr-filter,,median,3,17.345364,170930932,173,17.134475,,3.3245,0.0058,
+nyc_da13_buildings,typical,simulated,100.0,20.0,flatcitybuf,id-10pct,,median,3,1.787621,16803104,18,1.704248,2.5981,3.4225,0.0556,
+nyc_da13_buildings,typical,simulated,100.0,20.0,flatcitybuf,id-50pct,,median,3,1.685265,15754528,17,1.600362,13.5785,18.1077,0.0588,
+nyc_da13_buildings,typical,simulated,100.0,20.0,flatcitybuf,id-90pct,,median,3,6.065786,58746144,58,5.859692,6.7407,8.6851,0.0172,
+nyc_da13_buildings,typical,simulated,100.0,20.0,flatcitybuf,id-miss,,median,3,8.237652,79923292,79,7.973863,5.5276,7.11,0.0127,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityparquet,full-read,,median,3,3.08244,17077812,4,1.446225,18.0292,33.2747,0.25,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityparquet,count,,median,3,0.079699,14226,3,0.061138,,39945.068,0.3333,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityparquet,bbox-1pct,,median,3,1.410017,15320983,6,1.345679,,37.0902,0.1667,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityparquet,bbox-5pct,,median,3,1.497512,15320983,6,1.345679,,37.0902,0.1667,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityparquet,bbox-25pct,,median,3,1.580334,15320983,6,1.345679,,37.0902,0.1667,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityparquet,attr-filter,,median,3,0.207282,718769,6,0.177502,,790.5997,0.1667,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityparquet,id-10pct,,median,3,1.573205,17110597,6,1.488848,2.9522,3.3609,0.1667,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityparquet,id-50pct,,median,3,1.575266,17110597,6,1.488848,14.5266,16.6726,0.1667,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityparquet,id-90pct,,median,3,1.573115,17110597,6,1.488848,25.9915,29.8186,0.1667,
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityparquet,id-miss,,median,3,0.179176,611486,5,0.148919,254.1346,929.3075,0.2,
+nyc_da13_buildings,typical,simulated,100.0,20.0,citygml,count,full-read,median,,,568258538,1,45.480683,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,citygml,bbox-1pct,full-read,median,,,568258538,1,45.480683,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,citygml,bbox-5pct,full-read,median,,,568258538,1,45.480683,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,citygml,bbox-25pct,full-read,median,,,568258538,1,45.480683,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,citygml,attr-filter,full-read,median,,,568258538,1,45.480683,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjson,count,full-read,median,,,110083137,1,8.826651,,5.1621,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjson,bbox-1pct,full-read,median,,,110083137,1,8.826651,,5.1621,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjson,bbox-5pct,full-read,median,,,110083137,1,8.826651,,5.1621,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjson,bbox-25pct,full-read,median,,,110083137,1,8.826651,,5.1621,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjson,attr-filter,full-read,median,,,110083137,1,8.826651,,5.1621,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjsonseq,count,full-read,median,,,100087976,1,8.027038,,5.6776,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjsonseq,bbox-1pct,full-read,median,,,100087976,1,8.027038,,5.6776,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjsonseq,bbox-5pct,full-read,median,,,100087976,1,8.027038,,5.6776,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjsonseq,bbox-25pct,full-read,median,,,100087976,1,8.027038,,5.6776,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+nyc_da13_buildings,typical,simulated,100.0,20.0,cityjsonseq,attr-filter,full-read,median,,,100087976,1,8.027038,,5.6776,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,citygml,full-read,,median,3,138.596725,1484995928,1,118.819674,1.0,1.0,1.0,
+tokyo,typical,simulated,100.0,20.0,citygml,id-10pct,,median,3,12.071775,150323200,1,12.045856,1.0,1.0,1.0,
+tokyo,typical,simulated,100.0,20.0,citygml,id-50pct,,median,3,75.026324,936624128,1,74.94993,1.0,1.0,1.0,
+tokyo,typical,simulated,100.0,20.0,citygml,id-90pct,,median,3,112.748506,1407664128,1,112.63313,1.0,1.0,1.0,
+tokyo,typical,simulated,100.0,20.0,citygml,id-miss,,median,3,118.922475,1484995928,1,118.819674,1.0,1.0,1.0,
+tokyo,typical,simulated,100.0,20.0,cityjson,full-read,,median,3,30.722069,315968009,1,25.297441,4.5113,4.6998,1.0,
+tokyo,typical,simulated,100.0,20.0,cityjson,id-10pct,,median,3,30.401859,315968009,1,25.297441,0.3971,0.4758,1.0,
+tokyo,typical,simulated,100.0,20.0,cityjson,id-50pct,,median,3,30.398132,315968009,1,25.297441,2.4681,2.9643,1.0,
+tokyo,typical,simulated,100.0,20.0,cityjson,id-90pct,,median,3,30.333211,315968009,1,25.297441,3.717,4.4551,1.0,
+tokyo,typical,simulated,100.0,20.0,cityjson,id-miss,,median,3,30.359542,315968009,1,25.297441,3.9171,4.6998,1.0,
+tokyo,typical,simulated,100.0,20.0,cityjsonseq,full-read,,median,3,30.015482,303886615,1,24.330929,4.6175,4.8867,1.0,
+tokyo,typical,simulated,100.0,20.0,cityjsonseq,id-10pct,,median,3,2.445097,30081024,1,2.426482,4.9371,4.9973,1.0,
+tokyo,typical,simulated,100.0,20.0,cityjsonseq,id-50pct,,median,3,14.531209,181043200,1,14.503456,5.1631,5.1735,1.0,
+tokyo,typical,simulated,100.0,20.0,cityjsonseq,id-90pct,,median,3,22.970945,286490624,1,22.93925,4.9083,4.9135,1.0,
+tokyo,typical,simulated,100.0,20.0,cityjsonseq,id-miss,,median,3,24.364134,303886615,1,24.330929,4.881,4.8867,1.0,
+tokyo,typical,simulated,100.0,20.0,flatcitybuf,full-read,,median,3,26.567364,260278872,250,25.82231,5.2168,5.7054,0.004,
+tokyo,typical,simulated,100.0,20.0,flatcitybuf,count,,median,3,0.036942,12944,1,0.021036,,114724.6545,1.0,
+tokyo,typical,simulated,100.0,20.0,flatcitybuf,bbox-1pct,,median,3,0.550088,3923248,10,0.51386,,378.5119,0.1,
+tokyo,typical,simulated,100.0,20.0,flatcitybuf,bbox-5pct,,median,3,2.021263,18031280,25,1.942502,,82.3567,0.04,
+tokyo,typical,simulated,100.0,20.0,flatcitybuf,bbox-25pct,,median,3,9.466956,90439576,97,9.175166,,16.4198,0.0103,
+tokyo,typical,simulated,100.0,20.0,flatcitybuf,attr-filter,,median,3,26.660656,261369720,254,25.989578,,5.6816,0.0039,
+tokyo,typical,simulated,100.0,20.0,flatcitybuf,attr-stats,,median,3,26.440368,260278872,250,25.82231,,5.7054,0.004,
+tokyo,typical,simulated,100.0,20.0,flatcitybuf,id-10pct,,median,3,25.571782,251684128,242,24.97473,0.4721,0.5973,0.0041,
+tokyo,typical,simulated,100.0,20.0,flatcitybuf,id-50pct,,median,3,9.673571,94397728,92,9.391818,7.7558,9.9221,0.0109,
+tokyo,typical,simulated,100.0,20.0,flatcitybuf,id-90pct,,median,3,5.523849,53503264,53,5.340261,20.4112,26.3099,0.0189,
+tokyo,typical,simulated,100.0,20.0,flatcitybuf,id-miss,,median,3,26.461865,260291816,251,25.843345,4.4941,5.7051,0.004,
+tokyo,typical,simulated,100.0,20.0,cityparquet,full-read,,median,3,8.667602,79514595,4,6.441168,15.9902,18.6758,0.25,
+tokyo,typical,simulated,100.0,20.0,cityparquet,count,,median,3,0.083136,39550,3,0.063164,,37547.3054,0.3333,
+tokyo,typical,simulated,100.0,20.0,cityparquet,bbox-1pct,,median,3,3.640321,41528715,7,3.462297,,35.7583,0.1429,
+tokyo,typical,simulated,100.0,20.0,cityparquet,bbox-5pct,,median,3,3.71256,41528715,7,3.462297,,35.7583,0.1429,
+tokyo,typical,simulated,100.0,20.0,cityparquet,bbox-25pct,,median,3,4.022848,41528715,7,3.462297,,35.7583,0.1429,
+tokyo,typical,simulated,100.0,20.0,cityparquet,attr-filter,,median,3,0.213641,863329,5,0.169066,,1720.0811,0.2,
+tokyo,typical,simulated,100.0,20.0,cityparquet,attr-stats,,median,3,0.109506,92328,4,0.087386,,16083.9174,0.25,
+tokyo,typical,simulated,100.0,20.0,cityparquet,id-10pct,,median,3,6.678508,79580148,6,6.486412,1.8076,1.889,0.1667,
+tokyo,typical,simulated,100.0,20.0,cityparquet,id-50pct,,median,3,6.80972,79580148,6,6.486412,11.0175,11.7696,0.1667,
+tokyo,typical,simulated,100.0,20.0,cityparquet,id-90pct,,median,3,6.7648,79580148,6,6.486412,16.6669,17.6886,0.1667,
+tokyo,typical,simulated,100.0,20.0,cityparquet,id-miss,,median,3,0.110983,105103,4,0.088408,1071.5378,14128.9585,0.25,
+tokyo,typical,simulated,100.0,20.0,citygml,count,full-read,median,,,1484995928,1,118.819674,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,citygml,bbox-1pct,full-read,median,,,1484995928,1,118.819674,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,citygml,bbox-5pct,full-read,median,,,1484995928,1,118.819674,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,citygml,bbox-25pct,full-read,median,,,1484995928,1,118.819674,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,citygml,attr-filter,full-read,median,,,1484995928,1,118.819674,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,citygml,attr-stats,full-read,median,,,1484995928,1,118.819674,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,cityjson,count,full-read,median,,,315968009,1,25.297441,,4.6998,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,cityjson,bbox-1pct,full-read,median,,,315968009,1,25.297441,,4.6998,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,cityjson,bbox-5pct,full-read,median,,,315968009,1,25.297441,,4.6998,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,cityjson,bbox-25pct,full-read,median,,,315968009,1,25.297441,,4.6998,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,cityjson,attr-filter,full-read,median,,,315968009,1,25.297441,,4.6998,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,cityjson,attr-stats,full-read,median,,,315968009,1,25.297441,,4.6998,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,cityjsonseq,count,full-read,median,,,303886615,1,24.330929,,4.8867,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,cityjsonseq,bbox-1pct,full-read,median,,,303886615,1,24.330929,,4.8867,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,cityjsonseq,bbox-5pct,full-read,median,,,303886615,1,24.330929,,4.8867,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,cityjsonseq,bbox-25pct,full-read,median,,,303886615,1,24.330929,,4.8867,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,cityjsonseq,attr-filter,full-read,median,,,303886615,1,24.330929,,4.8867,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+tokyo,typical,simulated,100.0,20.0,cityjsonseq,attr-stats,full-read,median,,,303886615,1,24.330929,,4.8867,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,citygml,full-read,,median,3,2.404321,21064612,1,1.705169,1.0,1.0,1.0,
+vienna_102081,typical,simulated,100.0,20.0,citygml,id-10pct,,median,3,0.624746,6651904,1,0.552152,1.0,1.0,1.0,
+vienna_102081,typical,simulated,100.0,20.0,citygml,id-50pct,,median,3,0.823428,9617408,1,0.789393,1.0,1.0,1.0,
+vienna_102081,typical,simulated,100.0,20.0,citygml,id-90pct,,median,3,1.532138,18661376,1,1.51291,1.0,1.0,1.0,
+vienna_102081,typical,simulated,100.0,20.0,citygml,id-miss,,median,3,1.725879,21064612,1,1.705169,1.0,1.0,1.0,
+vienna_102081,typical,simulated,100.0,20.0,cityjson,full-read,,median,3,0.552653,4731370,1,0.39851,4.3505,4.4521,1.0,
+vienna_102081,typical,simulated,100.0,20.0,cityjson,id-10pct,,median,3,0.555599,4731370,1,0.39851,1.1245,1.4059,1.0,
+vienna_102081,typical,simulated,100.0,20.0,cityjson,id-50pct,,median,3,0.557801,4731370,1,0.39851,1.4762,2.0327,1.0,
+vienna_102081,typical,simulated,100.0,20.0,cityjson,id-90pct,,median,3,0.554335,4731370,1,0.39851,2.7639,3.9442,1.0,
+vienna_102081,typical,simulated,100.0,20.0,cityjson,id-miss,,median,3,0.54528,4731370,1,0.39851,3.1651,4.4521,1.0,
+vienna_102081,typical,simulated,100.0,20.0,cityjsonseq,full-read,,median,3,0.531554,4449108,1,0.375929,4.5232,4.7346,1.0,
+vienna_102081,typical,simulated,100.0,20.0,cityjsonseq,id-10pct,,median,3,0.067788,393216,1,0.051457,9.2162,16.9167,1.0,
+vienna_102081,typical,simulated,100.0,20.0,cityjsonseq,id-50pct,,median,3,0.195893,1998848,1,0.179908,4.2035,4.8115,1.0,
+vienna_102081,typical,simulated,100.0,20.0,cityjsonseq,id-90pct,,median,3,0.351665,3948544,1,0.335884,4.3568,4.7261,1.0,
+vienna_102081,typical,simulated,100.0,20.0,cityjsonseq,id-miss,,median,3,0.392838,4449108,1,0.375929,4.3934,4.7346,1.0,
+vienna_102081,typical,simulated,100.0,20.0,flatcitybuf,full-read,,median,3,0.416955,3538088,5,0.383047,5.7664,5.9537,0.2,
+vienna_102081,typical,simulated,100.0,20.0,flatcitybuf,count,,median,3,0.037205,12944,1,0.021036,,1627.365,1.0,
+vienna_102081,typical,simulated,100.0,20.0,flatcitybuf,bbox-1pct,,median,3,0.084894,114708,3,0.069177,,183.6368,0.3333,
+vienna_102081,typical,simulated,100.0,20.0,flatcitybuf,bbox-5pct,,median,3,0.13516,423848,4,0.113908,,49.6985,0.25,
+vienna_102081,typical,simulated,100.0,20.0,flatcitybuf,bbox-25pct,,median,3,0.251789,1320580,6,0.225646,,15.951,0.1667,
+vienna_102081,typical,simulated,100.0,20.0,flatcitybuf,attr-filter,,median,3,0.617246,4628936,9,0.550315,,4.5506,0.1111,
+vienna_102081,typical,simulated,100.0,20.0,flatcitybuf,attr-stats,,median,3,0.416537,3538088,5,0.383047,,5.9537,0.2,
+vienna_102081,typical,simulated,100.0,20.0,flatcitybuf,id-10pct,,median,3,0.449121,3551032,6,0.404083,1.391,1.8732,0.1667,
+vienna_102081,typical,simulated,100.0,20.0,flatcitybuf,id-50pct,,median,3,0.179178,1074464,3,0.145957,4.5956,8.9509,0.3333,
+vienna_102081,typical,simulated,100.0,20.0,flatcitybuf,id-90pct,,median,3,0.180405,1074464,3,0.145957,8.4928,17.3681,0.3333,
+vienna_102081,typical,simulated,100.0,20.0,flatcitybuf,id-miss,,median,3,0.450661,3551032,6,0.404083,3.8297,5.932,0.1667,
+vienna_102081,typical,simulated,100.0,20.0,cityparquet,full-read,,median,3,0.29581,1393113,4,0.191449,8.1279,15.1205,0.25,
+vienna_102081,typical,simulated,100.0,20.0,cityparquet,count,,median,3,0.082093,15879,3,0.06127,,1326.5704,0.3333,
+vienna_102081,typical,simulated,100.0,20.0,cityparquet,bbox-1pct,,median,3,0.208721,800311,5,0.164025,,26.3205,0.2,
+vienna_102081,typical,simulated,100.0,20.0,cityparquet,bbox-5pct,,median,3,0.207977,800311,5,0.164025,,26.3205,0.2,
+vienna_102081,typical,simulated,100.0,20.0,cityparquet,bbox-25pct,,median,3,0.216416,800311,5,0.164025,,26.3205,0.2,
+vienna_102081,typical,simulated,100.0,20.0,cityparquet,attr-filter,,median,3,0.126077,23179,5,0.101854,,908.78,0.2,
+vienna_102081,typical,simulated,100.0,20.0,cityparquet,attr-stats,,median,3,0.104137,20200,4,0.081616,,1042.8026,0.25,
+vienna_102081,typical,simulated,100.0,20.0,cityparquet,id-10pct,,median,3,0.282062,1395177,6,0.231614,2.2149,4.7678,0.1667,
+vienna_102081,typical,simulated,100.0,20.0,cityparquet,id-50pct,,median,3,0.278105,1395177,6,0.231614,2.9609,6.8933,0.1667,
+vienna_102081,typical,simulated,100.0,20.0,cityparquet,id-90pct,,median,3,0.276309,1395177,6,0.231614,5.545,13.3756,0.1667,
+vienna_102081,typical,simulated,100.0,20.0,cityparquet,id-miss,,median,3,0.101233,17943,4,0.081435,17.0486,1173.9738,0.25,
+vienna_102081,typical,simulated,100.0,20.0,citygml,count,full-read,median,,,21064612,1,1.705169,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,citygml,bbox-1pct,full-read,median,,,21064612,1,1.705169,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,citygml,bbox-5pct,full-read,median,,,21064612,1,1.705169,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,citygml,bbox-25pct,full-read,median,,,21064612,1,1.705169,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,citygml,attr-filter,full-read,median,,,21064612,1,1.705169,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,citygml,attr-stats,full-read,median,,,21064612,1,1.705169,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,cityjson,count,full-read,median,,,4731370,1,0.39851,,4.4521,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,cityjson,bbox-1pct,full-read,median,,,4731370,1,0.39851,,4.4521,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,cityjson,bbox-5pct,full-read,median,,,4731370,1,0.39851,,4.4521,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,cityjson,bbox-25pct,full-read,median,,,4731370,1,0.39851,,4.4521,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,cityjson,attr-filter,full-read,median,,,4731370,1,0.39851,,4.4521,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,cityjson,attr-stats,full-read,median,,,4731370,1,0.39851,,4.4521,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,cityjsonseq,count,full-read,median,,,4449108,1,0.375929,,4.7346,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,cityjsonseq,bbox-1pct,full-read,median,,,4449108,1,0.375929,,4.7346,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,cityjsonseq,bbox-5pct,full-read,median,,,4449108,1,0.375929,,4.7346,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,cityjsonseq,bbox-25pct,full-read,median,,,4449108,1,0.375929,,4.7346,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,cityjsonseq,attr-filter,full-read,median,,,4449108,1,0.375929,,4.7346,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+vienna_102081,typical,simulated,100.0,20.0,cityjsonseq,attr-stats,full-read,median,,,4449108,1,0.375929,,4.7346,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,citygml,full-read,,median,3,135.868487,1417350755,1,113.40806,1.0,1.0,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,citygml,id-10pct,,median,3,8.613525,107134976,1,8.590798,1.0,1.0,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,citygml,id-50pct,,median,3,57.382947,716341248,1,57.3273,1.0,1.0,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,citygml,id-90pct,,median,3,104.041593,1299300352,1,103.964028,1.0,1.0,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,citygml,id-miss,,median,3,113.503908,1417350755,1,113.40806,1.0,1.0,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjson,full-read,,median,3,28.391686,292500409,1,23.420033,4.7855,4.8456,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjson,id-10pct,,median,3,28.130865,292500409,1,23.420033,0.3062,0.3663,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjson,id-50pct,,median,3,28.262354,292500409,1,23.420033,2.0304,2.449,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjson,id-90pct,,median,3,28.034059,292500409,1,23.420033,3.7113,4.442,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjson,id-miss,,median,3,28.188939,292500409,1,23.420033,4.0265,4.8456,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjsonseq,full-read,,median,3,25.36364,259121439,1,20.749715,5.3568,5.4698,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjsonseq,id-10pct,,median,3,1.646581,20119552,1,1.629564,5.2312,5.3249,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjsonseq,id-50pct,,median,3,10.479092,130449408,1,10.455953,5.4759,5.4913,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjsonseq,id-90pct,,median,3,19.033866,237338624,1,19.00709,5.4661,5.4745,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjsonseq,id-miss,,median,3,20.778312,259121439,1,20.749715,5.4626,5.4698,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,flatcitybuf,full-read,,median,3,20.683661,198793160,191,19.723453,6.5689,7.1298,0.0052,
+zurich_building_lod2,typical,simulated,100.0,20.0,flatcitybuf,count,,median,3,0.03512,12944,1,0.021036,,109498.6677,1.0,
+zurich_building_lod2,typical,simulated,100.0,20.0,flatcitybuf,bbox-1pct,,median,3,0.470311,2688096,11,0.435048,,527.2694,0.0909,
+zurich_building_lod2,typical,simulated,100.0,20.0,flatcitybuf,bbox-5pct,,median,3,1.374247,11370800,19,1.289664,,124.6483,0.0526,
+zurich_building_lod2,typical,simulated,100.0,20.0,flatcitybuf,bbox-25pct,,median,3,6.178533,55624536,71,5.869963,,25.4807,0.0141,
+zurich_building_lod2,typical,simulated,100.0,20.0,flatcitybuf,attr-filter,,median,3,20.707014,199884008,195,19.890721,,7.0909,0.0051,
+zurich_building_lod2,typical,simulated,100.0,20.0,flatcitybuf,attr-stats,,median,3,20.4839,198793160,191,19.723453,,7.1298,0.0052,
+zurich_building_lod2,typical,simulated,100.0,20.0,flatcitybuf,id-10pct,,median,3,5.784332,55600416,55,5.548033,1.4891,1.9269,0.0182,
+zurich_building_lod2,typical,simulated,100.0,20.0,flatcitybuf,id-50pct,,median,3,14.829812,143680800,139,14.274464,3.8694,4.9856,0.0072,
+zurich_building_lod2,typical,simulated,100.0,20.0,flatcitybuf,id-90pct,,median,3,19.355508,187720992,181,18.637679,5.3753,6.9214,0.0055,
+zurich_building_lod2,typical,simulated,100.0,20.0,flatcitybuf,id-miss,,median,3,20.495128,198806104,192,19.744488,5.5381,7.1293,0.0052,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityparquet,full-read,,median,3,8.477044,71334594,7,5.846768,16.0278,19.8691,0.1429,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityparquet,count,,median,3,0.083018,33029,3,0.062642,,42912.3121,0.3333,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityparquet,bbox-1pct,,median,3,3.607364,40899897,9,3.451992,,34.6541,0.1111,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityparquet,bbox-5pct,,median,3,5.551771,63208733,12,5.296699,,22.4233,0.0833,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityparquet,bbox-25pct,,median,3,5.808523,63208733,12,5.296699,,22.4233,0.0833,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityparquet,attr-filter,,median,3,0.63014,3966279,11,0.537302,,357.3502,0.0909,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityparquet,attr-stats,,median,3,0.171459,56885,7,0.144551,,24916.072,0.1429,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityparquet,id-10pct,,median,3,2.23188,25313123,6,2.14505,3.8593,4.2324,0.1667,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityparquet,id-50pct,,median,3,2.10274,23585423,6,2.006834,27.2896,30.3722,0.1667,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityparquet,id-90pct,,median,3,2.091432,23585423,6,2.006834,49.7466,55.0891,0.1667,
+zurich_building_lod2,typical,simulated,100.0,20.0,cityparquet,id-miss,,median,3,0.146291,528763,4,0.122301,775.8776,2680.5029,0.25,
+zurich_building_lod2,typical,simulated,100.0,20.0,citygml,count,full-read,median,,,1417350755,1,113.40806,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,citygml,bbox-1pct,full-read,median,,,1417350755,1,113.40806,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,citygml,bbox-5pct,full-read,median,,,1417350755,1,113.40806,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,citygml,bbox-25pct,full-read,median,,,1417350755,1,113.40806,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,citygml,attr-filter,full-read,median,,,1417350755,1,113.40806,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,citygml,attr-stats,full-read,median,,,1417350755,1,113.40806,,1.0,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjson,count,full-read,median,,,292500409,1,23.420033,,4.8456,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjson,bbox-1pct,full-read,median,,,292500409,1,23.420033,,4.8456,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjson,bbox-5pct,full-read,median,,,292500409,1,23.420033,,4.8456,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjson,bbox-25pct,full-read,median,,,292500409,1,23.420033,,4.8456,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjson,attr-filter,full-read,median,,,292500409,1,23.420033,,4.8456,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjson,attr-stats,full-read,median,,,292500409,1,23.420033,,4.8456,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjsonseq,count,full-read,median,,,259121439,1,20.749715,,5.4698,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjsonseq,bbox-1pct,full-read,median,,,259121439,1,20.749715,,5.4698,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjsonseq,bbox-5pct,full-read,median,,,259121439,1,20.749715,,5.4698,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjsonseq,bbox-25pct,full-read,median,,,259121439,1,20.749715,,5.4698,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjsonseq,attr-filter,full-read,median,,,259121439,1,20.749715,,5.4698,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"
+zurich_building_lod2,typical,simulated,100.0,20.0,cityjsonseq,attr-stats,full-read,median,,,259121439,1,20.749715,,5.4698,1.0,"derived: same transfer as read all (one whole-object GET, proven on this run); time not measured"

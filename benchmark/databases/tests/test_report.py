@@ -1,7 +1,9 @@
 import csv
 
 from citybench.config import Measurement
-from citybench.report import COLUMNS, row_from_measurement, write_csv
+import pytest
+
+from citybench.report import COLUMNS, merge_retake, row_from_measurement, write_csv
 
 
 def test_columns_match_the_inherited_contract_exactly():
@@ -167,3 +169,50 @@ def test_status_falls_back_to_the_note_when_the_runner_supplies_none():
         selectivity=None,
     )
     assert row["status"] == "mismatch"
+
+
+def test_partial_results_survive_a_run_that_never_finishes(tmp_path):
+    import csv
+    import json
+    from citybench.report import COLUMNS, PartialResults
+    partial = PartialResults(tmp_path, "slice", {"ingest_s": {"cjdb": 2460.0}})
+    for scenario in ("geometry-scan", "attr-stats"):
+        partial.append([{**dict.fromkeys(COLUMNS, ""), "scenario": scenario}])
+        with partial.path.open(newline="") as fh:
+            assert list(csv.DictReader(fh))[-1]["scenario"] == scenario
+    assert partial.path.parent == tmp_path / "partial"
+    assert json.loads(partial.context_path.read_text())["ingest_s"] == {"cjdb": 2460.0}
+
+
+def test_partial_results_never_overwrite_an_earlier_run_and_go_once_complete(tmp_path):
+    from citybench.report import PartialResults
+    first, second = PartialResults(tmp_path, "slice", {}), PartialResults(tmp_path, "slice", {})
+    assert first.path != second.path
+    second.discard()
+    assert not second.path.exists() and not second.context_path.exists()
+    assert first.path.exists() and first.context_path.exists()
+
+
+def _cell(fmt, scenario, notes, median):
+    row = dict.fromkeys(COLUMNS, "")
+    row.update(format=fmt, scenario=scenario, notes=notes, time_median_s=median)
+    return row
+
+
+def test_a_retake_replaces_its_own_cells_and_marks_them():
+    base = [_cell("cjdb", "bbox-query", "fetch: binary threads=single bbox-1pct achieved=0.01", "1"),
+            _cell("cjdb", "bbox-query", "fetch: binary threads=single bbox-5pct achieved=0.05", "2"),
+            _cell("cjdb", "bbox-query", "fetch: binary threads=parallel bbox-1pct achieved=0.01 busy", "3"),
+            _cell("3dcitydb", "geometry-scan", "error: OutOfMemory threads=parallel", "")]
+    retake = [_cell("cjdb", "bbox-query", "fetch: binary threads=parallel bbox-1pct achieved=0.01", "9"),
+              _cell("3dcitydb", "geometry-scan", "fetch: binary threads=parallel", "8")]
+    merged = merge_retake(base, retake)
+    assert [r["time_median_s"] for r in merged] == ["1", "2", "9", "8"]
+    assert [r["notes"].endswith(" retake") for r in merged] == [False, False, True, True]
+    assert "busy" not in merged[2]["notes"]
+
+
+def test_a_retake_of_a_cell_the_run_does_not_have_is_refused():
+    with pytest.raises(ValueError, match="id-lookup"):
+        merge_retake([_cell("cjdb", "geometry-scan", "threads=single", "1")],
+                     [_cell("cjdb", "id-lookup", "threads=single id-miss", "2")])

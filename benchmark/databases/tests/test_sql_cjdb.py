@@ -14,7 +14,7 @@ from citybench.scenarios.sql_cjdb import (
     append_reset_sql, append_watermark_sql, index_ddl, sql_for,
     write_reset_sql, write_sql,
 )
-from conftest import ge_attr_filter, make_params, make_probes
+from conftest import ge_attr_filter, make_params, make_probes, spaced_attr_filter
 
 PARAMS = make_params(
     id_probes=make_probes("NL.IMBAG.Pand.1"), total_city_objects=2231,
@@ -86,6 +86,14 @@ def test_attr_filter_reaches_the_attribute_through_the_jsonb_document():
     assert args == ("slanted",)
     assert "slanted" not in sql  # bound, not interpolated
     assert '"type" = %s' not in sql   # no longer the structural column
+
+
+def test_attr_filter_binds_a_value_with_a_space_whole():
+    """3DBAG's `multiple horizontal`: one bound parameter, never SQL text."""
+    sql, args = sql_for("attr-filter", _params(attr_filter=spaced_attr_filter()))
+    assert "attributes ->> 'b3_dak_type' = %s" in sql
+    assert args == ("multiple horizontal",)
+    assert "multiple" not in sql and "horizontal" not in sql
 
 
 def test_attr_filter_supports_the_numeric_lower_bound_form():

@@ -87,7 +87,7 @@ dependencies = [
 
 [[package]]
 name = "citygml-citydb"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "citygml-core",
  "citygml2",
@@ -103,7 +103,7 @@ dependencies = [
 
 [[package]]
 name = "citygml-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cjseq",
  "memchr",
@@ -115,7 +115,7 @@ dependencies = [
 
 [[package]]
 name = "citygml-rs"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "citygml-core",
  "citygml2",
@@ -126,7 +126,7 @@ dependencies = [
 
 [[package]]
 name = "citygml2"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "citygml-core",
  "cjseq",
@@ -137,7 +137,7 @@ dependencies = [
 
 [[package]]
 name = "citygml3"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "citygml-core",
  "cjseq",

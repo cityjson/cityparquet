@@ -79,10 +79,10 @@
   "attr_filter": {
     "column": "b3_dak_type",
     "pred": {
-      "eq": "slanted"
+      "eq": "multiple horizontal"
     },
-    "matched": 338875,
-    "share": 0.33887466112533887,
+    "matched": 24406,
+    "share": 0.024405975594024406,
     "hand_picked": true
   },
   "feature_probes": [
@@ -134,7 +134,7 @@
     },
     "memory": {
       "mem_total_bytes": 540725055488,
-      "mem_available_bytes_at_start": 517864235008,
+      "mem_available_bytes_at_start": 508173238272,
       "status": "recorded"
     },
     "max_load": {
@@ -154,9 +154,9 @@
           "format": "cityparquet",
           "scenario": "count",
           "query_tag": "",
-          "load1_max": 8.68,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 517849272320,
+          "load1_max": 19.9,
+          "runnable_max": 18,
+          "mem_available_min_bytes": 508159459328,
           "busy": false
         }
       ]

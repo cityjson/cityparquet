@@ -1,5 +1,5 @@
 //! The FlatCityBuf (FCB) [`FormatRunner`]: maps each [`Scenario`] onto
-//! `fcb_core` 0.7's own native mechanisms — the packed R-tree spatial index,
+//! `fcb_core`'s own native mechanisms — the packed R-tree spatial index,
 //! the B+-tree attribute index (built by `fcb ser -A`, the read benchmark's
 //! prep step), and a full [`fcb_core::FcbReader::select_all`] walk where FCB
 //! has no better mechanism.
@@ -12,9 +12,9 @@
 //! - the R-tree has one 2D entry per FEATURE (the feature's whole extent);
 //!   the query window's z-components are dropped by the index;
 //! - the B+-tree holds one entry per matching CityObject's own attribute
-//!   value, each carrying its enclosing FEATURE's offset, sorted but never
-//!   deduplicated (`select_attr_query`), so a feature with two matching
-//!   objects is named twice. It indexes the CityJSON `attributes` map, and
+//!   value, each carrying its enclosing FEATURE's offset;
+//!   `select_attr_query` returns each such feature once, in file order. It
+//!   indexes the CityJSON `attributes` map, and
 //!   every CityObject's id under the header column `id`, which `fcb ser`
 //!   writes without copying the id into the attributes. The reserved
 //!   `object_type` is never in its schema, so a query on it takes a full
@@ -66,7 +66,7 @@ use anyhow::{Context, Result, anyhow, bail};
 use async_trait::async_trait;
 use bytes::Bytes;
 // `CityObject`/`CityFeature`/`Geometry` here are FCB's own FLATBUFFER
-// tables, not the `cjseq2` CityJSON types `fcb_core`'s `to_cj_feature`
+// tables, not the `cjseq` CityJSON types `fcb_core`'s `to_cj_feature`
 // builds — every walk below reads the flatbuffer directly (see this
 // module's own doc comment on what each scenario materialises).
 use fcb_core::{
@@ -288,7 +288,7 @@ fn scan_attribute(
                 offset += len;
             }
             other => bail!(
-                "attribute column type {other:?} has no decoding in fcb_core 0.7.6 \
+                "attribute column type {other:?} has no decoding in fcb_core 0.10.0 \
                  (its own `decode_attributes` panics on it)"
             ),
         }
@@ -760,7 +760,6 @@ enum Select {
 /// Runs `step` over the features `select` yields from a local file.
 fn fold_local(input: &Path, select: Select, step: Step<'_>) -> Result<Answer> {
     let reader = open(input)?;
-    let features = reader.header().features_count();
     let mut fold = Fold::new(step, &reader.header(), !matches!(select, Select::All));
     let mut iter = match select {
         Select::All => reader.select_all()?,
@@ -768,12 +767,7 @@ fn fold_local(input: &Path, select: Select, step: Step<'_>) -> Result<Answer> {
             reader.select_query(SpatialQuery::BBox(b[0], b[1], b[2], b[3]), None, None)?
         }
         Select::Attr(query, label) => match reader.select_attr_query(query) {
-            Ok(iter) if !truncates(iter.features_count(), features) => iter,
-            Ok(_) => {
-                index_failed(label, &TRUNCATED);
-                fold.seen = None;
-                open(input)?.select_all()?
-            }
+            Ok(iter) => iter,
             Err(e) => {
                 index_failed(label, &e);
                 fold.seen = None;
@@ -793,7 +787,6 @@ fn fold_local(input: &Path, select: Select, step: Step<'_>) -> Result<Answer> {
 /// Runs `step` over the features `select` yields over HTTP range requests.
 async fn fold_http(url: &str, tally: RangeTally, select: Select, step: Step<'_>) -> Result<Answer> {
     let reader = open_http(url, tally.clone()).await?;
-    let features = reader.header().features_count();
     let mut fold = Fold::new(step, &reader.header(), !matches!(select, Select::All));
     let mut iter = match select {
         Select::All => reader.select_all().await?,
@@ -803,14 +796,7 @@ async fn fold_http(url: &str, tally: RangeTally, select: Select, step: Step<'_>)
                 .await?
         }
         Select::Attr(query, label) => match reader.select_attr_query(&query).await {
-            Ok(iter) => match http_index_doubt(iter.features_count(), features) {
-                None => iter,
-                Some(reason) => {
-                    index_failed(label, &reason);
-                    fold.seen = None;
-                    open_http(url, tally).await?.select_all().await?
-                }
-            },
+            Ok(iter) => iter,
             Err(e) => {
                 index_failed(label, &e);
                 fold.seen = None;
@@ -834,47 +820,6 @@ fn index_failed(label: &str, e: &dyn std::fmt::Display) {
         "cityparquet-readbench: flatcitybuf: indexed {label} query failed ({e}) \
          (attr-index-failed); falling back to a full scan"
     );
-}
-
-/// Why a B+-tree hit list cannot be iterated: it holds one entry per
-/// matching CityObject, never deduplicated by feature offset, and
-/// `fcb_core` 0.7.6's feature iterator stops after the header's
-/// `features_count` entries. A list longer than that would silently lose
-/// its tail (on `lod3_railway.city.json`, `function = "1070"` names 65
-/// objects in 8 features; the iterator yields 38 entries covering 6), so
-/// such a query is answered by the full walk and disclosed as a fallback.
-const TRUNCATED: &str = "the hit list is longer than the file's feature count, \
-                         which fcb_core 0.7.6's iterator truncates";
-
-/// Whether an attribute-index hit list of `hits` entries would be cut short
-/// by the iterator over a file of `features` features (see [`TRUNCATED`]).
-fn truncates(hits: Option<usize>, features: u64) -> bool {
-    hits.is_some_and(|n| n as u64 > features)
-}
-
-/// Why an empty HTTP hit list cannot be trusted: `fcb_core` 0.7.6's HTTP
-/// index reader drops every key whose payload entry (4 bytes plus 8 per
-/// matching feature) is longer than the 32 KiB it fetches for it, without
-/// an error, so a key naming 4,096 or more features answers 0 (on Tokyo,
-/// `usage = "401"` names 12,348 objects locally and 0 over HTTP). The local
-/// reader reads the whole entry, so only the HTTP arm verifies a 0 by the
-/// full walk; a walk that also finds nothing is a verified empty answer.
-const UNVERIFIED_EMPTY: &str = "the HTTP index answered no hits, which fcb_core 0.7.6 \
-                                also answers for a key naming 4,096 or more features";
-
-/// Whether the HTTP arm must answer an attribute query of `hits` index
-/// entries over `features` features by the full walk, and why: a hit list
-/// the iterator truncates (see [`TRUNCATED`]) or an empty one the HTTP
-/// reader may have emptied (see [`UNVERIFIED_EMPTY`]). The HTTP iterator's
-/// `features_count()` reports an empty hit list as `None`, not `Some(0)`.
-fn http_index_doubt(hits: Option<usize>, features: u64) -> Option<&'static str> {
-    if truncates(hits, features) {
-        Some(TRUNCATED)
-    } else if hits.unwrap_or(0) == 0 {
-        Some(UNVERIFIED_EMPTY)
-    } else {
-        None
-    }
 }
 
 /// The disclosure for an attribute without a B+-tree index.
@@ -1400,8 +1345,7 @@ mod tests {
     use anyhow::Result;
 
     use super::{
-        AttrPred, Select, Step, TRUNCATED, UNVERIFIED_EMPTY, attr_stats, fold_local,
-        http_index_doubt, join_url, matches_predicate, open,
+        AttrPred, Select, Step, attr_stats, fold_local, join_url, matches_predicate, open,
     };
 
     // ---------------------------------------------------------------
@@ -1416,9 +1360,12 @@ mod tests {
     /// The OLD `column_value`: `object_type` reads the decoded CityJSON
     /// type string, every other column the decoded `attributes` map, with a
     /// JSON-`null` entry treated as absent.
-    fn column_value_cj(co: &cjseq2::CityObject, column: &str) -> Option<serde_json::Value> {
+    fn column_value_cj(
+        co: &cityparquet::cjseq::CityObject,
+        column: &str,
+    ) -> Option<serde_json::Value> {
         if column == "object_type" {
-            return Some(serde_json::Value::String(co.thetype.clone()));
+            return serde_json::to_value(&co.thetype).ok();
         }
         co.attributes
             .as_ref()?
@@ -1692,19 +1639,5 @@ mod tests {
     #[test]
     fn join_url_rejects_a_base_that_cannot_be_a_base() {
         assert!(join_url("not a url", "delft.fcb").is_err());
-    }
-
-    /// The HTTP arm walks the whole file for a hit list the iterator would
-    /// truncate and for an empty one, which `fcb_core` 0.7.6's HTTP reader
-    /// also returns for a key naming 4,096 or more features; any other hit
-    /// list is read as the index answered it.
-    #[test]
-    fn the_http_arm_doubts_an_empty_or_truncating_hit_list() {
-        assert_eq!(http_index_doubt(Some(0), 40), Some(UNVERIFIED_EMPTY));
-        assert_eq!(http_index_doubt(Some(0), 0), Some(UNVERIFIED_EMPTY));
-        assert_eq!(http_index_doubt(Some(41), 40), Some(TRUNCATED));
-        assert_eq!(http_index_doubt(Some(1), 40), None);
-        assert_eq!(http_index_doubt(Some(40), 40), None);
-        assert_eq!(http_index_doubt(None, 40), Some(UNVERIFIED_EMPTY));
     }
 }

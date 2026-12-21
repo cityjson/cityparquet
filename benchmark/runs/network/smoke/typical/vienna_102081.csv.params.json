@@ -1,107 +1,107 @@
 {
-  "dataset": "rotterdam_delfshaven.city.json",
+  "dataset": "vienna_102081.city.json",
   "windows": [
     {
       "tag": "bbox-1pct",
       "target": 0.01,
-      "achieved": 0.010550996483001172,
+      "achieved": 0.009833585476550681,
       "window": [
-        90752.278,
-        435738.6695,
-        -1.41158,
-        90824.619,
-        435784.29099999997,
-        42.56958
+        1235.3400000000001,
+        340740.58,
+        26.289740000000002,
+        1276.215,
+        340788.07700000005,
+        86.55825999999999
       ],
       "approx": false,
-      "objects": 9,
-      "features": 9
+      "objects": 13,
+      "features": 8
     },
     {
       "tag": "bbox-5pct",
       "target": 0.05,
-      "achieved": 0.05041031652989449,
+      "achieved": 0.05068078668683813,
       "window": [
-        90731.01450000002,
-        435724.9635,
-        -1.41158,
-        90846.43900000001,
-        435797.6575,
-        42.56958
+        1206.3899999999999,
+        340706.7235,
+        26.289740000000002,
+        1304.93,
+        340821.44,
+        86.55825999999999
       ],
       "approx": false,
-      "objects": 43,
-      "features": 43
+      "objects": 67,
+      "features": 25
     },
     {
       "tag": "bbox-25pct",
       "target": 0.25,
-      "achieved": 0.24970691676436108,
+      "achieved": 0.2503782148260212,
       "window": [
-        90656.18900000001,
-        435679.365,
-        -1.41158,
-        90921.24,
-        435843.396,
-        42.56958
+        1142.983,
+        340633.731,
+        26.289740000000002,
+        1367.7325,
+        340894.53500000003,
+        86.55825999999999
       ],
       "approx": false,
-      "objects": 213,
-      "features": 213
+      "objects": 331,
+      "features": 101
     }
   ],
   "id_probes": [
     {
       "tag": "id-10pct",
-      "id": "{838B7E31-4962-4F6A-94DE-2D8EE46FADBB}",
+      "id": "UUID_LOD2_011984-19096613-52ca-44ae-87c6",
       "present": true,
       "substituted": false
     },
     {
       "tag": "id-50pct",
-      "id": "{CB274268-79F8-406D-B076-BE541704402D}",
+      "id": "UUID_LOD2_011600-257a1f8d-eca0-4b9d-808f",
       "present": true,
       "substituted": false
     },
     {
       "tag": "id-90pct",
-      "id": "{DDCDD410-09D9-4A02-97F2-085588DBDB1C}",
+      "id": "UUID_LOD2_011614-a7088011-9105-4b34-94c4",
       "present": true,
       "substituted": false
     },
     {
       "tag": "id-miss",
-      "id": "{7AF44121-2EED-499F-9F4C-65363751AE64}-readbench-absent",
+      "id": "UUID_LOD2_011635-aa7e1999-fd23-4e74-8771-readbench-absent",
       "present": false,
       "substituted": false
     }
   ],
   "attr_filter": {
-    "column": "TerrainHeight",
+    "column": "roofType",
     "pred": {
-      "ge": 2.45
+      "eq": "FLACHDACH"
     },
-    "matched": 217,
-    "share": 0.2543962485345838,
+    "matched": 600,
+    "share": 0.45385779122541603,
     "hand_picked": true
   },
   "feature_probes": [
     {
       "tag": "feature-50pct",
-      "id": "{CB274268-79F8-406D-B076-BE541704402D}",
+      "id": "UUID_LOD2_011600-257a1f8d-eca0-4b9d-808f",
       "present": true,
       "substituted": false
     },
     {
       "tag": "feature-miss",
-      "id": "{7AF44121-2EED-499F-9F4C-65363751AE64}-readbench-absent",
+      "id": "UUID_LOD2_011635-aa7e1999-fd23-4e74-8771-readbench-absent",
       "present": false,
       "substituted": false
     }
   ],
-  "numeric_attr": "TerrainHeight",
-  "cp_object_total": 853,
-  "cp_feature_total": 853,
+  "numeric_attr": "measuredHeight",
+  "cp_object_total": 1322,
+  "cp_feature_total": 307,
   "swap_xy": false,
   "quantum": [
     0.001,
@@ -117,15 +117,15 @@
     "command_prefix": [
       "numactl",
       "--all",
-      "--physcpubind=33-63,96-127",
-      "--membind=1"
+      "--physcpubind=1-31,64-95",
+      "--membind=0"
     ],
     "pinning": {
       "requested": "auto",
-      "node": 1,
+      "node": 0,
       "tool": "numactl",
-      "child_cores": "33-63,96-127",
-      "coordinator_core": 32,
+      "child_cores": "1-31,64-95",
+      "coordinator_core": 0,
       "status": "applied",
       "memory_binding": "applied",
       "coordinator_note": null,
@@ -139,7 +139,7 @@
     },
     "memory": {
       "mem_total_bytes": 540725055488,
-      "mem_available_bytes_at_start": 522041733120,
+      "mem_available_bytes_at_start": 494657040384,
       "status": "recorded"
     },
     "max_load": {
@@ -155,373 +155,373 @@
       "waits": [],
       "cells": [
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "citygml",
           "scenario": "full-read",
           "query_tag": "",
-          "load1_max": 7.33,
-          "runnable_max": 14,
-          "mem_available_min_bytes": 521982197760,
+          "load1_max": 51.32,
+          "runnable_max": 48,
+          "mem_available_min_bytes": 494110019584,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "citygml",
           "scenario": "id-lookup",
           "query_tag": "id-10pct",
-          "load1_max": 7.33,
-          "runnable_max": 16,
-          "mem_available_min_bytes": 522106527744,
+          "load1_max": 50.01,
+          "runnable_max": 43,
+          "mem_available_min_bytes": 494096416768,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "citygml",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 7.33,
-          "runnable_max": 10,
-          "mem_available_min_bytes": 522033520640,
+          "load1_max": 50.01,
+          "runnable_max": 44,
+          "mem_available_min_bytes": 493828206592,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "citygml",
           "scenario": "id-lookup",
           "query_tag": "id-90pct",
-          "load1_max": 7.3,
-          "runnable_max": 8,
-          "mem_available_min_bytes": 521965727744,
+          "load1_max": 49.73,
+          "runnable_max": 42,
+          "mem_available_min_bytes": 493980729344,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "citygml",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 7.35,
-          "runnable_max": 10,
-          "mem_available_min_bytes": 522011406336,
+          "load1_max": 49.73,
+          "runnable_max": 44,
+          "mem_available_min_bytes": 493947011072,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityjson",
           "scenario": "full-read",
           "query_tag": "",
-          "load1_max": 7.35,
-          "runnable_max": 12,
-          "mem_available_min_bytes": 522093875200,
+          "load1_max": 47.59,
+          "runnable_max": 40,
+          "mem_available_min_bytes": 493873217536,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityjson",
           "scenario": "id-lookup",
           "query_tag": "id-10pct",
-          "load1_max": 7.25,
-          "runnable_max": 8,
-          "mem_available_min_bytes": 521957670912,
+          "load1_max": 47.79,
+          "runnable_max": 42,
+          "mem_available_min_bytes": 494305783808,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityjson",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 7.25,
-          "runnable_max": 5,
-          "mem_available_min_bytes": 521963552768,
+          "load1_max": 47.79,
+          "runnable_max": 45,
+          "mem_available_min_bytes": 493842948096,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityjson",
           "scenario": "id-lookup",
           "query_tag": "id-90pct",
-          "load1_max": 7.25,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 521984348160,
+          "load1_max": 47.79,
+          "runnable_max": 49,
+          "mem_available_min_bytes": 493619658752,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityjson",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 7.31,
-          "runnable_max": 19,
-          "mem_available_min_bytes": 521894670336,
+          "load1_max": 47.96,
+          "runnable_max": 38,
+          "mem_available_min_bytes": 493504663552,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityjsonseq",
           "scenario": "full-read",
           "query_tag": "",
-          "load1_max": 7.31,
-          "runnable_max": 7,
-          "mem_available_min_bytes": 522011750400,
+          "load1_max": 47.96,
+          "runnable_max": 49,
+          "mem_available_min_bytes": 493500698624,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityjsonseq",
           "scenario": "id-lookup",
           "query_tag": "id-10pct",
-          "load1_max": 7.31,
-          "runnable_max": 18,
-          "mem_available_min_bytes": 522026790912,
+          "load1_max": 47.96,
+          "runnable_max": 52,
+          "mem_available_min_bytes": 493310660608,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityjsonseq",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 7.31,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 521864605696,
+          "load1_max": 47.96,
+          "runnable_max": 36,
+          "mem_available_min_bytes": 493348950016,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityjsonseq",
           "scenario": "id-lookup",
           "query_tag": "id-90pct",
-          "load1_max": 7.31,
-          "runnable_max": 14,
-          "mem_available_min_bytes": 521879846912,
+          "load1_max": 47.49,
+          "runnable_max": 33,
+          "mem_available_min_bytes": 493973827584,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityjsonseq",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 7.31,
-          "runnable_max": 7,
-          "mem_available_min_bytes": 522003562496,
+          "load1_max": 47.49,
+          "runnable_max": 58,
+          "mem_available_min_bytes": 493363204096,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "flatcitybuf",
           "scenario": "full-read",
           "query_tag": "",
-          "load1_max": 7.28,
-          "runnable_max": 10,
-          "mem_available_min_bytes": 522016907264,
+          "load1_max": 47.49,
+          "runnable_max": 41,
+          "mem_available_min_bytes": 493277413376,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "flatcitybuf",
           "scenario": "count",
           "query_tag": "",
-          "load1_max": 7.28,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 521857249280,
+          "load1_max": 46.41,
+          "runnable_max": 68,
+          "mem_available_min_bytes": 495061790720,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "flatcitybuf",
           "scenario": "bbox-query",
           "query_tag": "bbox-1pct",
-          "load1_max": 7.28,
-          "runnable_max": 20,
-          "mem_available_min_bytes": 521858801664,
+          "load1_max": 46.41,
+          "runnable_max": 40,
+          "mem_available_min_bytes": 495452581888,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "flatcitybuf",
           "scenario": "bbox-query",
           "query_tag": "bbox-5pct",
-          "load1_max": 7.28,
-          "runnable_max": 10,
-          "mem_available_min_bytes": 521940791296,
+          "load1_max": 46.41,
+          "runnable_max": 46,
+          "mem_available_min_bytes": 495390646272,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "flatcitybuf",
           "scenario": "bbox-query",
           "query_tag": "bbox-25pct",
-          "load1_max": 7.28,
-          "runnable_max": 7,
-          "mem_available_min_bytes": 522078339072,
+          "load1_max": 46.41,
+          "runnable_max": 50,
+          "mem_available_min_bytes": 495242096640,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "flatcitybuf",
           "scenario": "attr-filter",
-          "query_tag": "attr=TerrainHeight>=2.45",
-          "load1_max": 8.32,
-          "runnable_max": 8,
-          "mem_available_min_bytes": 522019975168,
+          "query_tag": "attr=roofType=FLACHDACH",
+          "load1_max": 46.41,
+          "runnable_max": 37,
+          "mem_available_min_bytes": 495209127936,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "flatcitybuf",
           "scenario": "attr-stats",
-          "query_tag": "attr=TerrainHeight",
-          "load1_max": 8.18,
-          "runnable_max": 21,
-          "mem_available_min_bytes": 522030039040,
+          "query_tag": "attr=measuredHeight",
+          "load1_max": 46.41,
+          "runnable_max": 44,
+          "mem_available_min_bytes": 495458779136,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "flatcitybuf",
           "scenario": "id-lookup",
           "query_tag": "id-10pct",
-          "load1_max": 8.18,
-          "runnable_max": 16,
-          "mem_available_min_bytes": 522065985536,
+          "load1_max": 46.05,
+          "runnable_max": 41,
+          "mem_available_min_bytes": 495326720000,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "flatcitybuf",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 8.01,
-          "runnable_max": 12,
-          "mem_available_min_bytes": 522166362112,
+          "load1_max": 46.05,
+          "runnable_max": 29,
+          "mem_available_min_bytes": 495372898304,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "flatcitybuf",
           "scenario": "id-lookup",
           "query_tag": "id-90pct",
-          "load1_max": 8.01,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 522038870016,
+          "load1_max": 46.05,
+          "runnable_max": 30,
+          "mem_available_min_bytes": 495529033728,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "flatcitybuf",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 8.01,
-          "runnable_max": 8,
-          "mem_available_min_bytes": 522076073984,
+          "load1_max": 46.05,
+          "runnable_max": 31,
+          "mem_available_min_bytes": 495542931456,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityparquet",
           "scenario": "full-read",
           "query_tag": "",
-          "load1_max": 8.01,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 522143375360,
+          "load1_max": 46.21,
+          "runnable_max": 44,
+          "mem_available_min_bytes": 495190372352,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityparquet",
           "scenario": "count",
           "query_tag": "",
-          "load1_max": 8.01,
-          "runnable_max": 8,
-          "mem_available_min_bytes": 522228670464,
+          "load1_max": 46.21,
+          "runnable_max": 46,
+          "mem_available_min_bytes": 494990979072,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityparquet",
           "scenario": "bbox-query",
           "query_tag": "bbox-1pct",
-          "load1_max": 8.01,
-          "runnable_max": 10,
-          "mem_available_min_bytes": 522110009344,
+          "load1_max": 46.21,
+          "runnable_max": 44,
+          "mem_available_min_bytes": 495082491904,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityparquet",
           "scenario": "bbox-query",
           "query_tag": "bbox-5pct",
-          "load1_max": 8.01,
-          "runnable_max": 7,
-          "mem_available_min_bytes": 522123460608,
+          "load1_max": 46.21,
+          "runnable_max": 31,
+          "mem_available_min_bytes": 495228542976,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityparquet",
           "scenario": "bbox-query",
           "query_tag": "bbox-25pct",
-          "load1_max": 8.01,
-          "runnable_max": 6,
-          "mem_available_min_bytes": 522170077184,
+          "load1_max": 46.21,
+          "runnable_max": 38,
+          "mem_available_min_bytes": 495139196928,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityparquet",
           "scenario": "attr-filter",
-          "query_tag": "attr=TerrainHeight>=2.45",
-          "load1_max": 8.01,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 522110906368,
+          "query_tag": "attr=roofType=FLACHDACH",
+          "load1_max": 46.21,
+          "runnable_max": 44,
+          "mem_available_min_bytes": 494805835776,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityparquet",
           "scenario": "attr-stats",
-          "query_tag": "attr=TerrainHeight",
-          "load1_max": 8.01,
-          "runnable_max": 7,
-          "mem_available_min_bytes": 522122981376,
+          "query_tag": "attr=measuredHeight",
+          "load1_max": 46.21,
+          "runnable_max": 42,
+          "mem_available_min_bytes": 494693203968,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-10pct",
-          "load1_max": 8.01,
-          "runnable_max": 14,
-          "mem_available_min_bytes": 522094964736,
+          "load1_max": 46.21,
+          "runnable_max": 41,
+          "mem_available_min_bytes": 494640447488,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 8.01,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 522057441280,
+          "load1_max": 45.63,
+          "runnable_max": 29,
+          "mem_available_min_bytes": 494882680832,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-90pct",
-          "load1_max": 7.93,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 522165809152,
+          "load1_max": 45.63,
+          "runnable_max": 44,
+          "mem_available_min_bytes": 494690971648,
           "busy": false
         },
         {
-          "dataset": "rotterdam_delfshaven.city.json",
+          "dataset": "vienna_102081.city.json",
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 7.93,
-          "runnable_max": 9,
-          "mem_available_min_bytes": 522308501504,
+          "load1_max": 45.63,
+          "runnable_max": 42,
+          "mem_available_min_bytes": 494554882048,
           "busy": false
         }
       ]
@@ -532,7 +532,7 @@
     "formats": {
       "citygml": {
         "status": "derived",
-        "artefact_size": 14046392,
+        "artefact_size": 21064612,
         "requests": 1,
         "samples_checked": 8,
         "cells": [
@@ -540,13 +540,13 @@
           "citygml/bbox-query/bbox-1pct",
           "citygml/bbox-query/bbox-5pct",
           "citygml/bbox-query/bbox-25pct",
-          "citygml/attr-filter/attr=TerrainHeight>=2.45",
-          "citygml/attr-stats/attr=TerrainHeight"
+          "citygml/attr-filter/attr=roofType=FLACHDACH",
+          "citygml/attr-stats/attr=measuredHeight"
         ]
       },
       "cityjson": {
         "status": "derived",
-        "artefact_size": 2731804,
+        "artefact_size": 4731370,
         "requests": 1,
         "samples_checked": 8,
         "cells": [
@@ -554,13 +554,13 @@
           "cityjson/bbox-query/bbox-1pct",
           "cityjson/bbox-query/bbox-5pct",
           "cityjson/bbox-query/bbox-25pct",
-          "cityjson/attr-filter/attr=TerrainHeight>=2.45",
-          "cityjson/attr-stats/attr=TerrainHeight"
+          "cityjson/attr-filter/attr=roofType=FLACHDACH",
+          "cityjson/attr-stats/attr=measuredHeight"
         ]
       },
       "cityjsonseq": {
         "status": "derived",
-        "artefact_size": 2822644,
+        "artefact_size": 4449108,
         "requests": 1,
         "samples_checked": 8,
         "cells": [
@@ -568,8 +568,8 @@
           "cityjsonseq/bbox-query/bbox-1pct",
           "cityjsonseq/bbox-query/bbox-5pct",
           "cityjsonseq/bbox-query/bbox-25pct",
-          "cityjsonseq/attr-filter/attr=TerrainHeight>=2.45",
-          "cityjsonseq/attr-stats/attr=TerrainHeight"
+          "cityjsonseq/attr-filter/attr=roofType=FLACHDACH",
+          "cityjsonseq/attr-stats/attr=measuredHeight"
         ]
       }
     },
@@ -578,20 +578,20 @@
       "citygml/bbox-query/bbox-1pct",
       "citygml/bbox-query/bbox-5pct",
       "citygml/bbox-query/bbox-25pct",
-      "citygml/attr-filter/attr=TerrainHeight>=2.45",
-      "citygml/attr-stats/attr=TerrainHeight",
+      "citygml/attr-filter/attr=roofType=FLACHDACH",
+      "citygml/attr-stats/attr=measuredHeight",
       "cityjson/count",
       "cityjson/bbox-query/bbox-1pct",
       "cityjson/bbox-query/bbox-5pct",
       "cityjson/bbox-query/bbox-25pct",
-      "cityjson/attr-filter/attr=TerrainHeight>=2.45",
-      "cityjson/attr-stats/attr=TerrainHeight",
+      "cityjson/attr-filter/attr=roofType=FLACHDACH",
+      "cityjson/attr-stats/attr=measuredHeight",
       "cityjsonseq/count",
       "cityjsonseq/bbox-query/bbox-1pct",
       "cityjsonseq/bbox-query/bbox-5pct",
       "cityjsonseq/bbox-query/bbox-25pct",
-      "cityjsonseq/attr-filter/attr=TerrainHeight>=2.45",
-      "cityjsonseq/attr-stats/attr=TerrainHeight"
+      "cityjsonseq/attr-filter/attr=roofType=FLACHDACH",
+      "cityjsonseq/attr-stats/attr=measuredHeight"
     ]
   },
   "network": {
@@ -603,14 +603,14 @@
     "latency_ms": 20.0,
     "burst_ms": 2.0,
     "clients": {
-      "requests": 996,
-      "bytes_read": 822015252
+      "requests": 448,
+      "bytes_read": 563524400
     },
     "server": {
-      "requests": 996,
-      "body_bytes": 822506772,
+      "requests": 448,
+      "body_bytes": 567866160,
       "connections": 168,
-      "unreceived_bytes": 491520
+      "unreceived_bytes": 4341760
     }
   }
 }

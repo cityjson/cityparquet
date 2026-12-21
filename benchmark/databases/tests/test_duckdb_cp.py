@@ -372,3 +372,19 @@ def test_verify_rows_returns_the_id_lookup_row_with_its_column_names(tmp_path):
         system.teardown()
     assert columns == ["id", "geometry_lod1_3", "geometry_lod2_2"]
     assert summarise("id-lookup", columns, rows) == Identity(frozenset({"b"}), 2)
+
+
+def test_a_fresh_process_that_dies_raises_instead_of_waiting_forever():
+    """A helper the host refuses memory aborts without an exception; the run
+    has to record that as an error and go on."""
+    import os
+    from concurrent.futures.process import BrokenProcessPool
+    from citybench.systems.duckdb_cp import in_fresh_process
+    with pytest.raises(BrokenProcessPool):
+        in_fresh_process(os._exit, 134)
+
+
+def test_a_fresh_process_returns_its_result():
+    import os
+    from citybench.systems.duckdb_cp import in_fresh_process
+    assert in_fresh_process(os.getpid) != os.getpid()

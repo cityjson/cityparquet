@@ -48,6 +48,22 @@ def test_the_manuscript_charts_show_one_quantity_each(tmp_path: Path):
     assert "CityParquet" in svg and "Read time (s)" in svg
 
 
+def test_the_appendix_charts_show_all_ten_queries(tmp_path: Path):
+    """The appendix charts share the style of the main text and cover Q1 to Q10."""
+    from benchviz import paper
+
+    bench = fixture_bench(tmp_path)
+    data, _ = prep.build(prep.Inputs(bench))
+    slice_id = data["datasets"][0]["id"]
+    data["meta"]["slice_dataset"] = slice_id
+    assert len(paper.ALL_FORMAT_QUERIES) == 10
+    assert {key for key, _ in paper.FORMAT_QUERIES} <= {key for key, _ in paper.ALL_FORMAT_QUERIES}
+    files = paper.render(data, tmp_path / "figures")
+    svg = next(f for f in files if f.name == "read_time_all.svg").read_text(encoding="utf-8")
+    assert all(f"Q{number}" in svg for number in range(1, 11))
+    assert "CityParquet" in svg
+
+
 def test_the_compression_table_beside_the_results_is_not_a_dataset(tmp_path: Path):
     """`bench-run --families sizes` leaves `compression.csv` next to the dataset
     CSVs; the loader must not read it as a dataset."""

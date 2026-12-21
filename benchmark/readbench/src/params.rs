@@ -1165,7 +1165,7 @@ fn pick_numeric_attribute(meta: &CityMetadata, schema: &Schema) -> Option<String
 ///
 /// Serialised into the sidecar externally tagged and lower-cased, so a
 /// consumer can dispatch on it with `jq` alone
-/// (`{"eq": "slanted"}` / `{"ge": 2.45}`).
+/// (`{"eq": "multiple horizontal"}` / `{"ge": 2.45}`).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum AttrFilterPred {
@@ -1237,23 +1237,29 @@ enum Key {
 /// The derived rule below would pick *a* workable attribute on each of
 /// these, but not the one a reader of the paper would recognise as the
 /// query the format is for: a roof type on 3DBAG, a building class on
-/// Zurich, a roof type on Vienna. Every entry names a column that is a
+/// Zurich, a roof type on Vienna. Each value is the one of its column whose
+/// share of rows lies closest to [`FALLBACK_TARGET_SHARE`], so that the
+/// filter is selective. Every entry names a column that is a
 /// member of the CityJSON `attributes` map (so FlatCityBuf's `fcb ser -A`
 /// B+-tree indexes it) and that every format carries, and every predicate
 /// was verified to return the same `result_count` on every runner.
-const HAND_PICKED: [(Key, &str, Pick); 6] = [
+const HAND_PICKED: [(Key, &str, Pick); 7] = [
     // The natural roof-type query; 3DBAG carries it on the Building, one
     // per feature.
-    (Key::Family("3dbag_"), "b3_dak_type", Pick::Eq("slanted")),
+    (
+        Key::Family("3dbag_"),
+        "b3_dak_type",
+        Pick::Eq("multiple horizontal"),
+    ),
     (
         Key::Dataset("zurich_building_lod2"),
         "class",
-        Pick::Eq("BB01"),
+        Pick::Eq("BB07"),
     ),
     (
         Key::Dataset("vienna_102081"),
         "roofType",
-        Pick::Eq("FLACHDACH"),
+        Pick::Eq("WALMDACH"),
     ),
     // NYC's only categorical attributes are identifiers; `1000000` is the
     // placeholder BIN, a legitimate low-selectivity equality.
@@ -1262,15 +1268,17 @@ const HAND_PICKED: [(Key, &str, Pick); 6] = [
         "BIN",
         Pick::Eq("1000000"),
     ),
-    // PLATEAU's building-use code; `401` is the commonest use in Chiyoda.
-    (Key::Dataset("tokyo"), "usage", Pick::Eq("401")),
-    // Montréal's attributes are measurements; the tallest quarter is the
+    // PLATEAU's building-use code.
+    (Key::Dataset("tokyo"), "usage", Pick::Eq("402")),
+    // Montréal's attributes are measurements; the tallest twentieth is the
     // natural selective range query.
     (
         Key::Dataset("montreal"),
         "measuredHeight",
         Pick::Quantile(FALLBACK_QUANTILE),
     ),
+    // The building material of Helsinki's register; `Tiili` is brick.
+    (Key::Dataset("helsinki"), "Rakennusaine", Pick::Eq("Tiili")),
 ];
 
 /// The per-dataset `attr-stats` column, chosen by hand where the derived rule
@@ -1307,12 +1315,12 @@ fn pick_stats_attribute(base: &str, meta: &CityMetadata, schema: &Schema) -> Opt
 /// The share of rows [`fallback_attr_filter`]'s string branch aims a
 /// predicate at — selective enough that an index can help, common enough
 /// that the result is not a rounding error.
-const FALLBACK_TARGET_SHARE: f64 = 0.25;
+const FALLBACK_TARGET_SHARE: f64 = 0.05;
 
 /// The quantile the numeric branch (and Montréal's hand-picked entry)
 /// thresholds at, so that `>=` selects about [`FALLBACK_TARGET_SHARE`] of
 /// the non-null rows.
-const FALLBACK_QUANTILE: f64 = 0.75;
+const FALLBACK_QUANTILE: f64 = 0.95;
 
 /// A string attribute needs at least this many distinct values to be a
 /// candidate — a constant column has no selective equality.
@@ -2127,7 +2135,7 @@ mod tests {
         for base in ["3dbag_n1000", "3dbag_n5000", "3dbag_n1000000"] {
             assert_eq!(
                 hand_picked_for(base),
-                Some(("b3_dak_type", Pick::Eq("slanted"))),
+                Some(("b3_dak_type", Pick::Eq("multiple horizontal"))),
                 "{base} must share the 3DBAG family's roof-type predicate"
             );
         }
@@ -2137,21 +2145,25 @@ mod tests {
     fn a_hand_picked_dataset_is_matched_by_its_exact_name() {
         assert_eq!(
             hand_picked_for("vienna_102081"),
-            Some(("roofType", Pick::Eq("FLACHDACH")))
+            Some(("roofType", Pick::Eq("WALMDACH")))
         );
         assert_eq!(hand_picked_for("vienna_102081_extra"), None);
         assert_eq!(
             hand_picked_for("zurich_building_lod2"),
-            Some(("class", Pick::Eq("BB01")))
+            Some(("class", Pick::Eq("BB07")))
         );
     }
 
     #[test]
-    fn tokyo_and_montreal_have_their_hand_picked_predicates() {
-        assert_eq!(hand_picked_for("tokyo"), Some(("usage", Pick::Eq("401"))));
+    fn tokyo_montreal_and_helsinki_have_their_hand_picked_predicates() {
+        assert_eq!(hand_picked_for("tokyo"), Some(("usage", Pick::Eq("402"))));
         assert_eq!(
             hand_picked_for("montreal"),
             Some(("measuredHeight", Pick::Quantile(FALLBACK_QUANTILE)))
+        );
+        assert_eq!(
+            hand_picked_for("helsinki"),
+            Some(("Rakennusaine", Pick::Eq("Tiili")))
         );
         let stats: Vec<&str> = HAND_PICKED_STATS
             .iter()
@@ -2173,6 +2185,22 @@ mod tests {
         );
     }
 
+    /// The derived rule refuses a value that would corrupt the `notes`
+    /// column; a hand-picked value does not pass through that filter, so the
+    /// table itself must hold none. A space (3DBAG's `multiple horizontal`)
+    /// is not one of them.
+    #[test]
+    fn no_hand_picked_value_is_csv_hostile() {
+        for (_, column, pick) in HAND_PICKED {
+            if let Pick::Eq(value) = pick {
+                assert!(
+                    !value.is_empty() && !value.contains(NOTES_HOSTILE),
+                    "{column} == {value:?} would corrupt the CSV notes column"
+                );
+            }
+        }
+    }
+
     /// Nothing in [`HAND_PICKED`] may name `object_type` (or any other
     /// reserved structural column): it is not a member of the CityJSON
     /// `attributes` map, which is exactly what FlatCityBuf's B+-tree index
@@ -2188,17 +2216,18 @@ mod tests {
     }
 
     /// The `notes` tag must stay inside one CSV field and one `;`-separated
-    /// disclosure slot.
+    /// disclosure slot. 3DBAG's value contains a space, which is neither a
+    /// field nor a slot separator and is kept as it is.
     #[test]
     fn the_notes_tag_renders_both_predicate_shapes_without_csv_hostile_characters() {
         let eq = AttrFilterSpec {
             column: "b3_dak_type".to_string(),
-            pred: AttrFilterPred::Eq("slanted".to_string()),
-            matched: 356,
-            share: 0.356,
+            pred: AttrFilterPred::Eq("multiple horizontal".to_string()),
+            matched: 202,
+            share: 0.0905,
             hand_picked: true,
         };
-        assert_eq!(eq.notes_tag(), "attr=b3_dak_type=slanted");
+        assert_eq!(eq.notes_tag(), "attr=b3_dak_type=multiple horizontal");
 
         let ge = AttrFilterSpec {
             column: "TerrainHeight".to_string(),
@@ -2221,8 +2250,9 @@ mod tests {
     /// `.attr_filter.pred.eq` / `.attr_filter.pred.ge`.
     #[test]
     fn the_predicate_serialises_jq_dispatchably() {
-        let eq = serde_json::to_value(AttrFilterPred::Eq("BB01".to_string())).unwrap();
-        assert_eq!(eq["eq"], serde_json::json!("BB01"));
+        let eq =
+            serde_json::to_value(AttrFilterPred::Eq("multiple horizontal".to_string())).unwrap();
+        assert_eq!(eq["eq"], serde_json::json!("multiple horizontal"));
         let ge = serde_json::to_value(AttrFilterPred::Ge(2.45)).unwrap();
         assert_eq!(ge["ge"], serde_json::json!(2.45));
     }

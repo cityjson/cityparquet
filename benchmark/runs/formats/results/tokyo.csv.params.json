@@ -79,10 +79,10 @@
   "attr_filter": {
     "column": "usage",
     "pred": {
-      "eq": "401"
+      "eq": "402"
     },
-    "matched": 12348,
-    "share": 0.24738054692978062,
+    "matched": 2347,
+    "share": 0.04701993388760894,
     "hand_picked": true
   },
   "feature_probes": [
@@ -146,7 +146,7 @@
     },
     "memory": {
       "mem_total_bytes": 540725055488,
-      "mem_available_bytes_at_start": 522130100224,
+      "mem_available_bytes_at_start": 497196343296,
       "status": "recorded"
     },
     "max_load": {
@@ -166,9 +166,9 @@
           "format": "citygml",
           "scenario": "full-read",
           "query_tag": "",
-          "load1_max": 9.75,
+          "load1_max": 29.58,
           "runnable_max": 41,
-          "mem_available_min_bytes": 522036776960,
+          "mem_available_min_bytes": 497086435328,
           "busy": false
         },
         {
@@ -176,9 +176,9 @@
           "format": "citygml",
           "scenario": "id-lookup",
           "query_tag": "id-10pct",
-          "load1_max": 10.5,
-          "runnable_max": 26,
-          "mem_available_min_bytes": 521999261696,
+          "load1_max": 28.43,
+          "runnable_max": 36,
+          "mem_available_min_bytes": 496922550272,
           "busy": false
         },
         {
@@ -186,9 +186,9 @@
           "format": "citygml",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 10.25,
-          "runnable_max": 21,
-          "mem_available_min_bytes": 522042470400,
+          "load1_max": 26.58,
+          "runnable_max": 40,
+          "mem_available_min_bytes": 496948596736,
           "busy": false
         },
         {
@@ -196,9 +196,9 @@
           "format": "citygml",
           "scenario": "id-lookup",
           "query_tag": "id-90pct",
-          "load1_max": 9.8,
-          "runnable_max": 14,
-          "mem_available_min_bytes": 522032685056,
+          "load1_max": 27.76,
+          "runnable_max": 44,
+          "mem_available_min_bytes": 496657870848,
           "busy": false
         },
         {
@@ -206,9 +206,9 @@
           "format": "citygml",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 10.3,
-          "runnable_max": 18,
-          "mem_available_min_bytes": 521949962240,
+          "load1_max": 27.25,
+          "runnable_max": 38,
+          "mem_available_min_bytes": 496732848128,
           "busy": false
         },
         {
@@ -216,9 +216,9 @@
           "format": "cityjson",
           "scenario": "full-read",
           "query_tag": "",
-          "load1_max": 9.9,
-          "runnable_max": 13,
-          "mem_available_min_bytes": 519971012608,
+          "load1_max": 26.76,
+          "runnable_max": 35,
+          "mem_available_min_bytes": 494435631104,
           "busy": false
         },
         {
@@ -226,9 +226,9 @@
           "format": "cityjson",
           "scenario": "id-lookup",
           "query_tag": "id-10pct",
-          "load1_max": 9.63,
-          "runnable_max": 13,
-          "mem_available_min_bytes": 519651020800,
+          "load1_max": 27.65,
+          "runnable_max": 38,
+          "mem_available_min_bytes": 495186960384,
           "busy": false
         },
         {
@@ -236,9 +236,9 @@
           "format": "cityjson",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 9.32,
-          "runnable_max": 14,
-          "mem_available_min_bytes": 519661117440,
+          "load1_max": 29.32,
+          "runnable_max": 41,
+          "mem_available_min_bytes": 494489825280,
           "busy": false
         },
         {
@@ -246,9 +246,9 @@
           "format": "cityjson",
           "scenario": "id-lookup",
           "query_tag": "id-90pct",
-          "load1_max": 9.79,
-          "runnable_max": 16,
-          "mem_available_min_bytes": 519171792896,
+          "load1_max": 27.14,
+          "runnable_max": 45,
+          "mem_available_min_bytes": 494751907840,
           "busy": false
         },
         {
@@ -256,9 +256,9 @@
           "format": "cityjson",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 10.79,
-          "runnable_max": 24,
-          "mem_available_min_bytes": 519432962048,
+          "load1_max": 28.03,
+          "runnable_max": 42,
+          "mem_available_min_bytes": 494788526080,
           "busy": false
         },
         {
@@ -266,9 +266,9 @@
           "format": "cityjsonseq",
           "scenario": "full-read",
           "query_tag": "",
-          "load1_max": 9.96,
-          "runnable_max": 14,
-          "mem_available_min_bytes": 519169593344,
+          "load1_max": 29.31,
+          "runnable_max": 34,
+          "mem_available_min_bytes": 495291273216,
           "busy": false
         },
         {
@@ -276,9 +276,9 @@
           "format": "cityjsonseq",
           "scenario": "id-lookup",
           "query_tag": "id-10pct",
-          "load1_max": 9.45,
-          "runnable_max": 17,
-          "mem_available_min_bytes": 516453404672,
+          "load1_max": 22.6,
+          "runnable_max": 40,
+          "mem_available_min_bytes": 496530980864,
           "busy": false
         },
         {
@@ -286,9 +286,9 @@
           "format": "cityjsonseq",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 8.88,
-          "runnable_max": 72,
-          "mem_available_min_bytes": 517052903424,
+          "load1_max": 26.05,
+          "runnable_max": 40,
+          "mem_available_min_bytes": 496319139840,
           "busy": false
         },
         {
@@ -296,189 +296,189 @@
           "format": "cityjsonseq",
           "scenario": "id-lookup",
           "query_tag": "id-90pct",
-          "load1_max": 9.06,
-          "runnable_max": 22,
-          "mem_available_min_bytes": 518523244544,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "cityjsonseq",
-          "scenario": "id-lookup",
-          "query_tag": "id-miss",
-          "load1_max": 9.2,
-          "runnable_max": 62,
-          "mem_available_min_bytes": 518986231808,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "flatcitybuf",
-          "scenario": "full-read",
-          "query_tag": "",
-          "load1_max": 9.05,
-          "runnable_max": 21,
-          "mem_available_min_bytes": 519261892608,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "flatcitybuf",
-          "scenario": "count",
-          "query_tag": "",
-          "load1_max": 9.05,
-          "runnable_max": 12,
-          "mem_available_min_bytes": 520313081856,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "flatcitybuf",
-          "scenario": "bbox-query",
-          "query_tag": "bbox-1pct",
-          "load1_max": 9.05,
-          "runnable_max": 20,
-          "mem_available_min_bytes": 520275148800,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "flatcitybuf",
-          "scenario": "bbox-query",
-          "query_tag": "bbox-5pct",
-          "load1_max": 9.05,
-          "runnable_max": 24,
-          "mem_available_min_bytes": 520256548864,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "flatcitybuf",
-          "scenario": "bbox-query",
-          "query_tag": "bbox-25pct",
-          "load1_max": 8.88,
-          "runnable_max": 13,
-          "mem_available_min_bytes": 520417755136,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "flatcitybuf",
-          "scenario": "attr-filter",
-          "query_tag": "attr=usage=401",
-          "load1_max": 9.05,
-          "runnable_max": 16,
-          "mem_available_min_bytes": 520637456384,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "flatcitybuf",
-          "scenario": "attr-stats",
-          "query_tag": "attr=measuredHeight",
-          "load1_max": 8.89,
-          "runnable_max": 11,
-          "mem_available_min_bytes": 520978731008,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "flatcitybuf",
-          "scenario": "id-lookup",
-          "query_tag": "id-10pct",
-          "load1_max": 10.04,
-          "runnable_max": 16,
-          "mem_available_min_bytes": 521206472704,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "flatcitybuf",
-          "scenario": "id-lookup",
-          "query_tag": "id-50pct",
-          "load1_max": 9.95,
-          "runnable_max": 13,
-          "mem_available_min_bytes": 521212788736,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "flatcitybuf",
-          "scenario": "id-lookup",
-          "query_tag": "id-90pct",
-          "load1_max": 10.45,
-          "runnable_max": 17,
-          "mem_available_min_bytes": 521389236224,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "flatcitybuf",
-          "scenario": "id-lookup",
-          "query_tag": "id-miss",
-          "load1_max": 10.45,
-          "runnable_max": 32,
-          "mem_available_min_bytes": 521336455168,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "cityparquet",
-          "scenario": "full-read",
-          "query_tag": "",
-          "load1_max": 10.18,
-          "runnable_max": 19,
-          "mem_available_min_bytes": 520740192256,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "cityparquet",
-          "scenario": "count",
-          "query_tag": "",
-          "load1_max": 9.57,
-          "runnable_max": 20,
-          "mem_available_min_bytes": 520884637696,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "cityparquet",
-          "scenario": "bbox-query",
-          "query_tag": "bbox-1pct",
-          "load1_max": 9.61,
-          "runnable_max": 16,
-          "mem_available_min_bytes": 520684498944,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "cityparquet",
-          "scenario": "bbox-query",
-          "query_tag": "bbox-5pct",
-          "load1_max": 10.7,
-          "runnable_max": 21,
-          "mem_available_min_bytes": 520576090112,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "cityparquet",
-          "scenario": "bbox-query",
-          "query_tag": "bbox-25pct",
-          "load1_max": 10.7,
-          "runnable_max": 12,
-          "mem_available_min_bytes": 520182521856,
-          "busy": false
-        },
-        {
-          "dataset": "tokyo.city.json",
-          "format": "cityparquet",
-          "scenario": "attr-filter",
-          "query_tag": "attr=usage=401",
-          "load1_max": 10.23,
+          "load1_max": 29.22,
           "runnable_max": 39,
-          "mem_available_min_bytes": 520114049024,
+          "mem_available_min_bytes": 496988332032,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "cityjsonseq",
+          "scenario": "id-lookup",
+          "query_tag": "id-miss",
+          "load1_max": 26.61,
+          "runnable_max": 44,
+          "mem_available_min_bytes": 496852664320,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "flatcitybuf",
+          "scenario": "full-read",
+          "query_tag": "",
+          "load1_max": 20.13,
+          "runnable_max": 35,
+          "mem_available_min_bytes": 496913010688,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "flatcitybuf",
+          "scenario": "count",
+          "query_tag": "",
+          "load1_max": 18.8,
+          "runnable_max": 34,
+          "mem_available_min_bytes": 496910254080,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "flatcitybuf",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-1pct",
+          "load1_max": 18.8,
+          "runnable_max": 34,
+          "mem_available_min_bytes": 496879181824,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "flatcitybuf",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-5pct",
+          "load1_max": 18.1,
+          "runnable_max": 39,
+          "mem_available_min_bytes": 496859131904,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "flatcitybuf",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-25pct",
+          "load1_max": 18.1,
+          "runnable_max": 45,
+          "mem_available_min_bytes": 496795148288,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "flatcitybuf",
+          "scenario": "attr-filter",
+          "query_tag": "attr=usage=402",
+          "load1_max": 17.77,
+          "runnable_max": 32,
+          "mem_available_min_bytes": 496888369152,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "flatcitybuf",
+          "scenario": "attr-stats",
+          "query_tag": "attr=measuredHeight",
+          "load1_max": 17.88,
+          "runnable_max": 45,
+          "mem_available_min_bytes": 497055621120,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-10pct",
+          "load1_max": 18.85,
+          "runnable_max": 37,
+          "mem_available_min_bytes": 497187241984,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-50pct",
+          "load1_max": 18.85,
+          "runnable_max": 39,
+          "mem_available_min_bytes": 497103970304,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-90pct",
+          "load1_max": 18.85,
+          "runnable_max": 21,
+          "mem_available_min_bytes": 497150935040,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "flatcitybuf",
+          "scenario": "id-lookup",
+          "query_tag": "id-miss",
+          "load1_max": 18.85,
+          "runnable_max": 35,
+          "mem_available_min_bytes": 497129467904,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "cityparquet",
+          "scenario": "full-read",
+          "query_tag": "",
+          "load1_max": 25.0,
+          "runnable_max": 36,
+          "mem_available_min_bytes": 496500502528,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "cityparquet",
+          "scenario": "count",
+          "query_tag": "",
+          "load1_max": 24.83,
+          "runnable_max": 44,
+          "mem_available_min_bytes": 496515989504,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "cityparquet",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-1pct",
+          "load1_max": 26.13,
+          "runnable_max": 50,
+          "mem_available_min_bytes": 496410525696,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "cityparquet",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-5pct",
+          "load1_max": 26.66,
+          "runnable_max": 54,
+          "mem_available_min_bytes": 496433238016,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "cityparquet",
+          "scenario": "bbox-query",
+          "query_tag": "bbox-25pct",
+          "load1_max": 27.09,
+          "runnable_max": 39,
+          "mem_available_min_bytes": 495596879872,
+          "busy": false
+        },
+        {
+          "dataset": "tokyo.city.json",
+          "format": "cityparquet",
+          "scenario": "attr-filter",
+          "query_tag": "attr=usage=402",
+          "load1_max": 25.33,
+          "runnable_max": 28,
+          "mem_available_min_bytes": 495769837568,
           "busy": false
         },
         {
@@ -486,9 +486,9 @@
           "format": "cityparquet",
           "scenario": "attr-stats",
           "query_tag": "attr=measuredHeight",
-          "load1_max": 10.23,
-          "runnable_max": 15,
-          "mem_available_min_bytes": 520431075328,
+          "load1_max": 24.34,
+          "runnable_max": 47,
+          "mem_available_min_bytes": 496128458752,
           "busy": false
         },
         {
@@ -496,9 +496,9 @@
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-10pct",
-          "load1_max": 10.37,
-          "runnable_max": 13,
-          "mem_available_min_bytes": 520284807168,
+          "load1_max": 25.03,
+          "runnable_max": 49,
+          "mem_available_min_bytes": 496245723136,
           "busy": false
         },
         {
@@ -506,9 +506,9 @@
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-50pct",
-          "load1_max": 10.37,
-          "runnable_max": 17,
-          "mem_available_min_bytes": 520473178112,
+          "load1_max": 25.03,
+          "runnable_max": 47,
+          "mem_available_min_bytes": 496362086400,
           "busy": false
         },
         {
@@ -516,9 +516,9 @@
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-90pct",
-          "load1_max": 10.56,
-          "runnable_max": 12,
-          "mem_available_min_bytes": 520540782592,
+          "load1_max": 24.54,
+          "runnable_max": 56,
+          "mem_available_min_bytes": 496462336000,
           "busy": false
         },
         {
@@ -526,9 +526,9 @@
           "format": "cityparquet",
           "scenario": "id-lookup",
           "query_tag": "id-miss",
-          "load1_max": 10.51,
-          "runnable_max": 13,
-          "mem_available_min_bytes": 520591360000,
+          "load1_max": 23.54,
+          "runnable_max": 22,
+          "mem_available_min_bytes": 496479023104,
           "busy": false
         }
       ]
@@ -540,130 +540,130 @@
     "formats": {
       "citygml": {
         "status": "derived",
-        "full_read_median_s": 19.398706,
-        "full_read_peak_rss_bytes": 35373056,
+        "full_read_median_s": 20.550563,
+        "full_read_peak_rss_bytes": 35897344,
         "cells": [
           {
             "cell": "citygml/count",
-            "check_time_s": 19.143664,
-            "check_peak_rss_bytes": 34766848,
-            "time_ratio_to_full_read": 0.9868526282113869
+            "check_time_s": 18.842107,
+            "check_peak_rss_bytes": 34836480,
+            "time_ratio_to_full_read": 0.9168657325835793
           },
           {
             "cell": "citygml/bbox-query/bbox-1pct",
-            "check_time_s": 19.82246,
-            "check_peak_rss_bytes": 34840576,
-            "time_ratio_to_full_read": 1.0218444467378391
+            "check_time_s": 21.309991,
+            "check_peak_rss_bytes": 34869248,
+            "time_ratio_to_full_read": 1.0369541214029028
           },
           {
             "cell": "citygml/bbox-query/bbox-5pct",
-            "check_time_s": 18.69955,
-            "check_peak_rss_bytes": 34004992,
-            "time_ratio_to_full_read": 0.9639586269310952
+            "check_time_s": 20.895598,
+            "check_peak_rss_bytes": 34627584,
+            "time_ratio_to_full_read": 1.0167895643540277
           },
           {
             "cell": "citygml/bbox-query/bbox-25pct",
-            "check_time_s": 20.390605,
-            "check_peak_rss_bytes": 32972800,
-            "time_ratio_to_full_read": 1.0511322250051112
+            "check_time_s": 21.76923,
+            "check_peak_rss_bytes": 33222656,
+            "time_ratio_to_full_read": 1.0593009057708054
           },
           {
-            "cell": "citygml/attr-filter/attr=usage=401",
-            "check_time_s": 19.331393,
-            "check_peak_rss_bytes": 34836480,
-            "time_ratio_to_full_read": 0.9965300262811343
+            "cell": "citygml/attr-filter/attr=usage=402",
+            "check_time_s": 25.350564,
+            "check_peak_rss_bytes": 34246656,
+            "time_ratio_to_full_read": 1.2335702919671834
           },
           {
             "cell": "citygml/attr-stats/attr=measuredHeight",
-            "check_time_s": 19.377823,
-            "check_peak_rss_bytes": 35778560,
-            "time_ratio_to_full_read": 0.9989234848963636
+            "check_time_s": 19.037831,
+            "check_peak_rss_bytes": 34729984,
+            "time_ratio_to_full_read": 0.9263897538962801
           }
         ]
       },
       "cityjson": {
         "status": "derived",
-        "full_read_median_s": 5.556521,
-        "full_read_peak_rss_bytes": 1472458752,
+        "full_read_median_s": 5.33887,
+        "full_read_peak_rss_bytes": 1472438272,
         "cells": [
           {
             "cell": "cityjson/count",
-            "check_time_s": 5.009131,
-            "check_peak_rss_bytes": 1472405504,
-            "time_ratio_to_full_read": 0.9014869196031113
+            "check_time_s": 6.120413,
+            "check_peak_rss_bytes": 1471713280,
+            "time_ratio_to_full_read": 1.1463873441383663
           },
           {
             "cell": "cityjson/bbox-query/bbox-1pct",
-            "check_time_s": 5.474013,
-            "check_peak_rss_bytes": 1472237568,
-            "time_ratio_to_full_read": 0.9851511404348152
+            "check_time_s": 4.891306,
+            "check_peak_rss_bytes": 1472020480,
+            "time_ratio_to_full_read": 0.9161687772880779
           },
           {
             "cell": "cityjson/bbox-query/bbox-5pct",
-            "check_time_s": 5.503294,
-            "check_peak_rss_bytes": 1472061440,
-            "time_ratio_to_full_read": 0.9904208046725641
+            "check_time_s": 5.278398,
+            "check_peak_rss_bytes": 1472032768,
+            "time_ratio_to_full_read": 0.9886732585734435
           },
           {
             "cell": "cityjson/bbox-query/bbox-25pct",
-            "check_time_s": 5.63535,
-            "check_peak_rss_bytes": 1472409600,
-            "time_ratio_to_full_read": 1.014186754625781
+            "check_time_s": 6.339843,
+            "check_peak_rss_bytes": 1470959616,
+            "time_ratio_to_full_read": 1.1874878017258335
           },
           {
-            "cell": "cityjson/attr-filter/attr=usage=401",
-            "check_time_s": 6.395243,
-            "check_peak_rss_bytes": 1471291392,
-            "time_ratio_to_full_read": 1.1509437289987745
+            "cell": "cityjson/attr-filter/attr=usage=402",
+            "check_time_s": 5.16135,
+            "check_peak_rss_bytes": 1472073728,
+            "time_ratio_to_full_read": 0.9667495181564637
           },
           {
             "cell": "cityjson/attr-stats/attr=measuredHeight",
-            "check_time_s": 5.205075,
-            "check_peak_rss_bytes": 1472270336,
-            "time_ratio_to_full_read": 0.9367507114613622
+            "check_time_s": 5.602061,
+            "check_peak_rss_bytes": 1472049152,
+            "time_ratio_to_full_read": 1.0492971359107826
           }
         ]
       },
       "cityjsonseq": {
         "status": "derived",
-        "full_read_median_s": 5.518767,
-        "full_read_peak_rss_bytes": 543277056,
+        "full_read_median_s": 4.233166,
+        "full_read_peak_rss_bytes": 17297408,
         "cells": [
           {
             "cell": "cityjsonseq/count",
-            "check_time_s": 4.960513,
-            "check_peak_rss_bytes": 543260672,
-            "time_ratio_to_full_read": 0.8988444339106905
+            "check_time_s": 4.176146,
+            "check_peak_rss_bytes": 15536128,
+            "time_ratio_to_full_read": 0.986530176232163
           },
           {
             "cell": "cityjsonseq/bbox-query/bbox-1pct",
-            "check_time_s": 5.515387,
-            "check_peak_rss_bytes": 542580736,
-            "time_ratio_to_full_read": 0.9993875443554691
+            "check_time_s": 4.152924,
+            "check_peak_rss_bytes": 16564224,
+            "time_ratio_to_full_read": 0.9810444475836761
           },
           {
             "cell": "cityjsonseq/bbox-query/bbox-5pct",
-            "check_time_s": 5.531222,
-            "check_peak_rss_bytes": 543260672,
-            "time_ratio_to_full_read": 1.0022568446901272
+            "check_time_s": 4.302125,
+            "check_peak_rss_bytes": 17166336,
+            "time_ratio_to_full_read": 1.01629017146977
           },
           {
             "cell": "cityjsonseq/bbox-query/bbox-25pct",
-            "check_time_s": 5.430135,
-            "check_peak_rss_bytes": 543285248,
-            "time_ratio_to_full_read": 0.9839398909212872
+            "check_time_s": 4.305568,
+            "check_peak_rss_bytes": 15593472,
+            "time_ratio_to_full_read": 1.017103510705699
           },
           {
-            "cell": "cityjsonseq/attr-filter/attr=usage=401",
-            "check_time_s": 5.483162,
-            "check_peak_rss_bytes": 543260672,
-            "time_ratio_to_full_read": 0.9935483777445215
+            "cell": "cityjsonseq/attr-filter/attr=usage=402",
+            "check_time_s": 4.14638,
+            "check_peak_rss_bytes": 16891904,
+            "time_ratio_to_full_read": 0.9794985597068483
           },
           {
             "cell": "cityjsonseq/attr-stats/attr=measuredHeight",
-            "check_time_s": 5.564245,
-            "check_peak_rss_bytes": 543268864,
-            "time_ratio_to_full_read": 1.0082406088171505
+            "check_time_s": 3.95077,
+            "check_peak_rss_bytes": 15519744,
+            "time_ratio_to_full_read": 0.9332896465671321
           }
         ]
       }

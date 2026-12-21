@@ -10,9 +10,7 @@ mod attributes;
 mod walker;
 
 use std::collections::BTreeMap;
-use std::fs::File;
-use std::io::{BufRead, BufReader};
-use std::path::Path;
+use std::io::BufRead;
 use std::sync::Arc;
 
 use citygml_core::gml::XlinkBudget;
@@ -25,7 +23,7 @@ use citygml_core::reader::{Document, ObjectStream};
 use citygml_core::xml::{
     NS_GML, get_attr_local, gml_id, member_id, ns_is, ns_of, skip_element, xml_err,
 };
-use citygml_core::{Error, GmlObject, Result};
+use citygml_core::{GmlObject, Result, Source, source};
 use quick_xml::events::Event;
 use quick_xml::reader::NsReader;
 
@@ -58,12 +56,12 @@ pub struct FeatureReader {
 }
 
 impl FeatureReader {
-    /// Open `path` for streaming.
+    /// Open `path` (a path, or any other [`Source`]) for streaming.
     ///
     /// Reads the document once up front ([`read_document`]), then streams
     /// it again for the objects: two passes, unless the document has nothing
     /// the up-front pass reads.
-    pub fn open(path: &Path) -> Result<Self> {
+    pub fn open<S: Source + ?Sized>(path: &S) -> Result<Self> {
         Self::with_document(path, Arc::new(read_document(path)?))
     }
 
@@ -78,17 +76,15 @@ impl FeatureReader {
     /// definition in memory, which a caller that only counts or measures
     /// geometry never consults, and the up-front pass altogether for a
     /// document without groups or implicit geometries.
-    pub fn open_without_appearance(path: &Path) -> Result<Self> {
+    pub fn open_without_appearance<S: Source + ?Sized>(path: &S) -> Result<Self> {
         Self::with_document(path, Arc::new(read_document_without_appearance(path)?))
     }
 
     /// Open `path` for streaming with what an earlier [`read_document`] of
     /// the same file found, so that several passes over one document share
     /// one up-front pass.
-    pub fn with_document(path: &Path, document: Arc<Document>) -> Result<Self> {
-        let file = File::open(path)
-            .map_err(|e| Error::io(format!("cannot reopen {}", path.display()), e))?;
-        Ok(Self::from_parts(Box::new(BufReader::new(file)), document))
+    pub fn with_document<S: Source + ?Sized>(path: &S, document: Arc<Document>) -> Result<Self> {
+        Ok(Self::from_parts(source::open(&path)?, document))
     }
 
     /// Stream objects from any `BufRead` positioned at the document's first
@@ -247,14 +243,14 @@ pub type Features = citygml_core::reader::Features<FeatureReader>;
 /// ([`Document`]). A document that spells none of `appearanceMember`,
 /// `groupMember` and `ImplicitGeometry`, and binds no ADE namespace, is not
 /// read past its root.
-pub fn read_document(path: &Path) -> Result<Document> {
-    read_index(path, true)
+pub fn read_document<S: Source + ?Sized>(path: &S) -> Result<Document> {
+    read_index(&path, true)
 }
 
 /// [`read_document`] without the CityModel-level appearance and the ADE
 /// index (see [`FeatureReader::open_without_appearance`]).
-pub fn read_document_without_appearance(path: &Path) -> Result<Document> {
-    read_index(path, false)
+pub fn read_document_without_appearance<S: Source + ?Sized>(path: &S) -> Result<Document> {
+    read_index(&path, false)
 }
 
 /// Read every CityModel-level `appearanceMember` (when `full`)
@@ -264,7 +260,7 @@ pub fn read_document_without_appearance(path: &Path) -> Result<Document> {
 /// geometries or ADEs, GML elements are skipped unless they are a relative
 /// geometry, and an object's own `appearance` (the other property name)
 /// is not promoted to model scope.
-fn read_index(path: &Path, full: bool) -> Result<Document> {
+fn read_index(path: &dyn Source, full: bool) -> Result<Document> {
     let [has_appearance, with_groups, with_templates] = may_contain(
         path,
         [b"appearanceMember", b"groupMember", b"ImplicitGeometry"],
@@ -277,9 +273,7 @@ fn read_index(path: &Path, full: bool) -> Result<Document> {
     if !with_appearance && !with_groups && !with_templates && !with_ade {
         return Ok(Document::default());
     }
-    let file =
-        File::open(path).map_err(|e| Error::io(format!("cannot reopen {}", path.display()), e))?;
-    let mut reader = NsReader::from_reader(BufReader::new(file));
+    let mut reader = NsReader::from_reader(source::open(path)?);
     reader.config_mut().expand_empty_elements = true;
     let mut buf = Vec::new();
     let mut appearance = Appearance::default();
