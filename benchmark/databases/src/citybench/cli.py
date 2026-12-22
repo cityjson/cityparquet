@@ -117,27 +117,40 @@ def _session_settings(systems: list) -> dict[str, dict[str, str]]:
 RETAKE_DIR = "retake"
 
 
+#: The `--only` item that stands for the whole write tier.
+ONLY_WRITES = "writes"
+
+
 def parse_only(value: str) -> dict[str, tuple[str, ...]]:
-    """``--only``: the read cells to measure, by thread configuration.
+    """``--only``: the cells to measure, by thread configuration.
 
     ``single:parts-per-building,parallel:geometry-scan`` gives
     ``{"single": ("parts-per-building",), "parallel": ("geometry-scan",)}``.
-    The write tier cannot be chosen: its rows depend on each other and on
-    the state the reads left.
+    ``writes`` adds the write tier under the key ``writes``. It is taken
+    whole, because each of its scenarios starts from the state the one
+    before it left, so a single write scenario cannot be chosen.
     """
     names = [name for name, _, _ in THREAD_CONFIGURATIONS]
     chosen: dict[str, list[str]] = {}
+    writes = False
     for item in filter(None, (part.strip() for part in value.split(","))):
+        if item == ONLY_WRITES:
+            writes = True
+            continue
         name, _, scenario = item.partition(":")
         if name not in names or scenario not in READ_SCENARIOS:
             raise SystemExit(
                 f"--only {item!r}: write <configuration>:<scenario>, with a configuration "
-                f"from {', '.join(names)} and a read scenario from {', '.join(READ_SCENARIOS)}")
+                f"from {', '.join(names)} and a read scenario from {', '.join(READ_SCENARIOS)}, "
+                f"or `{ONLY_WRITES}` for the whole write tier")
         chosen.setdefault(name, []).append(scenario)
-    if not chosen:
+    if not chosen and not writes:
         raise SystemExit("--only names no cell")
-    return {name: tuple(s for s in READ_SCENARIOS if s in scenarios)
+    only = {name: tuple(s for s in READ_SCENARIOS if s in scenarios)
             for name, scenarios in chosen.items()}
+    if writes:
+        only[ONLY_WRITES] = TIER3
+    return only
 
 
 def _run_all_scenarios(systems: list, params, dataset_name: str, repeat: int,
@@ -151,7 +164,7 @@ def _run_all_scenarios(systems: list, params, dataset_name: str, repeat: int,
     """Every read scenario under BOTH thread configurations, then the writes.
 
     With ``only`` (`parse_only`), just the read scenarios it names, under the
-    configurations it names them for, and no write tier.
+    configurations it names them for, and the write tier only if it names it.
 
     Order is load-bearing, not incidental:
 
@@ -187,7 +200,7 @@ def _run_all_scenarios(systems: list, params, dataset_name: str, repeat: int,
             sizes=sizes, tolerance=tolerance,
             run_note=f"threads={name}", gate=gate, on_rows=on_rows,
         )
-    if only is not None:
+    if only is not None and ONLY_WRITES not in only:
         return rows
 
     primary = THREAD_CONFIGURATIONS[0]
@@ -915,9 +928,10 @@ def main(argv: list[str] | None = None) -> int:
                          help="memory cap in bytes; recorded in the manifest's `isolation` "
                               "object but not applied to the database family")
     p_bench.add_argument("--only", default=None,
-                         help="measure only these read cells again, as comma-separated "
-                              "<configuration>:<scenario> (for example "
-                              "single:parts-per-building,parallel:geometry-scan), on a new "
+                         help="measure only these cells again, as comma-separated "
+                              "<configuration>:<scenario> for a read scenario (for example "
+                              "single:parts-per-building,parallel:geometry-scan) or "
+                              f"`{ONLY_WRITES}` for the whole write tier, on a new "
                               f"import, into <output-dir>/{RETAKE_DIR}; `merge-retake` then "
                               "puts them into the results")
     p_bench.set_defaults(func=cmd_bench)

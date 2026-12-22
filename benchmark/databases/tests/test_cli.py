@@ -898,7 +898,21 @@ def test_only_leaves_the_write_tier_out():
     assert not [r for r in rows if r["scenario"] in TIER3]
 
 
-@pytest.mark.parametrize("value", ["attr-stats", "fast:attr-stats", "single:nothing", "single:attr-add", ""])
+def test_only_writes_measures_the_whole_write_tier_and_no_read():
+    rows = _run_all_scenarios([TierAwareFakeSystem("cjdb")], PARAMS, "delft", repeat=1, sizes={},
+                              tolerance=DEFAULT_COUNT_TOLERANCE, only=parse_only("writes"))
+    assert [r["scenario"] for r in rows] == list(TIER3)
+    assert all(f"threads={THREAD_CONFIGURATIONS[0][0]}" in r["notes"] for r in rows)
+
+
+def test_only_takes_the_write_tier_beside_read_cells():
+    rows = _run_all_scenarios([TierAwareFakeSystem("cjdb")], PARAMS, "delft", repeat=1, sizes={},
+                              tolerance=DEFAULT_COUNT_TOLERANCE,
+                              only=parse_only("writes,parallel:attr-stats"))
+    assert [r["scenario"] for r in rows] == ["attr-stats", *TIER3]
+
+
+@pytest.mark.parametrize("value", ["attr-stats", "fast:attr-stats", "single:nothing", "single:attr-add", "single:writes", ""])
 def test_only_refuses_what_it_cannot_measure(value):
     with pytest.raises(SystemExit):
         parse_only(value)

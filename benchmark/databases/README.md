@@ -1474,16 +1474,23 @@ Only the `full` and `quick` profiles measure the slice. Figures come from
 ### Measuring some cells again
 
 A cell can fail, or run while the node is busy (`busy` in `notes`), in a run
-that is otherwise complete. `--database-only` measures chosen read cells
-again, on a new import of the same data, without repeating the run:
+that is otherwise complete. `--database-only` measures chosen cells again,
+on a new import of the same data, without repeating the run:
 
 ```bash
 just bench-run --profile full --families databases --database-only single:parts-per-building,single:parts-per-building-join,parallel:geometry-scan
 ```
 
 Each cell is `<configuration>:<scenario>`, and a scenario with several
-variants (`bbox-query`, `id-lookup`) is measured in all of them. The write
-tier cannot be chosen. The retake writes its own CSV, manifest and parameters
+variants (`bbox-query`, `id-lookup`) is measured in all of them. `writes`
+stands for the write tier, which is measured whole and for every system,
+because each of its scenarios starts from the state the one before it left:
+
+```bash
+just bench-run --profile full --families databases --database-only writes
+```
+
+The retake writes its own CSV, manifest and parameters
 to `retake/` beside the results and leaves the results untouched. To put its
 cells in:
 

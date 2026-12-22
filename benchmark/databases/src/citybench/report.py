@@ -131,14 +131,10 @@ def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
         writer.writerows(rows)
 
 
-_VARIANT = re.compile(r"\b(bbox-\d+pct(?:-approx)?|id-miss|id-lookup)\b")
-_THREADS = re.compile(r"\bthreads=(\w+)")
-
-
 def _cell(row: dict[str, str]) -> tuple[str, str, str, str]:
     """What a row measured: system, scenario, thread configuration, variant."""
-    threads = _THREADS.search(row["notes"])
-    variant = _VARIANT.search(row["notes"])
+    threads = re.search(r"\bthreads=(\w+)", row["notes"])
+    variant = re.search(r"\b(bbox-\d+pct(?:-approx)?|id-miss|id-lookup)\b", row["notes"])
     return (row["format"], row["scenario"], threads.group(1) if threads else "",
             variant.group(1) if variant else "")
 
