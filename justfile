@@ -696,9 +696,11 @@ catalog-test:
 
 # The Python bindings' test suite (lib/cityparquet-py). uv builds the extension
 # with maturin before pytest runs, so this needs Rust as well as uv. No network:
-# the tests read the library's committed test data.
+# the tests read the library's committed test data. stubtest then checks
+# cityparquet.pyi against the built module, so the type stubs cannot drift.
 py-test:
     uv run --directory lib/cityparquet-py --extra dev pytest -v
+    uv run --directory lib/cityparquet-py --extra dev python -m mypy.stubtest cityparquet --allowlist stubtest-allowlist.txt
 
 # Regenerate the MCP server's documentation corpus from documents/docs and the
 # two extension function references. Needs the submodules — `just setup` first.
