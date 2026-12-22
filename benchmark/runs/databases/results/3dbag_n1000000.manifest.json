@@ -226,24 +226,24 @@
   },
   "format_params": {
     "path": "/data2/hideba/cityparquet-paper/cityparquet/benchmark/runs/databases/results/format-params/3dbag_n1000000.csv.params.json",
-    "sha256": "b5d4471a215d9d459e6ba7b358a3e67e1f334206eee9e52732a1bda52fc1db04"
+    "sha256": "7403ff1c18b8d6511679265bf8bc645b70d9b7db4c895626ce2fe4ba62bdc4a4"
   },
   "host": {
-    "platform": "Linux-6.8.0-142-generic-x86_64-with-glibc2.39",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
     "processor": "x86_64",
     "python": "3.12.1"
   },
   "ingest": {
     "caveat": "Ingest timings are context only and are NOT comparable across systems. Encoding a CityParquet package and populating an indexed relational schema are different operations; this benchmark is scoped to steady-state query performance.",
     "index_build_s": {
-      "3dcitydb": 66.36559725482948,
-      "cjdb": 2.8527827030047774,
+      "3dcitydb": 96.1950969947502,
+      "cjdb": 3.316015831194818,
       "duckdb-cityparquet": null,
       "duckdb-cityparquet-writeback": null
     },
     "wall_clock_s": {
-      "3dcitydb": 2223.3666930438485,
-      "cjdb": 2486.1049722658936,
+      "3dcitydb": 2274.3465383383445,
+      "cjdb": 2379.0545874610543,
       "duckdb-cityparquet": 0.0,
       "duckdb-cityparquet-writeback": 0.0
     }
@@ -251,7 +251,7 @@
   "isolation": {
     "cityparquet_reader": "child process: inherits the client's CPU affinity",
     "client": {
-      "cpu": "applied: sched_setaffinity to node 0 cores 0-31,64-95"
+      "cpu": "applied: sched_setaffinity to node 1 cores 32-63,96-127"
     },
     "containers": {
       "args": [],
@@ -277,11 +277,11 @@
       "sharing": "the node's cores are shared with the client; the matrix runs one system at a time",
       "started_by_run": true
     },
-    "cores": "0-31,64-95",
+    "cores": "32-63,96-127",
     "duckdb": "in-process: inherits the client's CPU affinity",
     "host_memory": {
-      "mem_available_bytes": 520335773696,
-      "mem_total_bytes": 540725084160
+      "mem_available_bytes": 498833879040,
+      "mem_total_bytes": 540725055488
     },
     "load": {
       "busy_cells": 0,
@@ -289,686 +289,686 @@
         {
           "busy": false,
           "label": "threads=single geometry-scan duckdb-cityparquet",
-          "load1_max": 10.32,
-          "mem_available_min_bytes": 506612187136,
-          "runnable_max": 6,
+          "load1_max": 21.05,
+          "mem_available_min_bytes": 488330444800,
+          "runnable_max": 25,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single geometry-scan cjdb",
-          "load1_max": 10.32,
-          "mem_available_min_bytes": 500568240128,
-          "runnable_max": 8,
+          "load1_max": 21.05,
+          "mem_available_min_bytes": 481845477376,
+          "runnable_max": 25,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single geometry-scan 3dcitydb",
-          "load1_max": 9.37,
-          "mem_available_min_bytes": 500549599232,
-          "runnable_max": 10,
+          "load1_max": 36.61,
+          "mem_available_min_bytes": 455859970048,
+          "runnable_max": 36,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single bbox-query bbox-1pct achieved=0.010001 duckdb-cityparquet",
-          "load1_max": 8.3,
-          "mem_available_min_bytes": 500463656960,
-          "runnable_max": 12,
+          "load1_max": 36.88,
+          "mem_available_min_bytes": 455447195648,
+          "runnable_max": 42,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single bbox-query bbox-1pct achieved=0.010001 cjdb",
-          "load1_max": 8.71,
-          "mem_available_min_bytes": 500463656960,
-          "runnable_max": 10,
+          "load1_max": 36.88,
+          "mem_available_min_bytes": 455301545984,
+          "runnable_max": 43,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single bbox-query bbox-1pct achieved=0.010001 3dcitydb",
-          "load1_max": 8.71,
-          "mem_available_min_bytes": 500514476032,
-          "runnable_max": 12,
+          "load1_max": 36.45,
+          "mem_available_min_bytes": 453656711168,
+          "runnable_max": 39,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single bbox-query bbox-5pct achieved=0.050001 duckdb-cityparquet",
-          "load1_max": 8.6,
-          "mem_available_min_bytes": 500402622464,
-          "runnable_max": 9,
+          "load1_max": 32.91,
+          "mem_available_min_bytes": 460005081088,
+          "runnable_max": 37,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single bbox-query bbox-5pct achieved=0.050001 cjdb",
-          "load1_max": 17.28,
-          "mem_available_min_bytes": 500402622464,
-          "runnable_max": 9,
+          "load1_max": 33.29,
+          "mem_available_min_bytes": 459081412608,
+          "runnable_max": 37,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single bbox-query bbox-5pct achieved=0.050001 3dcitydb",
-          "load1_max": 17.28,
-          "mem_available_min_bytes": 500375015424,
-          "runnable_max": 10,
+          "load1_max": 33.88,
+          "mem_available_min_bytes": 453683593216,
+          "runnable_max": 34,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single bbox-query bbox-25pct achieved=0.250000 duckdb-cityparquet",
-          "load1_max": 9.04,
-          "mem_available_min_bytes": 499800928256,
-          "runnable_max": 8,
+          "load1_max": 34.54,
+          "mem_available_min_bytes": 451819552768,
+          "runnable_max": 37,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single bbox-query bbox-25pct achieved=0.250000 cjdb",
-          "load1_max": 9.17,
-          "mem_available_min_bytes": 499800928256,
-          "runnable_max": 11,
+          "load1_max": 32.79,
+          "mem_available_min_bytes": 450487640064,
+          "runnable_max": 41,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single bbox-query bbox-25pct achieved=0.250000 3dcitydb",
-          "load1_max": 9.17,
-          "mem_available_min_bytes": 500208193536,
-          "runnable_max": 11,
+          "load1_max": 31.54,
+          "mem_available_min_bytes": 449726427136,
+          "runnable_max": 42,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-filter duckdb-cityparquet",
-          "load1_max": 9.94,
-          "mem_available_min_bytes": 500291567616,
-          "runnable_max": 8,
+          "load1_max": 31.81,
+          "mem_available_min_bytes": 448601903104,
+          "runnable_max": 30,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-filter cjdb",
-          "load1_max": 11.2,
-          "mem_available_min_bytes": 500291567616,
-          "runnable_max": 8,
+          "load1_max": 31.81,
+          "mem_available_min_bytes": 448688033792,
+          "runnable_max": 37,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-filter 3dcitydb",
-          "load1_max": 11.2,
-          "mem_available_min_bytes": 500219424768,
-          "runnable_max": 10,
+          "load1_max": 31.43,
+          "mem_available_min_bytes": 448688033792,
+          "runnable_max": 39,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-range duckdb-cityparquet",
-          "load1_max": 9.29,
-          "mem_available_min_bytes": 500063399936,
-          "runnable_max": 11,
+          "load1_max": 31.43,
+          "mem_available_min_bytes": 450325684224,
+          "runnable_max": 26,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-range cjdb",
-          "load1_max": 9.29,
-          "mem_available_min_bytes": 500063399936,
-          "runnable_max": 10,
+          "load1_max": 32.44,
+          "mem_available_min_bytes": 450217803776,
+          "runnable_max": 28,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-range 3dcitydb",
-          "load1_max": 9.17,
-          "mem_available_min_bytes": 500298190848,
-          "runnable_max": 10,
+          "load1_max": 32.44,
+          "mem_available_min_bytes": 450217803776,
+          "runnable_max": 34,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-stats duckdb-cityparquet",
-          "load1_max": 9.24,
-          "mem_available_min_bytes": 500371324928,
-          "runnable_max": 15,
+          "load1_max": 31.94,
+          "mem_available_min_bytes": 451496620032,
+          "runnable_max": 35,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-stats cjdb",
-          "load1_max": 15.65,
-          "mem_available_min_bytes": 500436467712,
-          "runnable_max": 14,
+          "load1_max": 35.03,
+          "mem_available_min_bytes": 451496620032,
+          "runnable_max": 37,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-stats 3dcitydb",
-          "load1_max": 15.65,
-          "mem_available_min_bytes": 500290265088,
-          "runnable_max": 9,
+          "load1_max": 38.88,
+          "mem_available_min_bytes": 451566534656,
+          "runnable_max": 38,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single id-lookup id-lookup id=NL.IMBAG.Pand.0268100000030371 position=0.50 duckdb-cityparquet",
-          "load1_max": 10.51,
-          "mem_available_min_bytes": 500290265088,
-          "runnable_max": 8,
+          "load1_max": 39.37,
+          "mem_available_min_bytes": 450709864448,
+          "runnable_max": 35,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single id-lookup id-lookup id=NL.IMBAG.Pand.0268100000030371 position=0.50 cjdb",
-          "load1_max": 10.2,
-          "mem_available_min_bytes": 500385705984,
-          "runnable_max": 9,
+          "load1_max": 39.37,
+          "mem_available_min_bytes": 450709864448,
+          "runnable_max": 37,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single id-lookup id-lookup id=NL.IMBAG.Pand.0268100000030371 position=0.50 3dcitydb",
-          "load1_max": 10.23,
-          "mem_available_min_bytes": 500385705984,
-          "runnable_max": 9,
+          "load1_max": 39.18,
+          "mem_available_min_bytes": 450128142336,
+          "runnable_max": 37,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single id-lookup id-miss duckdb-cityparquet",
-          "load1_max": 10.23,
-          "mem_available_min_bytes": 500348534784,
-          "runnable_max": 6,
+          "load1_max": 38.05,
+          "mem_available_min_bytes": 450313691136,
+          "runnable_max": 34,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single id-lookup id-miss cjdb",
-          "load1_max": 10.05,
-          "mem_available_min_bytes": 500348534784,
-          "runnable_max": 8,
+          "load1_max": 37.09,
+          "mem_available_min_bytes": 450360037376,
+          "runnable_max": 33,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single id-lookup id-miss 3dcitydb",
-          "load1_max": 10.31,
-          "mem_available_min_bytes": 500539604992,
-          "runnable_max": 15,
+          "load1_max": 37.09,
+          "mem_available_min_bytes": 450050076672,
+          "runnable_max": 36,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single lod-query duckdb-cityparquet",
-          "load1_max": 10.31,
-          "mem_available_min_bytes": 499529322496,
-          "runnable_max": 13,
+          "load1_max": 36.97,
+          "mem_available_min_bytes": 450068307968,
+          "runnable_max": 45,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single lod-query cjdb",
-          "load1_max": 9.52,
-          "mem_available_min_bytes": 499529322496,
-          "runnable_max": 8,
+          "load1_max": 32.99,
+          "mem_available_min_bytes": 450894397440,
+          "runnable_max": 25,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single lod-query 3dcitydb",
-          "load1_max": 9.52,
-          "mem_available_min_bytes": 499830796288,
-          "runnable_max": 7,
+          "load1_max": 20.51,
+          "mem_available_min_bytes": 453303185408,
+          "runnable_max": 11,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single parts-per-building duckdb-cityparquet",
-          "load1_max": 9.21,
-          "mem_available_min_bytes": 499430047744,
-          "runnable_max": 7,
+          "load1_max": 15.65,
+          "mem_available_min_bytes": 451793924096,
+          "runnable_max": 24,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single parts-per-building cjdb",
-          "load1_max": 9.24,
-          "mem_available_min_bytes": 499529490432,
-          "runnable_max": 7,
+          "load1_max": 16.74,
+          "mem_available_min_bytes": 452627267584,
+          "runnable_max": 14,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single parts-per-building 3dcitydb",
-          "load1_max": 9.24,
-          "mem_available_min_bytes": 499791335424,
-          "runnable_max": 10,
+          "load1_max": 16.74,
+          "mem_available_min_bytes": 452335423488,
+          "runnable_max": 26,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single parts-per-building-join duckdb-cityparquet",
-          "load1_max": 8.63,
-          "mem_available_min_bytes": 499763228672,
-          "runnable_max": 11,
+          "load1_max": 16.4,
+          "mem_available_min_bytes": 452340207616,
+          "runnable_max": 29,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel geometry-scan duckdb-cityparquet",
-          "load1_max": 8.8,
-          "mem_available_min_bytes": 506016137216,
-          "runnable_max": 7,
+          "load1_max": 21.96,
+          "mem_available_min_bytes": 456585891840,
+          "runnable_max": 16,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel geometry-scan cjdb",
-          "load1_max": 9.84,
-          "mem_available_min_bytes": 499939262464,
-          "runnable_max": 10,
+          "load1_max": 21.96,
+          "mem_available_min_bytes": 453575213056,
+          "runnable_max": 19,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel geometry-scan 3dcitydb",
-          "load1_max": 9.84,
-          "mem_available_min_bytes": 499746578432,
-          "runnable_max": 8,
+          "load1_max": 16.83,
+          "mem_available_min_bytes": 453409275904,
+          "runnable_max": 14,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel bbox-query bbox-1pct achieved=0.010001 duckdb-cityparquet",
-          "load1_max": 8.76,
-          "mem_available_min_bytes": 499519279104,
-          "runnable_max": 11,
+          "load1_max": 14.86,
+          "mem_available_min_bytes": 452350369792,
+          "runnable_max": 14,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel bbox-query bbox-1pct achieved=0.010001 cjdb",
-          "load1_max": 9.09,
-          "mem_available_min_bytes": 499519279104,
-          "runnable_max": 10,
+          "load1_max": 17.05,
+          "mem_available_min_bytes": 452353982464,
+          "runnable_max": 25,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel bbox-query bbox-1pct achieved=0.010001 3dcitydb",
-          "load1_max": 10.17,
-          "mem_available_min_bytes": 499748003840,
-          "runnable_max": 7,
+          "load1_max": 17.62,
+          "mem_available_min_bytes": 453175078912,
+          "runnable_max": 19,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel bbox-query bbox-5pct achieved=0.050001 duckdb-cityparquet",
-          "load1_max": 10.12,
-          "mem_available_min_bytes": 506228707328,
-          "runnable_max": 9,
+          "load1_max": 17.62,
+          "mem_available_min_bytes": 459144216576,
+          "runnable_max": 21,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel bbox-query bbox-5pct achieved=0.050001 cjdb",
-          "load1_max": 10.12,
-          "mem_available_min_bytes": 506228707328,
+          "load1_max": 17.04,
+          "mem_available_min_bytes": 459144216576,
           "runnable_max": 9,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel bbox-query bbox-5pct achieved=0.050001 3dcitydb",
-          "load1_max": 9.62,
-          "mem_available_min_bytes": 506275278848,
-          "runnable_max": 10,
+          "load1_max": 16.39,
+          "mem_available_min_bytes": 459740016640,
+          "runnable_max": 15,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel bbox-query bbox-25pct achieved=0.250000 duckdb-cityparquet",
-          "load1_max": 9.3,
-          "mem_available_min_bytes": 505118375936,
-          "runnable_max": 8,
+          "load1_max": 17.24,
+          "mem_available_min_bytes": 457513058304,
+          "runnable_max": 10,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel bbox-query bbox-25pct achieved=0.250000 cjdb",
-          "load1_max": 9.93,
-          "mem_available_min_bytes": 505091018752,
+          "load1_max": 17.24,
+          "mem_available_min_bytes": 457513058304,
           "runnable_max": 11,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel bbox-query bbox-25pct achieved=0.250000 3dcitydb",
-          "load1_max": 9.93,
-          "mem_available_min_bytes": 505089986560,
-          "runnable_max": 9,
+          "load1_max": 15.52,
+          "mem_available_min_bytes": 458337792000,
+          "runnable_max": 12,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel attr-filter duckdb-cityparquet",
-          "load1_max": 9.44,
-          "mem_available_min_bytes": 504091512832,
-          "runnable_max": 13,
+          "load1_max": 13.94,
+          "mem_available_min_bytes": 456983646208,
+          "runnable_max": 31,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel attr-filter cjdb",
-          "load1_max": 9.8,
-          "mem_available_min_bytes": 504275509248,
-          "runnable_max": 13,
+          "load1_max": 14.19,
+          "mem_available_min_bytes": 456999563264,
+          "runnable_max": 12,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=parallel attr-filter 3dcitydb",
-          "load1_max": 10.36,
-          "mem_available_min_bytes": 504090677248,
-          "runnable_max": 7,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel attr-range duckdb-cityparquet",
-          "load1_max": 10.7,
-          "mem_available_min_bytes": 505968979968,
-          "runnable_max": 10,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel attr-range cjdb",
-          "load1_max": 10.7,
-          "mem_available_min_bytes": 506025443328,
-          "runnable_max": 9,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel attr-range 3dcitydb",
-          "load1_max": 10.44,
-          "mem_available_min_bytes": 505940721664,
-          "runnable_max": 9,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel attr-stats duckdb-cityparquet",
-          "load1_max": 10.09,
-          "mem_available_min_bytes": 506123698176,
-          "runnable_max": 6,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel attr-stats cjdb",
-          "load1_max": 10.88,
-          "mem_available_min_bytes": 506156281856,
-          "runnable_max": 6,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel attr-stats 3dcitydb",
-          "load1_max": 12.38,
-          "mem_available_min_bytes": 505860063232,
-          "runnable_max": 7,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel id-lookup id-lookup id=NL.IMBAG.Pand.0268100000030371 position=0.50 duckdb-cityparquet",
-          "load1_max": 12.38,
-          "mem_available_min_bytes": 505860063232,
-          "runnable_max": 10,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel id-lookup id-lookup id=NL.IMBAG.Pand.0268100000030371 position=0.50 cjdb",
-          "load1_max": 12.03,
-          "mem_available_min_bytes": 506074394624,
-          "runnable_max": 10,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel id-lookup id-lookup id=NL.IMBAG.Pand.0268100000030371 position=0.50 3dcitydb",
-          "load1_max": 12.02,
-          "mem_available_min_bytes": 506139111424,
-          "runnable_max": 9,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel id-lookup id-miss duckdb-cityparquet",
-          "load1_max": 10.84,
-          "mem_available_min_bytes": 506361290752,
-          "runnable_max": 7,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel id-lookup id-miss cjdb",
-          "load1_max": 10.84,
-          "mem_available_min_bytes": 506293952512,
-          "runnable_max": 7,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel id-lookup id-miss 3dcitydb",
-          "load1_max": 10.53,
-          "mem_available_min_bytes": 506293952512,
-          "runnable_max": 8,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel lod-query duckdb-cityparquet",
-          "load1_max": 9.92,
-          "mem_available_min_bytes": 505413173248,
-          "runnable_max": 12,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel lod-query cjdb",
-          "load1_max": 9.36,
-          "mem_available_min_bytes": 502088024064,
-          "runnable_max": 11,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel lod-query 3dcitydb",
-          "load1_max": 9.35,
-          "mem_available_min_bytes": 502037929984,
-          "runnable_max": 7,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel parts-per-building duckdb-cityparquet",
-          "load1_max": 10.22,
-          "mem_available_min_bytes": 498702643200,
-          "runnable_max": 7,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel parts-per-building cjdb",
-          "load1_max": 10.55,
-          "mem_available_min_bytes": 498702643200,
-          "runnable_max": 12,
-          "waited_s": 0.0
-        },
-        {
-          "busy": false,
-          "label": "threads=parallel parts-per-building 3dcitydb",
-          "load1_max": 12.63,
-          "mem_available_min_bytes": 498899828736,
+          "load1_max": 14.19,
+          "mem_available_min_bytes": 457024147456,
           "runnable_max": 13,
           "waited_s": 0.0
         },
         {
           "busy": false,
-          "label": "threads=parallel parts-per-building-join duckdb-cityparquet",
-          "load1_max": 12.63,
-          "mem_available_min_bytes": 498667245568,
+          "label": "threads=parallel attr-range duckdb-cityparquet",
+          "load1_max": 14.19,
+          "mem_available_min_bytes": 458852028416,
+          "runnable_max": 14,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel attr-range cjdb",
+          "load1_max": 14.63,
+          "mem_available_min_bytes": 459008905216,
+          "runnable_max": 21,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel attr-range 3dcitydb",
+          "load1_max": 15.89,
+          "mem_available_min_bytes": 458531102720,
+          "runnable_max": 23,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel attr-stats duckdb-cityparquet",
+          "load1_max": 15.58,
+          "mem_available_min_bytes": 458623606784,
+          "runnable_max": 13,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel attr-stats cjdb",
+          "load1_max": 16.42,
+          "mem_available_min_bytes": 458802065408,
+          "runnable_max": 12,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel attr-stats 3dcitydb",
+          "load1_max": 21.03,
+          "mem_available_min_bytes": 458451857408,
+          "runnable_max": 16,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel id-lookup id-lookup id=NL.IMBAG.Pand.0268100000030371 position=0.50 duckdb-cityparquet",
+          "load1_max": 21.03,
+          "mem_available_min_bytes": 458214420480,
           "runnable_max": 11,
           "waited_s": 0.0
         },
         {
           "busy": false,
-          "label": "threads=single attr-add duckdb-cityparquet",
-          "load1_max": 12.29,
-          "mem_available_min_bytes": 502226255872,
-          "runnable_max": 17,
+          "label": "threads=parallel id-lookup id-lookup id=NL.IMBAG.Pand.0268100000030371 position=0.50 cjdb",
+          "load1_max": 20.79,
+          "mem_available_min_bytes": 458214420480,
+          "runnable_max": 16,
           "waited_s": 0.0
         },
         {
           "busy": false,
-          "label": "threads=single attr-add duckdb-cityparquet-writeback",
-          "load1_max": 11.77,
-          "mem_available_min_bytes": 496376758272,
+          "label": "threads=parallel id-lookup id-lookup id=NL.IMBAG.Pand.0268100000030371 position=0.50 3dcitydb",
+          "load1_max": 19.92,
+          "mem_available_min_bytes": 458321678336,
+          "runnable_max": 18,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel id-lookup id-miss duckdb-cityparquet",
+          "load1_max": 18.31,
+          "mem_available_min_bytes": 458878898176,
+          "runnable_max": 18,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel id-lookup id-miss cjdb",
+          "load1_max": 18.31,
+          "mem_available_min_bytes": 458819997696,
+          "runnable_max": 18,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel id-lookup id-miss 3dcitydb",
+          "load1_max": 17.41,
+          "mem_available_min_bytes": 458754965504,
+          "runnable_max": 18,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel lod-query duckdb-cityparquet",
+          "load1_max": 17.81,
+          "mem_available_min_bytes": 456186564608,
+          "runnable_max": 20,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel lod-query cjdb",
+          "load1_max": 17.81,
+          "mem_available_min_bytes": 454369718272,
+          "runnable_max": 18,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel lod-query 3dcitydb",
+          "load1_max": 16.82,
+          "mem_available_min_bytes": 454372069376,
+          "runnable_max": 16,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel parts-per-building duckdb-cityparquet",
+          "load1_max": 16.19,
+          "mem_available_min_bytes": 451785678848,
+          "runnable_max": 13,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel parts-per-building cjdb",
+          "load1_max": 16.18,
+          "mem_available_min_bytes": 451785601024,
+          "runnable_max": 26,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel parts-per-building 3dcitydb",
+          "load1_max": 22.14,
+          "mem_available_min_bytes": 452186501120,
+          "runnable_max": 20,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=parallel parts-per-building-join duckdb-cityparquet",
+          "load1_max": 22.14,
+          "mem_available_min_bytes": 452043882496,
           "runnable_max": 19,
           "waited_s": 0.0
         },
         {
           "busy": false,
-          "label": "threads=single attr-add cjdb",
-          "load1_max": 7.91,
-          "mem_available_min_bytes": 496376758272,
+          "label": "threads=single attr-add duckdb-cityparquet",
+          "load1_max": 21.65,
+          "mem_available_min_bytes": 455384645632,
+          "runnable_max": 14,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
+          "label": "threads=single attr-add duckdb-cityparquet-writeback",
+          "load1_max": 21.1,
+          "mem_available_min_bytes": 453059321856,
           "runnable_max": 9,
           "waited_s": 0.0
         },
         {
           "busy": false,
+          "label": "threads=single attr-add cjdb",
+          "load1_max": 15.23,
+          "mem_available_min_bytes": 450152128512,
+          "runnable_max": 12,
+          "waited_s": 0.0
+        },
+        {
+          "busy": false,
           "label": "threads=single attr-add 3dcitydb",
-          "load1_max": 2.77,
-          "mem_available_min_bytes": 496687927296,
-          "runnable_max": 1,
+          "load1_max": 14.79,
+          "mem_available_min_bytes": 450152128512,
+          "runnable_max": 12,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-update duckdb-cityparquet",
-          "load1_max": 2.77,
-          "mem_available_min_bytes": 496687927296,
-          "runnable_max": 1,
+          "load1_max": 14.29,
+          "mem_available_min_bytes": 450249449472,
+          "runnable_max": 10,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-update duckdb-cityparquet-writeback",
-          "load1_max": 2.77,
-          "mem_available_min_bytes": 494348963840,
-          "runnable_max": 1,
+          "load1_max": 14.29,
+          "mem_available_min_bytes": 449905901568,
+          "runnable_max": 19,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-update cjdb",
-          "load1_max": 2.92,
-          "mem_available_min_bytes": 494348963840,
-          "runnable_max": 1,
+          "load1_max": 14.87,
+          "mem_available_min_bytes": 449905901568,
+          "runnable_max": 14,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-update 3dcitydb",
-          "load1_max": 2.97,
-          "mem_available_min_bytes": 494363717632,
-          "runnable_max": 1,
+          "load1_max": 16.44,
+          "mem_available_min_bytes": 452168531968,
+          "runnable_max": 13,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-delete duckdb-cityparquet",
-          "load1_max": 2.97,
-          "mem_available_min_bytes": 494363717632,
-          "runnable_max": 1,
+          "load1_max": 16.44,
+          "mem_available_min_bytes": 452101758976,
+          "runnable_max": 14,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-delete duckdb-cityparquet-writeback",
-          "load1_max": 5.36,
-          "mem_available_min_bytes": 497198944256,
-          "runnable_max": 2,
+          "load1_max": 16.24,
+          "mem_available_min_bytes": 451833397248,
+          "runnable_max": 14,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-delete cjdb",
-          "load1_max": 5.36,
-          "mem_available_min_bytes": 497198931968,
-          "runnable_max": 2,
+          "load1_max": 14.06,
+          "mem_available_min_bytes": 451833397248,
+          "runnable_max": 14,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single attr-delete 3dcitydb",
-          "load1_max": 3.12,
-          "mem_available_min_bytes": 497697431552,
-          "runnable_max": 1,
+          "load1_max": 14.04,
+          "mem_available_min_bytes": 451883565056,
+          "runnable_max": 11,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single append-object duckdb-cityparquet",
-          "load1_max": 2.52,
-          "mem_available_min_bytes": 495822139392,
-          "runnable_max": 1,
+          "load1_max": 14.49,
+          "mem_available_min_bytes": 448038727680,
+          "runnable_max": 18,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single append-object duckdb-cityparquet-writeback",
-          "load1_max": 2.19,
-          "mem_available_min_bytes": 488769015808,
-          "runnable_max": 1,
+          "load1_max": 14.49,
+          "mem_available_min_bytes": 444219588608,
+          "runnable_max": 28,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single append-object cjdb",
-          "load1_max": 3.37,
-          "mem_available_min_bytes": 485737283584,
-          "runnable_max": 1,
+          "load1_max": 18.59,
+          "mem_available_min_bytes": 443790036992,
+          "runnable_max": 27,
           "waited_s": 0.0
         },
         {
           "busy": false,
           "label": "threads=single append-object 3dcitydb",
-          "load1_max": 5.28,
-          "mem_available_min_bytes": 485737283584,
-          "runnable_max": 1,
+          "load1_max": 18.59,
+          "mem_available_min_bytes": 443790036992,
+          "runnable_max": 11,
           "waited_s": 0.0
         }
       ],
       "granularity": "per cell, before and after each system's cell",
-      "load1_max": 17.28,
-      "mem_available_min_bytes": 485737283584,
+      "load1_max": 39.37,
+      "mem_available_min_bytes": 443790036992,
       "recording": "applied",
-      "runnable_max": 19
+      "runnable_max": 45
     },
     "max_load": 32.0,
     "memory_binding": "not applied: in-process pinning (sched_setaffinity) binds CPUs only and a numactl --membind re-exec is not implemented; first-touch allocation favours the pinned node's memory but does not enforce it",
     "memory_max": "not applied to the database family: the client is not re-executed under systemd-run; the PostgreSQL containers keep their podman --memory limit",
-    "node": 0,
+    "node": 1,
     "node_reason": "auto: most MemFree at run start",
     "requested": {
       "max_load": "auto",
@@ -1059,14 +1059,14 @@
   },
   "sizes": {
     "3dcitydb": {
-      "index_bytes": 12755542016,
-      "no_index_bytes": 12563259392,
-      "total_bytes": 25318801408
+      "index_bytes": 12751273984,
+      "no_index_bytes": 12563447808,
+      "total_bytes": 25314721792
     },
     "cjdb": {
-      "index_bytes": 1561001984,
+      "index_bytes": 1561255936,
       "no_index_bytes": 2172461056,
-      "total_bytes": 3733463040
+      "total_bytes": 3733716992
     },
     "duckdb-cityparquet": {
       "bloom_filter_bytes": 3998512,
@@ -1091,18 +1091,19 @@
     "cjdb": 7415
   },
   "temporary_storage": {
-    "citydb_tool_tmpdir": "/data2/hideba/tmp/citybench-4svrg871/citydb-tool",
+    "citydb_tool_tmpdir": "/data2/hideba/tmp/citybench-2etzemg_/citydb-tool",
     "description": "Per-run scratch directories are under host_tmpdir; PostgreSQL containers receive separate /tmp binds, and DuckDB sets temp_directory explicitly.",
-    "duckdb_tmpdir": "/data2/hideba/tmp/citybench-4svrg871/duckdb",
-    "host_tmpdir": null,
-    "run_root": "/data2/hideba/tmp/citybench-4svrg871"
+    "duckdb_tmpdir": "/data2/hideba/tmp/citybench-2etzemg_/duckdb",
+    "host_tmpdir": "/data2/hideba/tmp",
+    "run_root": "/data2/hideba/tmp/citybench-2etzemg_"
   },
   "versions": {
     "cjdb": "2.2.0+ground-surfaces-tie-patch",
-    "duckdb": "1.5.5",
-    "duckdb-cityjson": "310c2c7",
-    "duckdb-cityjson-commit": "310c2c77ef385c584df95db02f2c65bbe875e393",
-    "duckdb-cityjson-path": "/data2/hideba/cityparquet-paper/cityparquet/lib/duckdb-cityjson/build/release/extension/cityjson/cityjson.duckdb_extension",
-    "duckdb-cityjson-sha256": "e470bfa751433f63e718489c7caeed7898fc272e2817bbe151bd3505259cd30d"
+    "duckdb": "2.0.0",
+    "duckdb-cityjson": "v0.5.0",
+    "duckdb-cityjson-commit": "df6f0e1c07642191a05b1e576b44926597a7eec8 (community build of v0.5.0)",
+    "duckdb-cityjson-path": "/home/hbbaba/.duckdb/extensions/v2.0.0/linux_amd64/cityjson.duckdb_extension",
+    "duckdb-cityjson-sha256": "7dcdfe4cd5f6b7f49dfc11101d4bc667a51f6cbe94a1fb3a5c0d683d2c0cd54b",
+    "duckdb-cityjson-source": "community"
   }
 }
