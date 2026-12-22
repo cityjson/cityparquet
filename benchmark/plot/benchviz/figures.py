@@ -468,6 +468,14 @@ def format_figures(data: dict[str, Any], out: Path) -> list[Path]:
         note = " ".join(filter(None, (slice_note(dataset), prep.not_applicable_note(dataset))))
         for name, field, _page, axis_title in FORMAT_METRICS:
             queries, cells = blocks[(dataset["id"], field)]
+            if not queries:
+                # A dataset the run lists but did not read has no row to draw.
+                written += _missing(
+                    name,
+                    out / FORMATS_DIR / dataset["id"],
+                    "Not rendered: this run holds no read result for this dataset.",
+                )
+                continue
             fig = plt.figure(figsize=(7.2, 0.42 * max(1, len(queries)) + 2.4), layout="constrained")
             grid = fig.add_gridspec(2, 1, height_ratios=[max(1, len(queries)), 0.35])
             ax = fig.add_subplot(grid[0])

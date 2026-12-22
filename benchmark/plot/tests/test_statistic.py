@@ -141,3 +141,11 @@ def test_the_cli_threads_the_statistic_into_bench_data(tmp_path: Path):
         figures_dir=tmp_path / "out" / "figures",
     )
     assert payload["meta"]["statistic_note"] in page.read_text(encoding="utf-8")
+
+
+def test_a_dataset_without_read_results_gets_a_placeholder(tmp_path: Path):
+    data, _ = prep.build(prep.Inputs(_bench(tmp_path)))
+    unread = dict(data["datasets"][0], id="unread")
+    data["datasets"].append(unread)
+    written = figures.format_figures(data, tmp_path / "out")
+    assert any(path.parent.name == "unread" for path in written)
