@@ -17,4 +17,6 @@ crate-type = ["cdylib"]
 [dependencies]
 cityparquet = { path = "../cityparquet-rs/crates/core" }
 # `abi3-py311`: one build serves CPython 3.11 and every later version.
-pyo3 = { version = "0.30", features = ["abi3-py311"] }
+# `abi3t-py315`: one free-threaded build serves CPython 3.15t and every later
+# version, the stable ABI free-threaded builds gained in 3.15.
+pyo3 = { version = "0.30", features = ["abi3-py311", "abi3t-py315"] }
