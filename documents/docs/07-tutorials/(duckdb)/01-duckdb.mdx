@@ -34,7 +34,7 @@ Restart DuckDB and run `LOAD cityjson;` to use the updated extension.
 :::note[DuckDB 2.0.0 or 1.5.6]
 The community registry carries the current `cityjson` release, v0.5.0, for DuckDB
 2.0.0 and DuckDB 1.5.6. It provides every package operation used below —
-`cityparquet_init`, `cityparquet_write`, `cityparquet_read`, `cityparquet_validate`
+`cityparquet_init`, `cityparquet_write`, `cityparquet_read`, `cityparquet_load`, `cityparquet_validate`
 and the `insert_*` pragmas.
 :::
 
@@ -158,7 +158,7 @@ If you used an explicit transaction for changes, commit it before writing:
 
 ## Read the package back
 
-Load the saved package into a fresh schema, preserving its footer metadata:
+Open the saved package as a fresh schema, preserving its footer metadata:
 
 ```sql
 PRAGMA cityparquet_read('delft_updated', 'restored');
@@ -170,9 +170,12 @@ FROM restored.building
 GROUP BY object_type;
 ```
 
-Use `cityparquet_read` when editing an existing package. For analytical queries
-on a single file, ordinary `read_parquet` is sufficient, but loading its rows
-alone does not preserve the package footer for subsequent edits and writes.
+`cityparquet_read` opens a package for queries, from a local directory or a URL:
+each file is a view over `read_parquet`, so a query reads only the columns and
+row groups it needs, and the footer is kept in `__cityparquet`. Use
+`cityparquet_load` instead when editing an existing package; it reads every file
+into a table. Ordinary `read_parquet` on a single file returns the same rows but
+does not preserve the package footer for subsequent edits and writes.
 
 ## Export to CityJSON, CityJSONSeq, or FlatCityBuf
 

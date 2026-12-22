@@ -65,10 +65,10 @@ duck_write() { # SOURCE OUT
         -c "SELECT count(*) FROM cityparquet_write('pkg', '$2');"
 }
 
-# duckdb-cityjson reads a package, checks its structure, and writes it again.
+# duckdb-cityjson loads a package, checks its structure, and writes it again.
 duck_rewrite() { # PACKAGE OUT
     "$DUCK" -bail \
-        -c "PRAGMA cityparquet_read('$1', 'pkg');" \
+        -c "PRAGMA cityparquet_load('$1', 'pkg');" \
         -c "PRAGMA cityparquet_validate('pkg');" \
         -c "SELECT CASE WHEN count(*) = 0 THEN 'ok' ELSE error(string_agg(DISTINCT check_name, ', ')) END FROM cityparquet_validation WHERE severity = 'error';" \
         -c "SELECT count(*) FROM cityparquet_write('pkg', '$2');"

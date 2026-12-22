@@ -13,7 +13,7 @@ use super::types::{
 pub trait CityLakeRepository: Send + Sync {
     /// Create a dataset from a source. A CityJSON / CityJSONSeq / FlatCityBuf
     /// file is bootstrapped and ingested; a CityParquet package directory is
-    /// loaded through `cityparquet_read`, footers and all.
+    /// loaded through `cityparquet_load`, footers and all.
     async fn create_dataset(
         &self,
         dataset: &DatasetName,

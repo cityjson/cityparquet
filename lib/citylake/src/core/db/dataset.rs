@@ -135,7 +135,7 @@ impl DuckLakeService {
     /// enforce the one-CRS rule on the way in, so every object table's footer
     /// agrees by construction. A package imported from disk is not
     /// re-checked against that rule — none of
-    /// `cityparquet_read`, `cityparquet_write` or `cityparquet_validate`
+    /// `cityparquet_load`, `cityparquet_write` or `cityparquet_validate`
     /// enforce it — so a hand-assembled package with disagreeing footers is
     /// not rejected. This reads the first footer in table-name order
     /// (`ORDER BY table_name`), which is why the same package always answers

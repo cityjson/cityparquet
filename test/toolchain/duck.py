@@ -178,14 +178,14 @@ def export(package: str, output: str, fmt: str, version: str | None = None) -> d
 
 def rewrite(package: str, output: str) -> dict:
     c = connect()
-    c.execute(f"PRAGMA cityparquet_read({lit(package)}, 'p')")
+    c.execute(f"PRAGMA cityparquet_load({lit(package)}, 'p')")
     rows = c.execute(f"SELECT * FROM cityparquet_write('p', {lit(output)})").fetchall()
     return {"files": [[str(x) for x in r] for r in rows]}
 
 
 def validate(package: str) -> dict:
     c = connect()
-    c.execute(f"PRAGMA cityparquet_read({lit(package)}, 'p')")
+    c.execute(f"PRAGMA cityparquet_load({lit(package)}, 'p')")
     c.execute("PRAGMA cityparquet_validate('p')")
     rows = c.execute("SELECT * FROM cityparquet_validation").fetchall()
     cols = [d[0] for d in c.description]

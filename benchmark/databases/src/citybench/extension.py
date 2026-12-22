@@ -1,7 +1,7 @@
 """The build of the DuckDB CityJSON extension the harness loads.
 
 The write tier runs through the extension's package model
-(`PRAGMA cityparquet_read`, `PRAGMA insert_cityjsonseq`,
+(`PRAGMA cityparquet_load`, `PRAGMA insert_cityjsonseq`,
 `cityparquet_write`), so which build answered is part of the result. The
 harness loads one explicitly chosen build:
 

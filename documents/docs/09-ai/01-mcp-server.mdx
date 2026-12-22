@@ -153,9 +153,10 @@ WKB reader rejects, so LoD1 and above go through `three_d`:
 
 - **Writing needs the sandbox off.** `COPY … TO` and `cityparquet_write` write
   local files, which a sandboxed engine refuses.
-- **Package pragmas take local directories.** `PRAGMA cityparquet_read` fails
-  on a URL. Query a remote package with `read_parquet` on its files, or
-  download it first.
+- **A remote package is opened, not downloaded.** `PRAGMA cityparquet_read`
+  takes a URL as well as a local directory and leaves each file behind a view,
+  so a query fetches only the columns and row groups it needs. Changing a
+  package needs `PRAGMA cityparquet_load`, which reads every file into a table.
 - **Invalid solids raise.** `ST_3DVolume` raises on a solid that is not
   closed, manifold and oriented, and real data has some. The
   [skills](/ai/skills) teach the gated pattern.

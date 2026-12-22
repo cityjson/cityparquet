@@ -9,30 +9,32 @@ Everything is SQL through `cityparquet_query`, which splits a script and runs
 its statements one at a time. It caps rows at 100 by default and prints
 geometry as `<BLOB n bytes>`.
 
-## Loading: `cityparquet_read`, not `read_parquet`, whenever you will write
+## Opening a package: `cityparquet_read` to query, `cityparquet_load` to change
 
-Both give the same rows. **Only `cityparquet_read` keeps each file's Parquet
-footer**, which holds the CRS. `read_parquet` discards the footer, and it
+Both turn a package into a schema and **keep each file's Parquet footer**, which
+holds the CRS. `read_parquet` gives the same rows but discards the footer, and it
 cannot be recovered afterwards. A package loaded with `read_parquet` therefore
 states no CRS: inserts and merges skip the CRS check, and a later write stores
 the CRS as an explicit `null`.
 
 ```sql
-CREATE SCHEMA delft;
-PRAGMA cityparquet_read('/data/delft', 'delft');   -- a local directory
+PRAGMA cityparquet_read('https://cityparquet.open3d.city/data/delft', 'delft');   -- a URL or a local directory
 SELECT table_name, role, city IS NOT NULL AS has_footer FROM delft.__cityparquet;
 ```
 
-- A package becomes a schema, and its tables are named after the files
+- A package becomes a schema, and its relations are named after the files
   (`delft.building`).
-- `cityparquet_read` accepts **local directories only**. On a URL it fails with
-  `HTTPFileSystem: DirectoryExists is not implemented`. To edit a remote
-  package, download `metadata.json` and every file it lists **byte for byte**
-  (`curl -O`). Do not re-save them with `COPY … TO`: that writes new files
-  without the original footers.
-- For **read-only** questions on a remote package, `read_parquet` on the file
-  URL is correct and needs no load step. Nothing is written, so the lost footer
-  does not matter.
+- `cityparquet_read` makes each file a **view** over `read_parquet`. Nothing is
+  downloaded until a query runs, and a query fetches only the columns it
+  projects and the row groups its filters keep. Select the columns you need and
+  filter on `bbox`; `SELECT *` over a large remote table reads all of it.
+- The views are read-only. They can be queried, validated
+  (`cityparquet_validate`), written out (`cityparquet_write`) and merged from.
+  Inserting, deleting or updating needs tables: `PRAGMA
+cityparquet_load('<dir or URL>', '<schema>')`, which reads every file in full.
+- Over `http(s)://` the files are found through the package's `metadata.json`
+  assets. `read_parquet` on one file URL also works for a read-only question,
+  without the footer.
 
 ## Reading one table remotely
 
@@ -89,13 +91,13 @@ ORDER BY b3_h_dak_max DESC LIMIT 3;
 
 ## Common mistakes
 
-| Mistake | Fix |
-| --- | --- |
-| `object_id`, `geometry`, `geometry_lod0` | The columns are `id` and `geometry_lod0_0`; take the names from `cityparquet_describe` |
-| `read_parquet` load, then insert, merge or write | Load with `cityparquet_read`. After a `read_parquet` load, inserts and merges run **without** a CRS check, so data in another CRS mixes in silently, and `crs =>` on the write only labels the mixture |
-| `cityparquet_read` on a URL | Download the package; `read_parquet` for read-only questions |
-| `CREATE SCHEMA d; PRAGMA …('d')` sent to the DuckDB CLI in one batch | DuckDB expands every pragma before running any statement, so send them separately. `cityparquet_query` already does this |
-| Assuming a function exists | `SELECT function_name FROM duckdb_functions() WHERE function_name ILIKE '…'` |
+| Mistake                                                              | Fix                                                                                                                                                                                                    |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `object_id`, `geometry`, `geometry_lod0`                             | The columns are `id` and `geometry_lod0_0`; take the names from `cityparquet_describe`                                                                                                                 |
+| `read_parquet` load, then insert, merge or write                     | Load with `cityparquet_load`. After a `read_parquet` load, inserts and merges run **without** a CRS check, so data in another CRS mixes in silently, and `crs =>` on the write only labels the mixture |
+| Insert, delete or update after `cityparquet_read`                    | The views are read-only; open the package with `cityparquet_load`                                                                                                                                      |
+| `CREATE SCHEMA d; PRAGMA …('d')` sent to the DuckDB CLI in one batch | DuckDB expands every pragma before running any statement, so send them separately. `cityparquet_query` already does this                                                                               |
+| Assuming a function exists                                           | `SELECT function_name FROM duckdb_functions() WHERE function_name ILIKE '…'`                                                                                                                           |
 
 Measurements (volume, area, height) are covered in `cityparquet-3d-analysis`.
 Without the server, use the same SQL in `duckdb` v2.0.0 or v1.5.6 after
